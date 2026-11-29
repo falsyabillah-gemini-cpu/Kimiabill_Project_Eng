@@ -174,5 +174,23 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261129_204643_r1t2",
+    "published_at_wib": "2026-11-29T20:56:37+07:00",
+    "title": "Your Fridge Steals Heat",
+    "discipline": "engineering",
+    "section": "TECH_RADAR",
+    "youtube_url": "https://youtube.com/shorts/0uiLYUIZFOo",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1vvL4u-81RoR99z05eYHL6HSsgkiSv48U",
+    "qa_score": null,
+    "duration_sec": 36.8,
+    "hook_line": "",
+    "revisions_used": 1,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
