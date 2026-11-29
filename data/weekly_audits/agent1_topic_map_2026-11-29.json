@@ -1,0 +1,163 @@
+{
+  "next_week_topic_map": [
+    {
+      "day_label": "Mon",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "biotech",
+      "planned_topic": "Why Apple Watches Track Blood Oxygen",
+      "rationale": "Fulfill pending audience request @ChemAYL-00"
+    },
+    {
+      "day_label": "Mon",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "Why Nothing Sticks to This Pan",
+      "rationale": "Capitalize on high-performing materials discipline win"
+    },
+    {
+      "day_label": "Tue",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "How Electric Cars Refuel While Braking",
+      "rationale": "Fill untapped energy pillar gap"
+    },
+    {
+      "day_label": "Tue",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "engineering",
+      "planned_topic": "Why Bridges Have Weird Metal Teeth",
+      "rationale": "Top-performing engineering discipline consistency"
+    },
+    {
+      "day_label": "Wed",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "How Solar Panels Turn Sunlight Into Power",
+      "rationale": "Expand untrapped energy pillar"
+    },
+    {
+      "day_label": "Wed",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "Why Your Phone Glass Survives Drops",
+      "rationale": "Scale top-performing materials segment"
+    },
+    {
+      "day_label": "Thu",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "Why Power Lines Buzz in Rain",
+      "rationale": "Address everyday physical curiosity in energy"
+    },
+    {
+      "day_label": "Thu",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "biotech",
+      "planned_topic": "Why VR Headsets Make You Dizzy",
+      "rationale": "Balance steady biotech request patterns"
+    },
+    {
+      "day_label": "Fri",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "Why White Roofs Cool Whole Cities",
+      "rationale": "Broaden everyday urban energy topics"
+    },
+    {
+      "day_label": "Fri",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "Why Car Windows Shatter Into Pebbles",
+      "rationale": "Leverage proven high visual contrast material breakdowns"
+    },
+    {
+      "day_label": "Sat",
+      "slot_time_wib": "04:00",
+      "section": "TECH_RADAR",
+      "discipline": "energy",
+      "planned_topic": "Inside NextGen SolidState Battery Safety",
+      "rationale": "Weekend tech radar directive on solid-state batteries"
+    },
+    {
+      "day_label": "Sat",
+      "slot_time_wib": "21:00",
+      "section": "TECH_RADAR",
+      "discipline": "energy",
+      "planned_topic": "The Physics of UltraFast EV Charging",
+      "rationale": "Weekend tech radar directive on charging physics"
+    },
+    {
+      "day_label": "Sun",
+      "slot_time_wib": "04:00",
+      "section": "TECH_RADAR",
+      "discipline": "gadgets",
+      "planned_topic": "NextGen MicroLED Display Breakthroughs Analyzed",
+      "rationale": "Weekend tech radar directive on micro-LEDs"
+    },
+    {
+      "day_label": "Sun",
+      "slot_time_wib": "21:00",
+      "section": "TECH_RADAR",
+      "discipline": "engineering",
+      "planned_topic": "Silicon Photonics Chip Architecture Explained",
+      "rationale": "Weekend tech radar directive on silicon photonics"
+    }
+  ],
+  "flow_clip_prompts": [
+    {
+      "slot_label": "Mon 21:00 WIB",
+      "topic_title": "Why Nothing Sticks to This Pan",
+      "suggested_filename": "ptfe_water_bead.mp4",
+      "why_flow_needed": "Extreme macro droplet sliding off non-stick coating requires high visual contrast.",
+      "flow_prompt_en": "Extreme macro close-up, water droplet bouncing and sliding effortlessly off a dark non-stick frying pan surface, hydrophobic coating effect, 9:16 vertical, photorealistic, sharp focus, studio lighting, no text, 4k.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Tue 04:00 WIB",
+      "topic_title": "How Electric Cars Refuel While Braking",
+      "suggested_filename": "regenerative_brake_glow.mp4",
+      "why_flow_needed": "Visualizing invisible magnetic induction and electric current generation inside wheels.",
+      "flow_prompt_en": "Cinematic macro shot of an electric car brake rotor glowing with blue energy lines as magnetic fields activate, regenerative braking mechanism, 9:16 vertical, photorealistic, high detail, cyberpunk tech aesthetic, 4k.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Wed 21:00 WIB",
+      "topic_title": "Why Your Phone Glass Survives Drops",
+      "suggested_filename": "ion_exchange_glass.mp4",
+      "why_flow_needed": "Microscopic molecular ion swapping requires stylized high-impact scientific animation.",
+      "flow_prompt_en": "Macro animation of glass surface under extreme stress, potassium ions embedding into silica network, stress compression layer glowing, 9:16 vertical, photorealistic scientific visualization, high contrast, 4k.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Sat 21:00 WIB",
+      "topic_title": "The Physics of UltraFast EV Charging",
+      "suggested_filename": "fast_charging_ions.mp4",
+      "why_flow_needed": "Showcasing lithium-ion highway flow inside high-capacity battery cells safely.",
+      "flow_prompt_en": "Cutaway view of a lithium-ion battery cell interior, glowing energetic ions rushing through separator membrane during ultra-fast charging, 9:16 vertical, photorealistic macro, vibrant electric blue and gold hues, 4k.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Sun 04:00 WIB",
+      "topic_title": "NextGen MicroLED Display Breakthroughs Analyzed",
+      "suggested_filename": "micro_led_grid.mp4",
+      "why_flow_needed": "Sub-pixel microscopic precision and extreme brightness require crisp CGI fidelity.",
+      "flow_prompt_en": "Extreme macro shot of microscopic self-illuminating RGB LED pixels turning on and off individually, ultra-high resolution screen matrix, 9:16 vertical, photorealistic, vivid colors, futuristic technology display, 4k.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    }
+  ]
+}

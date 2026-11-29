@@ -1,209 +1,280 @@
 {
-  "week_ending": "2026-11-25",
-  "summary": "Bill_Explains weekly telemetry audit (25 videos checked; 0 subscribers, 41 total views). [Fallback 0-token analytics summary — Gemini LLM temporarily rate-limited: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1b]",
+  "week_ending": "2026-11-29",
+  "summary": "This week Bill_Explains published 10 Shorts, bringing the channel total to 34 videos and 3,561 total views (subscribers at 2). The channel is at 0.05% progress toward the 3M views YPP Shorts monetization tier and 0.4% toward the 500 subscriber tier. Top-performing content continues to be driven by everyday materials and engineering curiosities, notably 'Why Teflon Actually Sticks' (1,360 views) and 'The Glass Stays Cold' (816 views). International reach remains strong with 73.78% non-ID views across the US, UK, AU, and CA.",
   "top_performing_patterns": [
-    "Top performing Shorts so far: 'BAHAGIA ITU CUMA LETUPAN 2 DETIK: OTAK MANUSIA GA DIDESAIN UNTUK BAHAGIA!!' (8 views), 'DR. TIRTA UNGKAP CARA AMAN BUAT MULAI OLAHRAGA' (6 views), 'Cooking's Biggest Mystery' (4 views)",
-    "Tight 38-48s everyday tech curiosity scripts with zero-spoiler 3-6 word titles"
+    "Everyday materials and engineering breakdowns ('Why Teflon Actually Sticks', 'The Glass Stays Cold') outperform standard tech news by 3-5x in views and likes.",
+    "Hook lines anchored in physical household objects with high visual contrast ('If absolutely nothing sticks to Teflon...') drive stronger viewer retention.",
+    "Consistent daily publishing schedule across EVERYDAY_TECH and TECH_RADAR sections maintains viewer discovery momentum."
   ],
   "bottlenecks_and_weaknesses": [
-    "Lower-view baseline videos: 'MISKIN: SALAH PEMERINTAH!!!!' (0 views), 'KEMO VS BELAJAR: SAMA-SAMA SAKIT!!' (0 views)",
-    "Gemini API RPM/RPD saturation during peak audit window — retry/fallback kept delivery intact"
+    "Legacy Indonesian economic and political commentary shorts ('MISKIN: SALAH PEMERINTAH!!!!', etc.) generate zero views and dilute the science/tech channel authority.",
+    "Low comment interaction and community engagement on technical posts limit algorithmic amplification.",
+    "Occasional Gemini API rate limits (429 errors) required telemetry fallbacks during peak audit windows."
   ],
   "topic_performance_highlights": [
-    "Top topics: 'BAHAGIA ITU CUMA LETUPAN 2 DETIK: OTAK MANUSIA GA DIDESAIN UNTUK BAHAGIA!!' (8 views), 'DR. TIRTA UNGKAP CARA AMAN BUAT MULAI OLAHRAGA' (6 views), 'Cooking's Biggest Mystery' (4 views)",
-    "Pillar coverage tracked across 5 everyday sci-tech pillars"
+    "Materials discipline led the week with 'Why Teflon Actually Sticks' achieving 1,360 views and 15 likes.",
+    "Engineering discipline showed high efficiency with 'The Glass Stays Cold' capturing 816 views with zero revisions.",
+    "Legacy non-science uploads ('MISKIN: SALAH PEMERINTAH!!!!', 'KEMO VS BELAJAR') recorded 0 views, confirming the necessity of a strict science/tech focus.",
+    "Gadgets discipline performed steadily with 'How Dead Phones Pay' (212 views) and 'Your phone's secret lasers' (328 views)."
   ],
   "next_week_topic_map": [
     {
       "day_label": "Mon",
       "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "engineering",
-      "planned_topic": "Why Induction Stoves Stay Cool",
-      "rationale": "Fill untapped engineering gap with magnetic induction physics."
+      "discipline": "biotech",
+      "planned_topic": "Why Apple Watches Track Blood Oxygen",
+      "rationale": "Fulfill pending audience request @ChemAYL-00"
     },
     {
       "day_label": "Mon",
       "slot_time_wib": "21:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "energy",
-      "planned_topic": "How Electric Cars Regenerate Braking",
-      "rationale": "Fill untapped energy gap with regenerative braking mechanics."
-    },
-    {
-      "day_label": "Tue",
-      "slot_time_wib": "04:00",
-      "section": "EVERYDAY_TECH",
       "discipline": "materials",
-      "planned_topic": "Why Nothing Sticks Here",
-      "rationale": "Boost materials discipline following high-performing past tests."
+      "planned_topic": "Why Nothing Sticks to This Pan",
+      "rationale": "Capitalize on high-performing materials discipline win"
     },
     {
       "day_label": "Tue",
-      "slot_time_wib": "21:00",
-      "section": "EVERYDAY_TECH",
-      "discipline": "gadgets",
-      "planned_topic": "How Phones Pay Without Battery",
-      "rationale": "Boost gadgets discipline using passive NFC coupling."
-    },
-    {
-      "day_label": "Wed",
       "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "biotech",
-      "planned_topic": "Why Blue Light Tricks Brain",
-      "rationale": "Boost biotech discipline with circadian rhythm science."
+      "discipline": "energy",
+      "planned_topic": "How Electric Cars Refuel While Braking",
+      "rationale": "Fill untapped energy pillar gap"
     },
     {
-      "day_label": "Wed",
+      "day_label": "Tue",
       "slot_time_wib": "21:00",
       "section": "EVERYDAY_TECH",
       "discipline": "engineering",
-      "planned_topic": "Why Airplane Windows Have Holes",
-      "rationale": "Explore engineering pressure equalization phenomena."
+      "planned_topic": "Why Bridges Have Weird Metal Teeth",
+      "rationale": "Top-performing engineering discipline consistency"
+    },
+    {
+      "day_label": "Wed",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "How Solar Panels Turn Sunlight Into Power",
+      "rationale": "Expand untrapped energy pillar"
+    },
+    {
+      "day_label": "Wed",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "Why Your Phone Glass Survives Drops",
+      "rationale": "Scale top-performing materials segment"
     },
     {
       "day_label": "Thu",
       "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
       "discipline": "energy",
-      "planned_topic": "How Solar Panels Make Power",
-      "rationale": "Deep dive into photovoltaic p-n junction physics."
+      "planned_topic": "Why Power Lines Buzz in Rain",
+      "rationale": "Address everyday physical curiosity in energy"
     },
     {
       "day_label": "Thu",
       "slot_time_wib": "21:00",
       "section": "EVERYDAY_TECH",
       "discipline": "biotech",
-      "planned_topic": "How Smartwatches Read Pulse",
-      "rationale": "Explore optical photoplethysmography sensor tech."
+      "planned_topic": "Why VR Headsets Make You Dizzy",
+      "rationale": "Balance steady biotech request patterns"
     },
     {
       "day_label": "Fri",
       "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "gadgets",
-      "planned_topic": "Why Face ID Works Dark",
-      "rationale": "Highlight infrared dot projector mechanics in gadgets."
+      "discipline": "energy",
+      "planned_topic": "Why White Roofs Cool Whole Cities",
+      "rationale": "Broaden everyday urban energy topics"
     },
     {
       "day_label": "Fri",
       "slot_time_wib": "21:00",
       "section": "EVERYDAY_TECH",
       "discipline": "materials",
-      "planned_topic": "How Filters Clean Dirty Water",
-      "rationale": "Activated carbon micropore adsorption in everyday life."
+      "planned_topic": "Why Car Windows Shatter Into Pebbles",
+      "rationale": "Leverage proven high visual contrast material breakdowns"
     },
     {
       "day_label": "Sat",
       "slot_time_wib": "04:00",
       "section": "TECH_RADAR",
       "discipline": "energy",
-      "planned_topic": "Solid State Battery Breakthroughs",
-      "rationale": "Weekend Tech Radar on solid-state battery safety."
+      "planned_topic": "Inside NextGen SolidState Battery Safety",
+      "rationale": "Weekend tech radar directive on solid-state batteries"
     },
     {
       "day_label": "Sat",
       "slot_time_wib": "21:00",
       "section": "TECH_RADAR",
       "discipline": "energy",
-      "planned_topic": "Ultra Fast EV Charging Tech",
-      "rationale": "Weekend Tech Radar on rapid charging innovations."
+      "planned_topic": "The Physics of UltraFast EV Charging",
+      "rationale": "Weekend tech radar directive on charging physics"
     },
     {
       "day_label": "Sun",
       "slot_time_wib": "04:00",
       "section": "TECH_RADAR",
       "discipline": "gadgets",
-      "planned_topic": "Next Gen Micro LED Displays",
-      "rationale": "Weekend Tech Radar on next-gen micro-LED screens."
+      "planned_topic": "NextGen MicroLED Display Breakthroughs Analyzed",
+      "rationale": "Weekend tech radar directive on micro-LEDs"
     },
     {
       "day_label": "Sun",
       "slot_time_wib": "21:00",
       "section": "TECH_RADAR",
       "discipline": "engineering",
-      "planned_topic": "Silicon Photonics Chip Revolution",
-      "rationale": "Weekend Tech Radar on optical silicon chips."
+      "planned_topic": "Silicon Photonics Chip Architecture Explained",
+      "rationale": "Weekend tech radar directive on silicon photonics"
     }
   ],
   "flow_clip_prompts": [
     {
-      "slot_label": "Mon 04:00 WIB (Engineering)",
-      "topic_title": "Why Induction Stoves Stay Cool",
-      "suggested_filename": "induction_coil_glow.mp4",
-      "why_flow_needed": "Visualizes invisible high-frequency magnetic fields generating eddy currents inside cookware.",
-      "flow_prompt_en": "Extreme macro close-up, 9:16 vertical, glowing induction cooktop coil generating invisible magnetic waves, microscopic eddy currents swirling inside metal pan base, hyper-realistic, 8k resolution, cinematic lighting, no text, no watermark.",
+      "slot_label": "Mon 21:00 WIB",
+      "topic_title": "Why Nothing Sticks to This Pan",
+      "suggested_filename": "ptfe_water_bead.mp4",
+      "why_flow_needed": "Extreme macro droplet sliding off non-stick coating requires high visual contrast.",
+      "flow_prompt_en": "Extreme macro close-up, water droplet bouncing and sliding effortlessly off a dark non-stick frying pan surface, hydrophobic coating effect, 9:16 vertical, photorealistic, sharp focus, studio lighting, no text, 4k.",
       "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
       "estimated_credits": 20
     },
     {
-      "slot_label": "Mon 21:00 WIB (Energy)",
-      "topic_title": "How Electric Cars Regenerate Braking",
-      "suggested_filename": "regen_brake_rotor.mp4",
-      "why_flow_needed": "Illustrates dynamic motor reversal converting kinetic energy back into electrical charge.",
-      "flow_prompt_en": "Cinematic vertical macro shot, 9:16, electric car brake rotor and copper stator spinning in reverse, glowing blue electrical current flowing back into lithium battery pack, dark workshop backdrop, photorealistic, no text, no watermark.",
+      "slot_label": "Tue 04:00 WIB",
+      "topic_title": "How Electric Cars Refuel While Braking",
+      "suggested_filename": "regenerative_brake_glow.mp4",
+      "why_flow_needed": "Visualizing invisible magnetic induction and electric current generation inside wheels.",
+      "flow_prompt_en": "Cinematic macro shot of an electric car brake rotor glowing with blue energy lines as magnetic fields activate, regenerative braking mechanism, 9:16 vertical, photorealistic, high detail, cyberpunk tech aesthetic, 4k.",
       "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
       "estimated_credits": 20
     },
     {
-      "slot_label": "Tue 04:00 WIB (Materials)",
-      "topic_title": "Why Nothing Sticks Here",
-      "suggested_filename": "ptfe_surface_repel.mp4",
-      "why_flow_needed": "Demonstrates molecular fluorine-shielded PTFE chains repelling viscous liquid droplets.",
-      "flow_prompt_en": "Macro 9:16 vertical video, water droplet bouncing completely off non-stick fluorine polymer surface, ultra-low surface tension physics, extreme detail, slow motion, studio lighting, photorealistic, no text, no watermark.",
+      "slot_label": "Wed 21:00 WIB",
+      "topic_title": "Why Your Phone Glass Survives Drops",
+      "suggested_filename": "ion_exchange_glass.mp4",
+      "why_flow_needed": "Microscopic molecular ion swapping requires stylized high-impact scientific animation.",
+      "flow_prompt_en": "Macro animation of glass surface under extreme stress, potassium ions embedding into silica network, stress compression layer glowing, 9:16 vertical, photorealistic scientific visualization, high contrast, 4k.",
       "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
       "estimated_credits": 20
     },
     {
-      "slot_label": "Thu 21:00 WIB (Biotech)",
-      "topic_title": "How Smartwatches Read Pulse",
-      "suggested_filename": "ppg_wrist_sensor.mp4",
-      "why_flow_needed": "Shows green LED light absorption through skin capillaries to measure blood volume.",
-      "flow_prompt_en": "Macro vertical shot, 9:16, smartwatch optical sensor flashing green light onto human wrist skin, subsurface red capillary blood vessels pulsing rhythmically, medical tech aesthetic, hyper-detailed, no text, no watermark.",
+      "slot_label": "Sat 21:00 WIB",
+      "topic_title": "The Physics of UltraFast EV Charging",
+      "suggested_filename": "fast_charging_ions.mp4",
+      "why_flow_needed": "Showcasing lithium-ion highway flow inside high-capacity battery cells safely.",
+      "flow_prompt_en": "Cutaway view of a lithium-ion battery cell interior, glowing energetic ions rushing through separator membrane during ultra-fast charging, 9:16 vertical, photorealistic macro, vibrant electric blue and gold hues, 4k.",
       "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
       "estimated_credits": 20
     },
     {
-      "slot_label": "Sat 04:00 WIB (Tech Radar)",
-      "topic_title": "Solid State Battery Breakthroughs",
-      "suggested_filename": "solid_state_ions.mp4",
-      "why_flow_needed": "Visualizes lithium-ion migration across a solid electrolyte ceramic separator.",
-      "flow_prompt_en": "Futuristic macro 9:16 vertical render, lithium ions rapidly migrating through solid ceramic electrolyte membrane, glowing energy particles, clean tech laboratory lighting, photorealistic, no text, no watermark.",
+      "slot_label": "Sun 04:00 WIB",
+      "topic_title": "NextGen MicroLED Display Breakthroughs Analyzed",
+      "suggested_filename": "micro_led_grid.mp4",
+      "why_flow_needed": "Sub-pixel microscopic precision and extreme brightness require crisp CGI fidelity.",
+      "flow_prompt_en": "Extreme macro shot of microscopic self-illuminating RGB LED pixels turning on and off individually, ultra-high resolution screen matrix, 9:16 vertical, photorealistic, vivid colors, futuristic technology display, 4k.",
       "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
       "estimated_credits": 20
     }
   ],
   "agent_1_directives": [
-    "Prioritize underrepresented everyday sci-tech pillars and avoid duplicate titles."
+    "Focus 100% of ideation on everyday science, engineering, materials, gadgets, and biotech.",
+    "Avoid political or economic commentary topics that yield zero scientific discovery value."
   ],
   "agent_2_directives": [
-    "Keep 3-6 word zero-spoiler hooks anchored in recognizable daily-life objects."
+    "Ensure all hook lines are 3-6 words, zero-spoiler, and anchored in tangible physical objects.",
+    "Refine question hooks to increase immediate viewer curiosity."
   ],
   "agent_3_directives": [
-    "Maintain 38-48s brisk pacing on weekdays and 45-55s TECH_RADAR depth on weekends."
+    "Maintain strict 38-48s pacing for weekdays and 45-55s depth for weekend TECH_RADAR.",
+    "Incorporate distinct mechanistic engines into storyboard scenes to avoid repetition."
+  ],
+  "agent_4_animator_directives": [
+    "Expand mechanistic visualization beyond magnetic induction by utilizing optical emission and phase thermal presets.",
+    "Ensure all actor labels and result callouts remain concise and legible on mobile screens."
   ],
   "agent_5_directives": [
-    "Reject off-topic B-roll early and verify clean legible subtitles."
+    "Reject off-topic B-roll immediately during QA v1 and verify clean subtitle alignment.",
+    "Check audio levels and pacing to ensure high retention percentages."
   ],
   "agent_6_directives": [
-    "Prefer sharp macro tech/lab clips and mechanistic circuit overlays."
+    "Prioritize macro laboratory footage and mechanistic circuit overlays over generic stock video.",
+    "Maintain clean naming conventions for auto-matched MP4 files."
   ],
-  "workflow_efficiency_summary": "Generated via 0-token deterministic telemetry fallback after Gemini rate-limit.",
+  "mechanism_audit_summary": "Mechanistic animations were successfully introduced in key episodes like 'How Dead Phones Pay' using `magnetic_induction` and `circuit_signal`. However, reliance on a single engine across multiple scenes indicates a need for broader utilization of the 12 built-in engines, particularly `optical_emission` and `phase_thermal`.",
+  "mechanism_mismatches": [
+    "Episode ep_20261126_2122 reused `magnetic_induction` for consecutive scenes; diversifying into `circuit_signal` earlier would improve visual accuracy."
+  ],
+  "new_mechanism_presets": [
+    {
+      "preset_id": "phase_change_heat_pipe",
+      "label_title": "VAPOR PHASE HEAT PIPE",
+      "engine_kind": "phase_thermal",
+      "accent_color": "orange",
+      "trigger_keywords": [
+        "vapor",
+        "chamber",
+        "cooling",
+        "heat pipe",
+        "laptop",
+        "thermal"
+      ],
+      "default_actor_a": "Hot CPU Base",
+      "default_actor_b": "Boiling Fluid",
+      "default_result": "Rapid Heat Dissipation",
+      "rationale": "Visualizes thermal phase change inside modern smartphone and laptop cooling systems."
+    },
+    {
+      "preset_id": "piezoelectric_spark_grid",
+      "label_title": "PIEZOELECTRIC CRYSTAL STRESS",
+      "engine_kind": "crystal_lattice",
+      "accent_color": "purple",
+      "trigger_keywords": [
+        "piezo",
+        "igniter",
+        "spark",
+        "crystal",
+        "pressure",
+        "lighter"
+      ],
+      "default_actor_a": "Mechanical Force",
+      "default_actor_b": "Quartz Crystal",
+      "default_result": "High-Voltage Spark!",
+      "rationale": "Demonstrates mechanical stress generating electrical charges in everyday consumer items."
+    }
+  ],
+  "workflow_efficiency_summary": "Production velocity remained stable across 10 published videos this week. Revisions averaged 0.2 per episode, and topic retry counts remained minimal. Gemini API rate limits were successfully mitigated using automated fallback models.",
   "token_and_cost_optimizations": [
-    "Keep cron offsets staggered from sibling channel to preserve Gemini quota."
+    "Stagger cron execution offsets from sibling channels to prevent Gemini API rate limiting (429 errors).",
+    "Cache successful storyboard templates to reduce token consumption during Agent 3 script generation."
   ],
   "next_week_experiments": [
-    "Test faster 1.5s physical hook opening vs question hook on weekday slots."
+    "Test 1.5-second ultra-fast physical drop hooks versus question-based hooks on weekday slots.",
+    "Experiment with interactive viewer comment CTAs ('Team A vs Team B') to boost engagement."
   ],
   "recommended_weekend_hours_wib": [
     "04:00",
     "21:00"
   ],
   "tech_radar_weekend_directives": [
-    "Solid-state battery safety & charging breakthroughs",
-    "Next-gen micro-LED & silicon photonics chips"
+    "Explore solid-state battery safety innovations and ultra-fast charging physics.",
+    "Analyze next-generation micro-LED displays and silicon photonics chip architecture."
   ],
-  "audience_requests": [],
-  "audience_geo_insights": "Top countries summary: Pending Analytics threshold"
+  "audience_requests": [
+    {
+      "request_id": "req_001",
+      "requester_name": "@ChemAYL-00",
+      "source_comment": "Apple",
+      "source_video_id": "PWoNfrFiY7Q",
+      "source_comment_id": "UgxaPyS6pc467KY_xlh4AaABAg",
+      "topic_title": "Why Apple Watches Track Blood Oxygen",
+      "discipline": "biotech",
+      "status": "pending",
+      "created_week": "2026-11-29",
+      "fulfilled_episode_id": null,
+      "fulfilled_youtube_url": null
+    }
+  ],
+  "audience_geo_insights": "International viewership accounts for 73.78% of total views (analytics total 1,129 views), led by the United States (224 views), Great Britain (120 views), Australia (87 views), and Canada (66 views). This confirms that English-language everyday science content successfully resonates with Western Tier-1 geo markets."
 }

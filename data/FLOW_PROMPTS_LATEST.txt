@@ -1,4 +1,4 @@
-PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-11-25)
+PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-11-29)
 ====================================================================
 
 1) LINK MENUJU GOOGLE AI FLOW
@@ -13,8 +13,8 @@ PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-11-25)
 
 3) LETAK FILE PROMPT MINGGUAN
    - Langsung di badan email ini (lihat bagian #5 di bawah)
-   - Google Drive : Kimiabill_Studio / Flow_Clip_Bank / PROMPT_GOOGLE_FLOW_TERBARU.txt (https://drive.google.com/file/d/1PnSYKIREKt3Dpe5-YVLbJECGKBm0t6Mw/view?usp=drivesdk)
-   - GitHub Repo  : data/FLOW_PROMPTS_LATEST.txt & data/weekly_audits/FLOW_PROMPTS_2026-11-25.txt
+   - Google Drive : Kimiabill_Studio / Flow_Clip_Bank / PROMPT_GOOGLE_FLOW_TERBARU.txt (https://drive.google.com/file/d/1lu-RUBWMa8arRNsJuvHh628gqLJHP-72/view?usp=drivesdk)
+   - GitHub Repo  : data/FLOW_PROMPTS_LATEST.txt & data/weekly_audits/FLOW_PROMPTS_2026-11-29.txt
 
 4) CEK SISA KREDIT & PERENCANAAN PENGGUNAAN
    Agent tidak dapat membaca sisa kredit Google Flow secara otomatis karena tidak ada API saldo akun Google One/Flow.
@@ -27,39 +27,39 @@ Opsional: isi angka sisa kredit di GitHub Repo Variable `FLOW_CREDITS_REMAINING`
 
 5) DAFTAR PROMPT SIAP SALIN KE GOOGLE AI FLOW (PILIHAN SAJA, TIDAK SEMUANYA)
 --------------------------------------------------------------------
-[1] Mon 04:00 WIB (Engineering) | Topik: Why Induction Stoves Stay Cool
-    Simpan di Drive sebagai : induction_coil_glow.mp4
+[1] Mon 21:00 WIB | Topik: Why Nothing Sticks to This Pan
+    Simpan di Drive sebagai : ptfe_water_bead.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Visualizes invisible high-frequency magnetic fields generating eddy currents inside cookware.
+    Kenapa pakai Flow       : Extreme macro droplet sliding off non-stick coating requires high visual contrast.
     PROMPT (Copy-Paste)     :
-    Extreme macro close-up, 9:16 vertical, glowing induction cooktop coil generating invisible magnetic waves, microscopic eddy currents swirling inside metal pan base, hyper-realistic, 8k resolution, cinematic lighting, no text, no watermark.
+    Extreme macro close-up, water droplet bouncing and sliding effortlessly off a dark non-stick frying pan surface, hydrophobic coating effect, 9:16 vertical, photorealistic, sharp focus, studio lighting, no text, 4k.
 
-[2] Mon 21:00 WIB (Energy) | Topik: How Electric Cars Regenerate Braking
-    Simpan di Drive sebagai : regen_brake_rotor.mp4
+[2] Tue 04:00 WIB | Topik: How Electric Cars Refuel While Braking
+    Simpan di Drive sebagai : regenerative_brake_glow.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Illustrates dynamic motor reversal converting kinetic energy back into electrical charge.
+    Kenapa pakai Flow       : Visualizing invisible magnetic induction and electric current generation inside wheels.
     PROMPT (Copy-Paste)     :
-    Cinematic vertical macro shot, 9:16, electric car brake rotor and copper stator spinning in reverse, glowing blue electrical current flowing back into lithium battery pack, dark workshop backdrop, photorealistic, no text, no watermark.
+    Cinematic macro shot of an electric car brake rotor glowing with blue energy lines as magnetic fields activate, regenerative braking mechanism, 9:16 vertical, photorealistic, high detail, cyberpunk tech aesthetic, 4k.
 
-[3] Tue 04:00 WIB (Materials) | Topik: Why Nothing Sticks Here
-    Simpan di Drive sebagai : ptfe_surface_repel.mp4
+[3] Wed 21:00 WIB | Topik: Why Your Phone Glass Survives Drops
+    Simpan di Drive sebagai : ion_exchange_glass.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Demonstrates molecular fluorine-shielded PTFE chains repelling viscous liquid droplets.
+    Kenapa pakai Flow       : Microscopic molecular ion swapping requires stylized high-impact scientific animation.
     PROMPT (Copy-Paste)     :
-    Macro 9:16 vertical video, water droplet bouncing completely off non-stick fluorine polymer surface, ultra-low surface tension physics, extreme detail, slow motion, studio lighting, photorealistic, no text, no watermark.
+    Macro animation of glass surface under extreme stress, potassium ions embedding into silica network, stress compression layer glowing, 9:16 vertical, photorealistic scientific visualization, high contrast, 4k.
 
-[4] Thu 21:00 WIB (Biotech) | Topik: How Smartwatches Read Pulse
-    Simpan di Drive sebagai : ppg_wrist_sensor.mp4
+[4] Sat 21:00 WIB | Topik: The Physics of UltraFast EV Charging
+    Simpan di Drive sebagai : fast_charging_ions.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Shows green LED light absorption through skin capillaries to measure blood volume.
+    Kenapa pakai Flow       : Showcasing lithium-ion highway flow inside high-capacity battery cells safely.
     PROMPT (Copy-Paste)     :
-    Macro vertical shot, 9:16, smartwatch optical sensor flashing green light onto human wrist skin, subsurface red capillary blood vessels pulsing rhythmically, medical tech aesthetic, hyper-detailed, no text, no watermark.
+    Cutaway view of a lithium-ion battery cell interior, glowing energetic ions rushing through separator membrane during ultra-fast charging, 9:16 vertical, photorealistic macro, vibrant electric blue and gold hues, 4k.
 
-[5] Sat 04:00 WIB (Tech Radar) | Topik: Solid State Battery Breakthroughs
-    Simpan di Drive sebagai : solid_state_ions.mp4
+[5] Sun 04:00 WIB | Topik: NextGen MicroLED Display Breakthroughs Analyzed
+    Simpan di Drive sebagai : micro_led_grid.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Visualizes lithium-ion migration across a solid electrolyte ceramic separator.
+    Kenapa pakai Flow       : Sub-pixel microscopic precision and extreme brightness require crisp CGI fidelity.
     PROMPT (Copy-Paste)     :
-    Futuristic macro 9:16 vertical render, lithium ions rapidly migrating through solid ceramic electrolyte membrane, glowing energy particles, clean tech laboratory lighting, photorealistic, no text, no watermark.
+    Extreme macro shot of microscopic self-illuminating RGB LED pixels turning on and off individually, ultra-high resolution screen matrix, 9:16 vertical, photorealistic, vivid colors, futuristic technology display, 4k.
 
 -- Kimiabill Studio Automated Planner

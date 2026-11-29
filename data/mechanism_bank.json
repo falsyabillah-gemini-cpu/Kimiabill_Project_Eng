@@ -216,6 +216,46 @@
       "default_result": "Tap Detected!",
       "created_by": "seed_bank",
       "created_week": "2026-11-26"
+    },
+    {
+      "preset_id": "phase_change_heat_pipe",
+      "label_title": "VAPOR PHASE HEAT PIPE",
+      "engine_kind": "phase_thermal",
+      "accent_color": "orange",
+      "trigger_keywords": [
+        "vapor",
+        "chamber",
+        "cooling",
+        "heat pipe",
+        "laptop",
+        "thermal"
+      ],
+      "default_actor_a": "Hot CPU Base",
+      "default_actor_b": "Boiling Fluid",
+      "default_result": "Rapid Heat Dissipation",
+      "rationale": "Visualizes thermal phase change inside modern smartphone and laptop cooling systems.",
+      "created_by": "agent8_weekly_audit",
+      "created_week": "2026-11-29"
+    },
+    {
+      "preset_id": "piezoelectric_spark_grid",
+      "label_title": "PIEZOELECTRIC CRYSTAL STRESS",
+      "engine_kind": "crystal_lattice",
+      "accent_color": "purple",
+      "trigger_keywords": [
+        "piezo",
+        "igniter",
+        "spark",
+        "crystal",
+        "pressure",
+        "lighter"
+      ],
+      "default_actor_a": "Mechanical Force",
+      "default_actor_b": "Quartz Crystal",
+      "default_result": "High-Voltage Spark!",
+      "rationale": "Demonstrates mechanical stress generating electrical charges in everyday consumer items.",
+      "created_by": "agent8_weekly_audit",
+      "created_week": "2026-11-29"
     }
   ]
 }

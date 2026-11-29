@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "request_id": "req_001",
+    "requester_name": "@ChemAYL-00",
+    "source_comment": "Apple",
+    "source_video_id": "PWoNfrFiY7Q",
+    "source_comment_id": "UgxaPyS6pc467KY_xlh4AaABAg",
+    "topic_title": "Why Apple Watches Track Blood Oxygen",
+    "discipline": "biotech",
+    "status": "pending",
+    "created_week": "2026-11-29",
+    "fulfilled_episode_id": null,
+    "fulfilled_youtube_url": null
+  }
+]
