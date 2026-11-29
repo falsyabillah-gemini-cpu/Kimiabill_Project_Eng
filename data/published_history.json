@@ -192,5 +192,23 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261129_211649_r1t2",
+    "published_at_wib": "2026-11-29T21:20:38+07:00",
+    "title": "Why Your Phone Screen Ages",
+    "discipline": "gadgets",
+    "section": "TECH_RADAR",
+    "youtube_url": "https://youtube.com/shorts/ACTw79rcBX8",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1z2x9Ez1ud8iP1maXK85Z7A8OGSvgbmuF",
+    "qa_score": null,
+    "duration_sec": 27.8,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
