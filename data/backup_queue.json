@@ -19,5 +19,26 @@
     "pinned_comment": "Team STRIPES or Team EVEN? Comment STRIPES or EVEN! 👇 What everyday tech should we decode next?",
     "source_reason": "telegram_save_backup",
     "queued_at": "2026-11-27T01:04:39+07:00"
+  },
+  {
+    "episode_id": "ep_20261129_224101",
+    "topic_title": "Why Fast Charging Hits A Wall",
+    "topic_slug": "why-fast-charging-hits-wall",
+    "pillar": "energy",
+    "section_tag": "TECH_RADAR",
+    "source_url": "Nature Energy (2021) - Lithium dendrite formation during fast charging, doi:10.1038/s41560-021-00848-z",
+    "youtube_video_id": "DL5lDOzmiDQ",
+    "youtube_url": "https://youtube.com/shorts/DL5lDOzmiDQ",
+    "drive_url": "https://drive.google.com/drive/folders/1vRWixI1JjsBuNawwDEiCdnLuee_CHIYA",
+    "video_artifact_ref": "46279726337:studio-episode-46279726337",
+    "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261129_224101/FINAL_why-fast-charging-hits-wall_1080p.mp4",
+    "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261129_224101/THUMBNAIL_why-fast-charging-hits-wall_9x16.jpg",
+    "footage_tier_summary": "tier_1_video=3, tier_2_photo_ken_burns=2",
+    "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+    "duration_sec": 32.9,
+    "qa_summary": "Score 9.2/10 (Vis 9.5, Sub 9.0, Aud 9.0)",
+    "pinned_comment": "Team FAST or SLOW? Comment FAST or SLOW! What everyday tech should we decode next?",
+    "source_reason": "manual_backup_run",
+    "queued_at": "2026-11-29T22:44:47+07:00"
   }
 ]
