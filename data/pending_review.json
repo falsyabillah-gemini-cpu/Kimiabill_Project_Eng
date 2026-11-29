@@ -21,13 +21,13 @@
       "qa_summary": "Score 9.5/10 (Vis 9.5, Sub 10.0, Aud 9.0)",
       "pinned_comment": "Team DARK or LIGHT? Comment your pick! 👇 What everyday tech should we decode next?",
       "duration_sec": 29.6,
-      "target_publish_iso": "2026-11-27T21:00:00+07:00",
-      "telegram_message_id": null,
+      "target_publish_iso": "2026-11-29T21:00:00+07:00",
+      "telegram_message_id": 135,
       "reminder_sent": false,
-      "status": "saved_as_backup",
+      "status": "awaiting_review",
       "ai_audit_result": null,
       "created_at": "2026-11-27T00:28:28+07:00",
-      "updated_at": "2026-11-27T00:28:28+07:00"
+      "updated_at": "2026-11-29T20:39:53+07:00"
     },
     "ep_20261127_003422": {
       "episode_id": "ep_20261127_003422",
