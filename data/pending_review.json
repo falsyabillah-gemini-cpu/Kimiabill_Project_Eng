@@ -24,10 +24,10 @@
       "target_publish_iso": "2026-11-29T21:00:00+07:00",
       "telegram_message_id": 135,
       "reminder_sent": false,
-      "status": "awaiting_review",
+      "status": "superseded",
       "ai_audit_result": null,
       "created_at": "2026-11-27T00:28:28+07:00",
-      "updated_at": "2026-11-29T20:39:53+07:00"
+      "updated_at": "2026-11-29T20:46:21+07:00"
     },
     "ep_20261127_003422": {
       "episode_id": "ep_20261127_003422",
@@ -196,6 +196,34 @@
       "ai_audit_result": null,
       "created_at": "2026-11-28T21:17:01+07:00",
       "updated_at": "2026-11-28T21:25:45+07:00"
+    },
+    "ep_20261129_204643_r1t2": {
+      "episode_id": "ep_20261129_204643_r1t2",
+      "slot": "slot_2100",
+      "topic_title": "Your Fridge Steals Heat",
+      "topic_slug": "fridge-heat-heist",
+      "pillar": "engineering",
+      "section_tag": "TECH_RADAR",
+      "source_url": "MIT School of Engineering (2023) - How Refrigerators Work",
+      "youtube_video_id": "0uiLYUIZFOo",
+      "youtube_url": "https://youtube.com/shorts/0uiLYUIZFOo",
+      "drive_url": "https://drive.google.com/drive/folders/1vvL4u-81RoR99z05eYHL6HSsgkiSv48U",
+      "video_artifact_ref": "46269130050:studio-episode-46269130050",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261129_204643_r1t2/FINAL_fridge-heat-heist_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261129_204643_r1t2/THUMBNAIL_fridge-heat-heist_9x16.jpg",
+      "footage_tier_summary": "tier_2_photo_ken_burns=4, tier_3_ai_scene_ken_burns=1, tier_1_video=1",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 1,
+      "qa_summary": "Score 9.2/10 (Vis 9.5, Sub 9.0, Aud 9.0)",
+      "pinned_comment": "Team ICE or COLD? Comment below! 👇 What everyday tech should we decode next?",
+      "duration_sec": 36.8,
+      "target_publish_iso": "2026-11-29T21:00:00+07:00",
+      "telegram_message_id": 142,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-11-29T20:53:09+07:00",
+      "updated_at": "2026-11-29T20:53:14+07:00"
     }
   }
 }
