@@ -210,5 +210,23 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261130_205837_r2t2",
+    "published_at_wib": "2026-11-30T21:06:38+07:00",
+    "title": "The Black Powder Trap",
+    "discipline": "biotech",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/EiyMkzw-BkM",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/15VqxYejCNioDJbmdzOMC9QUAHh1Vmh5p",
+    "qa_score": null,
+    "duration_sec": 31.1,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
