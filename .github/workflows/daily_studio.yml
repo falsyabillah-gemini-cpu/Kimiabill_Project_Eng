@@ -2,10 +2,11 @@ name: Daily Auto-Video (Bill_Explains Sci-Tech)
 
 on:
   schedule:
-    # Slot 1 (default DAILY_VIDEO_COUNT=1): Produce 19:30 WIB (12:30 UTC) -> Audit -> Publish 21:00 WIB (09:00 EST)
-    - cron: "30 12 * * *"
-    # Slot 2 (only when vars.DAILY_VIDEO_COUNT == '2'): Produce 20:15 WIB (13:15 UTC) -> Audit -> Publish 04:00 WIB (16:00 EST)
-    - cron: "15 13 * * *"
+    # Off-peak odd minutes beat GitHub cron queue delays (typically 30-75m at :00/:30):
+    # Slot 1 (default DAILY_VIDEO_COUNT=1): Produce ~18:47 WIB (11:47 UTC) -> Audit 20:30/20:45 -> Publish 21:00 WIB
+    - cron: "47 11 * * *"
+    # Slot 2 (only when vars.DAILY_VIDEO_COUNT == '2'): Produce ~20:23 WIB (13:23 UTC) -> Audit 22:00/22:30 -> Publish 04:00 WIB
+    - cron: "23 13 * * *"
   repository_dispatch:
     types:
       - telegram_feedback
@@ -61,30 +62,26 @@ permissions:
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
+concurrency:
+  group: studio-${{ github.event.schedule || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   produce-video:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     outputs:
       skip_duplicate: ${{ steps.guard.outputs.skip }}
     steps:
-      - name: Guard Against Duplicate Slot or Disabled Slot 2
+      - name: Guard Disabled Slot 2
         id: guard
         env:
-          GH_TOKEN: ${{ github.token }}
           DAILY_COUNT: ${{ vars.DAILY_VIDEO_COUNT || '1' }}
         run: |
           SKIP="false"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "15 13 * * *" ] && [ "$DAILY_COUNT" != "2" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "23 13 * * *" ] && [ "$DAILY_COUNT" != "2" ]; then
             echo "Slot 2 (04:00 WIB) disabled because DAILY_VIDEO_COUNT=$DAILY_COUNT (!= 2)."
             SKIP="true"
-          fi
-          if [ "$SKIP" != "true" ] && [ "${{ github.event_name }}" = "schedule" ]; then
-            ACTIVE=$(gh run list -R "${{ github.repository }}" --workflow daily_studio.yml --limit 10 --json databaseId,status,displayTitle --jq "[.[] | select((.status == \"in_progress\" or .status == \"queued\") and (.databaseId != ${{ github.run_id }}) and (.displayTitle != \"telegram_feedback\"))] | length")
-            if [ "${ACTIVE:-0}" -gt 0 ]; then
-              echo "Another production run is already active — skipping duplicate schedule run."
-              SKIP="true"
-            fi
           fi
           echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
 
@@ -216,11 +213,11 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2' }}
-          CHIEF_EDITOR_MODEL: ${{ vars.CHIEF_EDITOR_MODEL || 'gemini-3.8-flash' }}
+          CHIEF_EDITOR_MODEL: ${{ vars.CHIEF_EDITOR_MODEL || 'gemini-2.5-flash' }}
           PUBLISH_MODE: ${{ inputs.publish_mode || 'draft' }}
           ALLOW_DIRECT_PUBLIC: "false"
-          STUDIO_SLOT: ${{ inputs.slot || ((github.event.schedule == '15 13 * * *') && 'slot_0400' || 'slot_2100') }}
-          TARGET_PUBLISH_TIME_WIB: ${{ inputs.target_publish_time_wib || ((github.event.schedule == '15 13 * * *' || inputs.slot == 'slot_0400') && '04:00' || '21:00') }}
+          STUDIO_SLOT: ${{ inputs.slot || ((github.event.schedule == '23 13 * * *') && 'slot_0400' || 'slot_2100') }}
+          TARGET_PUBLISH_TIME_WIB: ${{ inputs.target_publish_time_wib || ((github.event.schedule == '23 13 * * *' || inputs.slot == 'slot_0400') && '04:00' || '21:00') }}
           SKIP_IF_SLOT_PUBLISHED: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
           SAVE_AS_BACKUP: ${{ inputs.save_as_backup || 'false' }}
           ALLOW_BACKUP_FALLBACK: ${{ github.event_name == 'schedule' && 'true' || 'false' }}

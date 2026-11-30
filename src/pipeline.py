@@ -567,7 +567,7 @@ def run_agent_1_to_3(
             try:
                 fc = call_structured_agent(
                     provider=a3_cfg["provider"],
-                    model=agents_cfg.get("agents", {}).get("agent_6_asset_scout", {}).get("recommended_prod_model", "gemini-3.5-flash-lite"),
+                    model=agents_cfg.get("agents", {}).get("agent_6_asset_scout", {}).get("recommended_prod_model", "gemini-2.5-flash-lite"),
                     system_prompt=(
                         "You are a Science Communication Fact-Check Gate verifying an English Sci-Tech Shorts script + diagram storyboard BEFORE rendering.\n"
                         "Check strictly:\n"

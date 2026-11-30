@@ -2,12 +2,14 @@ name: Audit Reminder & AI Chief Editor Fallback
 
 on:
   schedule:
-    # Slot 1 (21:00 WIB target): 20:30 WIB reminder (13:30 UTC), 20:45 WIB AI fallback (13:45 UTC)
+    # Slot 1 (21:00 WIB target): 20:30 WIB reminder, 20:45 WIB AI fallback + 21:17 WIB catch-up fallback
     - cron: "30 13 * * *"
     - cron: "45 13 * * *"
-    # Slot 2 (04:00 WIB target, only when DAILY_VIDEO_COUNT == '2'): 22:00 WIB reminder (15:00 UTC), 22:30 WIB AI fallback (15:30 UTC)
+    - cron: "17 14 * * *"
+    # Slot 2 (04:00 WIB target, only when DAILY_VIDEO_COUNT == '2'): 22:00 WIB reminder, 22:30 WIB AI fallback + 23:11 WIB catch-up
     - cron: "0 15 * * *"
     - cron: "30 15 * * *"
+    - cron: "11 16 * * *"
   workflow_dispatch:
     inputs:
       action:
@@ -57,12 +59,12 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             case "${{ github.event.schedule }}" in
               "30 13 * * *") ACTION="remind"; SLOT="slot_2100" ;;
-              "45 13 * * *") ACTION="fallback"; SLOT="slot_2100" ;;
+              "45 13 * * *"|"17 14 * * *") ACTION="fallback"; SLOT="slot_2100" ;;
               "0 15 * * *")
                 ACTION="remind"; SLOT="slot_0400"
                 [ "$DAILY_COUNT" != "2" ] && SKIP="true"
                 ;;
-              "30 15 * * *")
+              "30 15 * * *"|"11 16 * * *")
                 ACTION="fallback"; SLOT="slot_0400"
                 [ "$DAILY_COUNT" != "2" ] && SKIP="true"
                 ;;

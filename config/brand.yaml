@@ -71,10 +71,10 @@ video:
 voice:
   prefer_elevenlabs: true
   engine: "edge_tts"
-  voice_name: "en-US-AndrewNeural"
+  voice_name: "en-US-GuyNeural"
   style_notes: "Warm, articulate, energetic young-adult male narrator — crisp pronunciation, upbeat Shorts pacing"
   rate: "+3%"
-  pitch: "+2Hz"
+  pitch: "+0Hz"
   target_wpm: [150, 178]
 
 audio_mix:

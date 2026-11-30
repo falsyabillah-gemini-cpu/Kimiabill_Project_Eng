@@ -1137,7 +1137,7 @@ def _batch_vision_screen_sheet(
 
         res = call_structured_agent(
             provider="auto",
-            model=os.environ.get("GEMINI_SCREEN_MODEL", "gemini-3.5-flash-lite"),
+            model=os.environ.get("GEMINI_SCREEN_MODEL", "gemini-2.5-flash-lite"),
             system_prompt=(
                 f"You are a calibrated Batch Visual QA Screener for '{get_brand_name()}', an Everyday Sci-Tech Shorts studio. "
                 "Inspect all numbered tiles (`shot_1`, `shot_2`, ...) in the attached contact sheet grid in ONE pass.\n"

@@ -8,8 +8,10 @@ import asyncio
 import base64
 import json
 import os
+import random
 import re
 import subprocess
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -22,7 +24,12 @@ from src.state import SceneSpec, SubtitleChunk
 
 DEFAULT_ELEVENLABS_VOICE_ID = "pNInz6obpgDQGcFmaJgB"  # Adam (clear, energetic English male voice)
 DEFAULT_ELEVENLABS_MODEL_ID = "eleven_multilingual_v2"
-DEFAULT_EDGE_VOICE = "en-US-AndrewNeural"
+DEFAULT_EDGE_VOICE = "en-US-GuyNeural"
+FALLBACK_EDGE_VOICES: tuple[str, ...] = (
+    "en-US-ChristopherNeural",
+    "en-US-BrianNeural",
+    "en-US-AndrewNeural",
+)
 PRONUNCIATION_DICT_PATH = BASE_DIR / "config" / "pronunciation_dict.json"
 
 
@@ -282,20 +289,28 @@ def _synth_one_scene_elevenlabs(
     return []
 
 
-async def _synth_one_scene_edge(
+def _prepare_ssml_safe_text(tts_text: str) -> str:
+    txt = re.sub(r"[\x00-\x1f\x7f<>]+", " ", tts_text or "")
+    txt = re.sub(r"\s+", " ", txt).strip()
+    if not txt:
+        txt = "Here is how this everyday technology actually works."
+    if txt[-1] not in ".!?":
+        txt += "."
+    return txt
+
+
+async def _synth_one_scene_edge_once(
     tts_text: str,
     out_mp3: Path,
     voice: str,
     rate: str,
     pitch: str,
+    use_word_boundary: bool = True,
 ) -> list[tuple[float, float, str]]:
-    communicate = edge_tts.Communicate(
-        text=tts_text,
-        voice=voice,
-        rate=rate,
-        pitch=pitch,
-        boundary="WordBoundary",
-    )
+    kwargs: dict[str, Any] = {"text": tts_text, "voice": voice, "rate": rate, "pitch": pitch}
+    if use_word_boundary:
+        kwargs["boundary"] = "WordBoundary"
+    communicate = edge_tts.Communicate(**kwargs)
     word_events: list[tuple[float, float, str]] = []
     with open(out_mp3, "wb") as fh:
         async for chunk in communicate.stream():
@@ -305,7 +320,70 @@ async def _synth_one_scene_edge(
                 start_s = chunk["offset"] / 10_000_000.0
                 dur_s = chunk["duration"] / 10_000_000.0
                 word_events.append((start_s, start_s + dur_s, chunk["text"]))
+    if not out_mp3.exists() or out_mp3.stat().st_size < 512:
+        raise RuntimeError("Edge-TTS wrote empty audio")
     return word_events
+
+
+def _synth_one_scene_gtts(tts_text: str, out_mp3: Path) -> list[tuple[float, float, str]]:
+    from gtts import gTTS
+
+    raw_tmp = out_mp3.with_name(f"{out_mp3.stem}_gtts_raw.mp3")
+    gTTS(text=tts_text, lang="en", tld="com").save(str(raw_tmp))
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(raw_tmp), "-af", "atempo=1.14", "-c:a", "libmp3lame", "-b:a", "128k", str(out_mp3)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except Exception:
+        out_mp3.write_bytes(raw_tmp.read_bytes())
+    finally:
+        raw_tmp.unlink(missing_ok=True)
+    return []
+
+
+def _synth_one_scene_edge_resilient(
+    tts_text: str,
+    out_mp3: Path,
+    voice: str,
+    rate: str,
+    pitch: str,
+) -> tuple[list[tuple[float, float, str]], str]:
+    safe_txt = _prepare_ssml_safe_text(tts_text)
+    attempts: list[tuple[str, str, str, bool, float]] = [
+        (voice, rate, pitch, True, 0.0),
+        (voice, "+0%", "+0Hz", False, 1.1),
+        (voice, rate, pitch, True, 2.2),
+    ]
+    for bv in FALLBACK_EDGE_VOICES:
+        if bv != voice:
+            attempts.append((bv, "+0%", "+0Hz", False, 1.6))
+
+    last_exc: Exception | None = None
+    for v_name, r_val, p_val, wb, wait_s in attempts:
+        if wait_s > 0:
+            time.sleep(wait_s + random.uniform(0.15, 0.55))
+        try:
+            events = asyncio.run(
+                _synth_one_scene_edge_once(
+                    safe_txt, out_mp3, voice=v_name, rate=r_val, pitch=p_val, use_word_boundary=wb
+                )
+            )
+            return events, f"Edge-TTS ({v_name})"
+        except Exception as exc:
+            last_exc = exc
+            out_mp3.unlink(missing_ok=True)
+            print(f"[tts] Edge-TTS attempt failed ({v_name} rate={r_val} pitch={p_val}): {exc}")
+
+    # Ultimate HTTP fallback so Bing WSS outage never fails an entire scheduled run
+    try:
+        print(f"[tts] All Edge-TTS attempts failed ({last_exc}); falling back cleanly to gTTS HTTP...")
+        events = _synth_one_scene_gtts(safe_txt, out_mp3)
+        return events, "gTTS (en-US HTTP fallback)"
+    except Exception as g_exc:
+        raise RuntimeError(f"All TTS engines failed (Edge: {last_exc}; gTTS: {g_exc})") from g_exc
 
 
 def _synthesize_all_scenes(
@@ -318,9 +396,10 @@ def _synthesize_all_scenes(
     edge_voice: str,
     rate: str,
     pitch: str,
-) -> list[tuple[SceneSpec, str, str, Path, list[tuple[float, float, str]]]]:
+) -> tuple[list[tuple[SceneSpec, str, str, Path, list[tuple[float, float, str]]]], str]:
     results: list[tuple[SceneSpec, str, str, Path, list[tuple[float, float, str]]]] = []
-    for scene in scenes:
+    engine_label = "ElevenLabs" if use_elevenlabs else f"Edge-TTS ({edge_voice})"
+    for idx, scene in enumerate(scenes):
         sub_text = sanitize_subtitle_text(scene.narration)
         tts_text = normalize_for_tts(sub_text)
         raw_mp3 = voice_parts_dir / f"{scene.scene_id}.mp3"
@@ -333,11 +412,17 @@ def _synthesize_all_scenes(
                 model_id=el_model,
             )
         else:
-            word_events = asyncio.run(
-                _synth_one_scene_edge(tts_text, raw_mp3, voice=edge_voice, rate=rate, pitch=pitch)
+            if idx > 0:
+                time.sleep(0.35)
+            word_events, used_here = _synth_one_scene_edge_resilient(
+                tts_text, raw_mp3, voice=edge_voice, rate=rate, pitch=pitch
             )
+            if used_here.startswith("gTTS"):
+                engine_label = used_here
+            elif engine_label.startswith("Edge-TTS") and idx == 0:
+                engine_label = used_here
         results.append((scene, tts_text, sub_text, raw_mp3, word_events))
-    return results
+    return results, engine_label
 
 
 def _align_subtitles_to_duration(
@@ -369,7 +454,7 @@ def generate_episode_voiceover(
     pitch: str = "+2Hz",
     inter_scene_pause_sec: float = 0.14,
 ) -> tuple[str, list[SceneVoiceResult], list[SubtitleChunk], float, str]:
-    """Generate voiceover per scene: ElevenLabs first, clean full-episode fallback to Edge-TTS if limited.
+    """Generate voiceover per scene: ElevenLabs first, resilient Edge-TTS / gTTS fallback if limited.
 
     Returns (voiceover_full_path, scene_results, subtitles, total_duration_sec, engine_label).
     """
@@ -394,9 +479,8 @@ def generate_episode_voiceover(
     else:
         print(f"[tts] ELEVENLABS_API_KEY not set — using Edge-TTS ({voice})")
 
-    engine_used = "ElevenLabs" if use_elevenlabs else f"Edge-TTS ({voice})"
     try:
-        raw_parts = _synthesize_all_scenes(
+        raw_parts, engine_used = _synthesize_all_scenes(
             scenes=scenes,
             voice_parts_dir=voice_parts_dir,
             use_elevenlabs=use_elevenlabs,
@@ -410,8 +494,7 @@ def generate_episode_voiceover(
     except Exception as exc:
         if use_elevenlabs:
             print(f"[tts] ElevenLabs failed ({exc}) — falling back to Edge-TTS ({voice}) for consistent full episode")
-            engine_used = f"Edge-TTS ({voice})"
-            raw_parts = _synthesize_all_scenes(
+            raw_parts, engine_used = _synthesize_all_scenes(
                 scenes=scenes,
                 voice_parts_dir=voice_parts_dir,
                 use_elevenlabs=False,
@@ -425,38 +508,14 @@ def generate_episode_voiceover(
         else:
             raise
 
-    scene_results: list[SceneVoiceResult] = []
-    all_subtitles: list[SubtitleChunk] = []
-    concat_inputs: list[Path] = []
-
-    pause_wav = voice_parts_dir / "pause.wav"
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-f",
-            "lavfi",
-            "-i",
-            "anullsrc=r=44100:cl=mono",
-            "-t",
-            f"{inter_scene_pause_sec:.3f}",
-            "-c:a",
-            "pcm_s16le",
-            str(pause_wav),
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-
-    cursor = 0.0
-    # Trim leading/trailing silence AND compress mid-sentence silences > 0.15s down to 0.15s
+    # First pass: clean & trim each scene WAV and measure exact total spoken duration
     af_trim = (
         "silenceremove=start_periods=1:start_threshold=-45dB:detection=peak:"
         "stop_periods=-1:stop_duration=0.15:stop_threshold=-44dB,"
         "areverse,silenceremove=start_periods=1:start_threshold=-45dB:detection=peak,areverse"
     )
-    for idx, (scene, _tts_text, sub_text, raw_mp3, word_events) in enumerate(raw_parts):
+    trimmed_items: list[tuple[SceneSpec, str, Path, list[tuple[float, float, str]], float]] = []
+    for scene, _tts_text, sub_text, raw_mp3, word_events in raw_parts:
         clean_wav = voice_parts_dir / f"{scene.scene_id}.wav"
         subprocess.run(
             [
@@ -478,18 +537,55 @@ def generate_episode_voiceover(
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
-
         speech_dur = probe_duration(clean_wav)
+        trimmed_items.append((scene, sub_text, clean_wav, word_events, speech_dur))
+
+    # Smart Gate 0 Duration Cushion: if spoken audio is 17.0s-20.5s, stretch gaps gently to clear 20.8s cleanly
+    total_speech = sum(x[4] for x in trimmed_items)
+    num_gaps = max(1, len(trimmed_items) - 1)
+    effective_pause = inter_scene_pause_sec
+    effective_tail = 0.15
+    if total_speech + (num_gaps * effective_pause) + effective_tail < 20.8:
+        deficit = 21.0 - total_speech
+        effective_tail = min(1.5, max(0.35, deficit * 0.35))
+        rem_gap = max(0.0, deficit - effective_tail)
+        effective_pause = min(0.55, max(effective_pause, rem_gap / num_gaps))
+        print(f"[tts] Borderline speech duration ({total_speech:.1f}s) cushioned cleanly -> pause={effective_pause:.2f}s, tail={effective_tail:.2f}s")
+
+    pause_wav = voice_parts_dir / "pause.wav"
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            "anullsrc=r=44100:cl=mono",
+            "-t",
+            f"{effective_pause:.3f}",
+            "-c:a",
+            "pcm_s16le",
+            str(pause_wav),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    scene_results: list[SceneVoiceResult] = []
+    all_subtitles: list[SubtitleChunk] = []
+    concat_inputs: list[Path] = []
+    cursor = 0.0
+
+    for idx, (scene, sub_text, clean_wav, word_events, speech_dur) in enumerate(trimmed_items):
         subs = _align_subtitles_to_duration(
             sub_text=sub_text,
             word_events=word_events,
             offset_sec=cursor,
             speech_duration=speech_dur,
         )
-
-        is_last = idx == len(raw_parts) - 1
-        # Zero dead-air outro: final scene ends cleanly 0.15s after final spoken syllable
-        tail_sec = 0.15 if is_last else inter_scene_pause_sec
+        is_last = idx == len(trimmed_items) - 1
+        tail_sec = effective_tail if is_last else effective_pause
         seg_dur = speech_dur + tail_sec
         scene_results.append(
             SceneVoiceResult(

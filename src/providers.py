@@ -62,19 +62,19 @@ class GeminiQuotaExhaustedError(ProviderError):
 
 
 DEFAULT_MODELS: dict[str, str] = {
-    "gemini_api": "gemini-3.8-flash",
+    "gemini_api": "gemini-2.5-flash",
     "anthropic_api": "claude-sonnet-4-5",
-    "openrouter": "google/gemini-3.8-flash",
+    "openrouter": "google/gemini-2.5-flash",
     "claude_code_cli": "claude-sonnet-4-5",
 }
 
-# Ordered strictly from highest-intelligence free tier model down to reliable Flash fallbacks
+# Ordered from fastest reliable free-tier Gemini models to secondary fallbacks
 GEMINI_FALLBACK_MODELS: tuple[str, ...] = (
-    "gemini-3.8-flash",
     "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-3.8-flash",
     "gemini-3.6-flash",
     "gemini-3.5-flash",
-    "gemini-3.5-flash-lite",
 )
 
 TRANSIENT_STATUS_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
