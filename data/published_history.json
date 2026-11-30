@@ -228,5 +228,23 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261130_213533",
+    "published_at_wib": "2026-11-30T21:46:44+07:00",
+    "title": "Your Watch's Blood Laser Trap",
+    "discipline": "biotech",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/llT93Tr7NDM",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1yxKN_8e6aybh3hGnWhyfzWkT-C8rLSEc",
+    "qa_score": null,
+    "duration_sec": 32.2,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
