@@ -444,10 +444,10 @@
       "target_publish_iso": "2026-12-02T04:00:00+07:00",
       "telegram_message_id": 194,
       "reminder_sent": false,
-      "status": "awaiting_review",
+      "status": "approved",
       "ai_audit_result": null,
       "created_at": "2026-12-01T22:29:15+07:00",
-      "updated_at": "2026-12-01T22:29:19+07:00"
+      "updated_at": "2026-12-01T22:52:38+07:00"
     }
   }
 }
