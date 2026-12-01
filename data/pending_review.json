@@ -388,10 +388,38 @@
       "target_publish_iso": "2026-12-01T21:00:00+07:00",
       "telegram_message_id": 183,
       "reminder_sent": false,
-      "status": "awaiting_review",
+      "status": "rejected",
       "ai_audit_result": null,
       "created_at": "2026-12-01T21:40:36+07:00",
-      "updated_at": "2026-12-01T21:40:40+07:00"
+      "updated_at": "2026-12-01T22:01:13+07:00"
+    },
+    "ep_20261201_220236_r1t2": {
+      "episode_id": "ep_20261201_220236_r1t2",
+      "slot": "slot_2100",
+      "topic_title": "The Finger Clip's Red Secret",
+      "topic_slug": "finger-clip-red-secret",
+      "pillar": "biotech",
+      "section_tag": "EVERYDAY_TECH",
+      "source_url": "Aoyagi, T. (2020). Pulse Oximetry: its invention and development. Anesthesia & Analgesia.",
+      "youtube_video_id": "1bEQVjYJNz4",
+      "youtube_url": "https://youtube.com/shorts/1bEQVjYJNz4",
+      "drive_url": "https://drive.google.com/drive/folders/1IXK6ZzKGYZieVCH5FGMkZZmzWY63sIuu",
+      "video_artifact_ref": "46673943370:studio-episode-46673943370",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261201_220236_r1t2/FINAL_finger-clip-red-secret_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261201_220236_r1t2/THUMBNAIL_finger-clip-red-secret_9x16.jpg",
+      "footage_tier_summary": "tier_2_photo_ken_burns=3, tier_1_video=2",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.2/10 (Vis 9.5, Sub 9.0, Aud 9.0)",
+      "pinned_comment": "Team RED or INFRARED? Comment RED or INFRARED! 👇 What everyday tech should we decode next?",
+      "duration_sec": 25.5,
+      "target_publish_iso": "2026-12-01T21:00:00+07:00",
+      "telegram_message_id": 190,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-01T22:05:17+07:00",
+      "updated_at": "2026-12-01T22:05:21+07:00"
     }
   }
 }
