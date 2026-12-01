@@ -36,11 +36,13 @@ from src.state import (
     EpisodeState,
     RenderPlan,
     TimelineSegment,
+    WordTiming,
 )
 from src.tools.asset_scout import scout_assets_for_scenes
 from src.tools.gdrive_sync import upload_episode_to_gdrive
 from src.tools.mechanistic_animator import render_hybrid_science_video
 from src.tools.qa_gate import lint_agent3_storyboard, run_gate0_checks
+from src.tools.remotion_renderer import is_remotion_available, render_remotion_hybrid_science_video
 from src.tools.social_publisher import publish_to_all_platforms
 from src.tools.thumbnail_maker import generate_cover_thumbnail
 from src.tools.trend_scout import build_agent1_input_brief, get_blocked_topic_sets
@@ -217,7 +219,9 @@ def build_render_plan(
             winner_disc = winner.discipline
 
     segments: list[TimelineSegment] = []
+    word_timings: list[WordTiming] = []
     total_segs = len(scene_timings)
+    remotion_full_used = 0
     for seg_i, timing in enumerate(scene_timings):
         sc = scene_map[timing.scene_id]
         ast = asset_map[timing.scene_id]
@@ -240,6 +244,26 @@ def build_render_plan(
             if seg_i == 0 and ast.duration_sec > timing.duration_sec + 1.5
             else 0.0
         )
+        ast_source = str(getattr(ast, "source", "") or "")
+        is_missing_footage = (
+            ast_source in ("tier3_ambient", "ai_scene", "optical_studio_backdrop")
+            or ast_source.startswith("tier3")
+        )
+        wants_microscopic_remotion = (
+            bool(getattr(sc, "allow_remotion_visual", False))
+            and seg_i > 0
+            and seg_i < total_segs - 1
+            and remotion_full_used < 2
+        )
+        if is_missing_footage or wants_microscopic_remotion:
+            visual_mode = "remotion_full_science"
+            remotion_full_used += 1
+        else:
+            visual_mode = "footage_with_overlay"
+
+        wt_list = list(getattr(timing, "word_timings", []) or [])
+        word_timings.extend(wt_list)
+
         segments.append(
             TimelineSegment(
                 scene_id=timing.scene_id,
@@ -248,6 +272,8 @@ def build_render_plan(
                 duration_sec=timing.duration_sec,
                 footage_path=ast.footage_path,
                 footage_start_offset=offsets.get(timing.scene_id, default_off),
+                footage_source=ast_source,
+                visual_mode=visual_mode,
                 narration=sc.narration,
                 overlay_badge=sc.overlay_badge,
                 mechanism=sc.mechanism,
@@ -273,9 +299,11 @@ def build_render_plan(
 
     total_dur = segments[-1].end_sec if segments else 0.0
     use_mascot = bool(brand.get("video", {}).get("mascot", {}).get("enabled", True))
+    preferred_engine = "remotion_hybrid" if is_remotion_available() else "pillow_hybrid"
     return RenderPlan(
         version=version,
         resolution_mode=resolution_mode,
+        renderer_engine=preferred_engine,
         title=state.agent3.title,
         discipline=winner_disc,
         section_tag=section_tag,
@@ -287,6 +315,7 @@ def build_render_plan(
         total_duration_sec=round(total_dur, 3),
         segments=segments,
         subtitles=subtitles,
+        word_timings=word_timings,
         output_video_path=str(out_mp4),
         subtitle_font_size_ratio=eff_sub_ratio,
         bgm_gain_db=eff_bgm_gain_db,
@@ -518,13 +547,18 @@ def run_agent_1_to_3(
         "MECHANISTIC DIAGRAM & SCIENTIFIC ACCURACY RULES:\n"
         "- For ALL middle explanation scenes (scenes 2 through second-to-last), ALWAYS provide BOTH `overlay_badge` AND `mechanism`.\n"
         "- Choose `mechanism.kind` strictly matching the domain (NO consecutive duplicate engines: scene[i].kind != scene[i-1].kind!):\n"
-        "  12 Core Engines: 'magnetic_induction', 'circuit_signal', 'optical_emission', 'phase_thermal', "
-        "'membrane_transport', 'crystal_lattice', 'electron_transfer', 'polymer_crosslink', "
-        "'molecular_reaction' (ONLY when real covalent/chemical bond forms or breaks — NEVER for non-bonding interfaces!), "
-        "'receptor_binding', 'force_wave', 'math_geometry'.\n"
-        "  4 Safe Neutral Templates (PREFER THESE whenever no specialized physics/bonding engine matches accurately): "
-        "'concept_comparison', 'micro_structure_callout', 'three_step_flow', 'stat_highlight'.\n"
-        "- Keep concise English `title` (<=28 chars), specific `actor_a` & `actor_b` (<=14 chars), accurate `result` (<=20 chars), and `caption` (<=48 chars).\n"
+        "  Specialized Engines: 'magnetic_induction', 'circuit_signal', 'optical_emission', 'phase_thermal', 'phase_transition', "
+        "'membrane_transport', 'osmosis_membrane', 'crystal_lattice', 'electron_transfer', 'redox_reaction', 'polymer_crosslink', "
+        "'mechanical_stress', 'molecular_reaction' (ONLY when real covalent/chemical bond forms or breaks — NEVER for non-bonding interfaces!), "
+        "'receptor_binding', 'protein_cleavage', 'surface_surfactant', 'acid_base_bubble', 'force_wave', 'math_geometry'.\n"
+        "  Neutral Safe Templates (PREFER THESE whenever no specialized physics/bonding engine matches accurately): "
+        "'concept_comparison', 'micro_structure_callout', 'three_step_flow', 'process_flow', 'stat_highlight', 'highlight_stat', 'minimal_formula_badge'.\n"
+        "- Keep concise English `title` (<=28 chars), specific `actor_a` & `actor_b` (<=16 chars), accurate `result` (<=22 chars), and `caption` (<=52 chars).\n"
+        "- Populate `mechanism.condition_badge` ONLY with real verified physical/chemical/mathematical parameters when directly relevant "
+        "(e.g. '100°C -> 180°C', 'pH 2.0', 'ΔV = 1600×', 'C(23,2) = 253', '104.5° H-O-H') — NEVER invent fake numbers or units! "
+        "Add a concise `mechanism.mechanism_note` (<= 56 chars) summarizing the governing scientific law.\n"
+        "- Set `allow_remotion_visual: true` ONLY on up to 2 middle scenes (never scene_1 hook, never final CTA, never all scenes) "
+        "when a microscopic/sub-atomic/abstract process cannot be filmed by a real camera; keep real-world camera footage everywhere else.\n"
         "- Always set copyright-free `sfx_cue` (whoosh/pop/riser/spark/ding/chime) and populate `references` with 1-3 real verifiable engineering/science sources (for description only)."
     )
 
@@ -747,8 +781,10 @@ def run_agent_4_proxy_and_gate0(
         bgm_gain_db=bgm_gain_db,
         scene_offsets=scene_offsets,
     )
+    if version > 1 and not plan.word_timings and state.render_plan and state.render_plan.word_timings:
+        plan.word_timings = list(state.render_plan.word_timings)
     use_mascot = bool(brand.get("video", {}).get("mascot", {}).get("enabled", True))
-    video_path, sheet_path = render_hybrid_science_video(
+    video_path, sheet_path = render_remotion_hybrid_science_video(
         plan=plan,
         work_dir=paths["renders"],
         output_mp4=Path(plan.output_video_path),
@@ -787,17 +823,21 @@ def run_agent_5_video_qa(
         system_prompt=(
             f"You are Agent 5 (Strict Multimodal Video QA Auditor) for {brand_name} ({get_brand_handle()}). "
             "Inspect the attached contact sheet image carefully alongside Gate 0 technical checks and script. "
+            "House Visual Style Note: We use a Selective Hybrid Remotion 9:16 engine — most scenes show full-screen real B-roll footage "
+            "with frosted mechanistic overlay cards + gold/white word-by-word karaoke captions, while up to 2 middle microscopic/abstract scenes "
+            "(or fallback scenes) intentionally render on a dark animated lab-grid scientific simulation canvas. Do NOT flag intentional dark "
+            "scientific simulation diagrams as missing B-roll.\n"
             "Be objective and strict — check EVERY item:\n"
             "0. SAFETY FIRST: Any nudity, suggestive, violent or inappropriate frame for a family-friendly tech/science "
             "channel = automatic fail with revision_target 'asset_scout' and that scene in affected_scenes.\n"
-            "1. Full-screen 9:16 framing & clarity: Real video, photo-Ken-Burns, or AI 9:16 scene fills the 9:16 vertical frame cleanly "
-            "without tiny boxed footage over static blur, watermarks, or off-topic visuals.\n"
-            "2. Mechanistic overlays & English-only check: Animated mechanism diagrams are sharp with ZERO clipped text, ZERO Indonesian "
+            "1. Full-screen 9:16 framing & clarity: Real video, photo-Ken-Burns, or dark lab-grid scientific simulation fills the 9:16 vertical frame cleanly "
+            "without tiny boxed footage over static blur, watermarks, green-screen artifacts, or off-topic visuals.\n"
+            "2. Mechanistic overlays & English-only check: Animated SVG mechanism cards are sharp with ZERO clipped text, ZERO Indonesian "
             "tokens (SIMULASI, EFEK, HASIL, MOLEKUL, REAKSI, IKATAN, GAYA), ZERO placeholder strings (Molecule B), and handle displays @Bill_explains12. "
             "(Note: standard English labels like OUTCOME:, RESULT:, EFFECT:, and SIMULATION are completely valid English — do NOT flag them.)\n"
             "3. Duo mascots: Tech-geek mascots sit cleanly in the safe corner without blocking subtitles or central diagrams.\n"
-            "4. Subtitle readability: English subtitles are crisp, centered, and inside the vertical Shorts safe zone.\n"
-            "5. Final CTA ending: Confirm the LAST frame keeps active visual/mascot energy with a compact Subscribe badge and ZERO static 'THANK YOU FOR WATCHING' or 'SOURCES & REFERENCES' card.\n"
+            "4. Subtitle readability: Word-by-word karaoke captions (white with gold #FFD633 active highlight) are crisp, centered, uncrowded, and inside the vertical Shorts safe zone.\n"
+            "5. Final CTA ending: Confirm the LAST frame keeps active visual/mascot energy with a compact Subscribe pill and ZERO static 'THANK YOU FOR WATCHING' or 'SOURCES & REFERENCES' card.\n"
             "6. Gate 0 audio/video health: Must pass technical checks.\n"
             "7. Hook & Retention Pacing: Confirm scene_1 delivers an immediate scroll-stopping curiosity hook.\n"
             f"Set `passed: true` ONLY if Gate 0 passed AND overall_score >= {min_qa} AND no major visual/language defects exist. "
@@ -857,7 +897,7 @@ def run_final_hd_render(episode_id: str) -> tuple[EpisodeState, str, str]:
         paths["ep_dir"] / f"FINAL_{state.agent3.episode_slug}_1080p.mp4"
     )
     use_mascot = bool(brand.get("video", {}).get("mascot", {}).get("enabled", True))
-    video_path, sheet_path = render_hybrid_science_video(
+    video_path, sheet_path = render_remotion_hybrid_science_video(
         plan=final_plan,
         work_dir=paths["renders"],
         output_mp4=Path(final_plan.output_video_path),

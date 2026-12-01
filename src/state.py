@@ -6,7 +6,32 @@ to avoid chat-history bloat and keep token usage minimal.
 from __future__ import annotations
 
 from typing import Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
+
+
+_FORBIDDEN_MECH_TOKENS: tuple[str, ...] = (
+    "molecule a",
+    "molecule b",
+    "molekul a",
+    "molekul b",
+    "actor a",
+    "actor b",
+    "placeholder",
+    "lorem ipsum",
+    "undefined",
+    "simulasi",
+    "mekanisme",
+    "terjawab",
+)
+
+
+def _has_forbidden_mech_token(val: str) -> bool:
+    low = (val or "").strip().lower()
+    if not low:
+        return False
+    if low in ("none", "null", "n/a", "todo", "input", "output", "process", "mechanism"):
+        return True
+    return any(tok in low for tok in _FORBIDDEN_MECH_TOKENS)
 
 
 Discipline = Literal["gadgets", "engineering", "materials", "energy", "biotech"]
@@ -50,19 +75,29 @@ class Agent2Output(BaseModel):
 
 class MechanismVisual(BaseModel):
     kind: Literal[
+        "electron_transfer",
+        "redox_reaction",
+        "receptor_binding",
+        "osmosis_membrane",
+        "protein_cleavage",
+        "phase_transition",
+        "surface_surfactant",
+        "acid_base_bubble",
+        "crystal_lattice",
+        "molecular_reaction",
+        "polymer_crosslink",
+        "mechanical_stress",
+        "force_wave",
+        "math_geometry",
+        "concept_comparison",
+        "process_flow",
+        "highlight_stat",
+        "minimal_formula_badge",
         "magnetic_induction",
         "circuit_signal",
         "optical_emission",
         "phase_thermal",
         "membrane_transport",
-        "crystal_lattice",
-        "electron_transfer",
-        "polymer_crosslink",
-        "molecular_reaction",
-        "receptor_binding",
-        "force_wave",
-        "math_geometry",
-        "concept_comparison",
         "micro_structure_callout",
         "three_step_flow",
         "stat_highlight",
@@ -73,19 +108,19 @@ class MechanismVisual(BaseModel):
     )
     actor_a: str = Field(
         min_length=2,
-        description="Specific component/species A label (max 14 chars), e.g. 'Copper Coil', 'Li+ Ion', 'Al Pores'",
+        description="Specific component/species A label (max 16 chars), e.g. 'Copper Coil', 'Li+ Ion', 'Al Pores'",
     )
     actor_b: str = Field(
-        min_length=2,
-        description="Specific component/species B label (max 14 chars), e.g. 'Eddy Current', 'Cathode', 'Hot PTFE'",
+        default="",
+        description="Specific component/species B label (max 16 chars; '' allowed ONLY for highlight_stat/stat_highlight/minimal_formula_badge)",
     )
     result: str = Field(
         min_length=2,
-        description="Accurate physical/tech outcome label (max 20 chars), e.g. 'Instant Heat', 'Mech Anchoring'",
+        description="Accurate physical/tech outcome label (max 22 chars), e.g. 'Instant Heat', 'Mech Anchoring'",
     )
     caption: str = Field(
         default="",
-        description="Concise English caption under the animation (max 48 chars)",
+        description="Concise English caption under the animation (max 52 chars)",
     )
     preset_id: Optional[str] = Field(
         default=None,
@@ -95,6 +130,24 @@ class MechanismVisual(BaseModel):
         default=None,
         description="Optional color theme hint (blue, green, orange, purple, cyan, red, amber)",
     )
+    condition_badge: str = Field(
+        default="",
+        description="Optional verified measurable parameter (e.g. '100°C -> 180°C', 'pH 2.0', 'ΔV = 1600×', 'C(23,2) = 253')",
+    )
+    mechanism_note: str = Field(
+        default="",
+        description="Optional concise physical/chemical law note (<= 56 chars)",
+    )
+
+    @model_validator(mode="after")
+    def validate_no_placeholders(self) -> "MechanismVisual":
+        for fname in ("title", "actor_a", "actor_b", "result", "caption", "condition_badge", "mechanism_note"):
+            val = getattr(self, fname, "") or ""
+            if _has_forbidden_mech_token(val):
+                raise ValueError(f"MechanismVisual.{fname} uses forbidden placeholder/non-English token: '{val}'")
+        if self.kind not in ("highlight_stat", "stat_highlight", "minimal_formula_badge") and len(self.actor_b.strip()) < 2:
+            raise ValueError(f"MechanismVisual.actor_b is required for kind='{self.kind}'")
+        return self
 
 
 class SceneSpec(BaseModel):
@@ -113,6 +166,10 @@ class SceneSpec(BaseModel):
     mechanism: Optional[MechanismVisual] = Field(
         default=None,
         description="Structured English visual mechanistic diagram spec matching scientific facts",
+    )
+    allow_remotion_visual: bool = Field(
+        default=False,
+        description="True ONLY for up to 2 middle microscopic/sub-atomic/abstract scenes where real camera footage cannot film the phenomenon",
     )
     sfx_cue: Optional[Literal["whoosh", "pop", "riser", "chime", "ding", "spark", "none"]] = "whoosh"
     motion: Literal["slow_zoom_in", "slow_zoom_out", "pan_right", "static"] = "slow_zoom_in"
@@ -154,6 +211,12 @@ class Agent6Output(BaseModel):
     bgm_path: Optional[str] = None
 
 
+class WordTiming(BaseModel):
+    start: float
+    end: float
+    word: str
+
+
 class SubtitleChunk(BaseModel):
     start: float
     end: float
@@ -167,6 +230,8 @@ class TimelineSegment(BaseModel):
     duration_sec: float
     footage_path: str
     footage_start_offset: float = 0.0
+    footage_source: str = ""
+    visual_mode: Literal["footage_with_overlay", "remotion_full_science"] = "footage_with_overlay"
     narration: str = ""
     overlay_badge: Optional[str] = None
     mechanism: Optional[MechanismVisual] = None
@@ -179,6 +244,7 @@ class TimelineSegment(BaseModel):
 class RenderPlan(BaseModel):
     version: int = 1
     resolution_mode: Literal["proxy_480p", "final_1080p"] = "proxy_480p"
+    renderer_engine: Literal["remotion_hybrid", "pillow_hybrid"] = "remotion_hybrid"
     title: str = ""
     discipline: str = "gadgets"
     section_tag: str = "EVERYDAY_TECH"
@@ -191,6 +257,7 @@ class RenderPlan(BaseModel):
     total_duration_sec: float
     segments: list[TimelineSegment]
     subtitles: list[SubtitleChunk]
+    word_timings: list[WordTiming] = Field(default_factory=list)
     output_video_path: str
     subtitle_font_size_ratio: float = 0.052
     bgm_gain_db: float = -24.0

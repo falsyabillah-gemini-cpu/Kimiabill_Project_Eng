@@ -9,3 +9,5 @@ episodes/*/_qa_frames/
 episodes/*/*.mp4
 .DS_Store
 references/
+remotion/node_modules/
+remotion/.bundle-cache/

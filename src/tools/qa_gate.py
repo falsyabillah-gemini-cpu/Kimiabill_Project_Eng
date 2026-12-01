@@ -65,11 +65,21 @@ ENGINE_DOMAIN_RULES: dict[str, str] = {
     "molecular_reaction": "ONLY when real chemical bond breaking/forming reaction occurs between species",
     "receptor_binding": "Biosensors, lock-and-key enzyme/receptor/molecular docking",
     "force_wave": "Acoustic/sound waves, ANC interference, pressure waves, fluid aerodynamics, mechanical vibration",
-    "math_geometry": "Geometric trusses, gear ratios, logarithmic/exponential scaling curves, load vectors",
+    "math_geometry": "Geometric trusses, gear ratios, logarithmic/exponential probability/growth scaling curves, load vectors",
     "concept_comparison": "Neutral safe side-by-side comparison of two real objects, states, or materials",
     "micro_structure_callout": "Neutral safe microscopic/surface topography zoom without inventing fake bonds",
     "three_step_flow": "Neutral safe sequential 3-stage process progression",
     "stat_highlight": "Neutral safe quantitative measurement/percentage highlight",
+    "redox_reaction": "Electrochemical oxidation-reduction transfer between electron donor and acceptor",
+    "osmosis_membrane": "Osmotic solvent/water migration across a semipermeable membrane",
+    "protein_cleavage": "Enzymatic peptide bond cleavage along amino acid chains",
+    "phase_transition": "Thermal phase change (melting, boiling, vaporization, expansion) driven by ΔT",
+    "surface_surfactant": "Amphiphilic micelle / surfactant lifting lipids or lowering surface tension",
+    "acid_base_bubble": "Proton transfer / acid-base reaction releasing gas bubbles",
+    "mechanical_stress": "Elastic strain, shear stress, tension, or bending deformation",
+    "process_flow": "Sequential 3-stage scientific or engineering workflow",
+    "highlight_stat": "Key verified metric or numerical threshold highlight",
+    "minimal_formula_badge": "Clean compact formula or unit callout badge",
 }
 
 
@@ -114,6 +124,8 @@ def lint_agent3_storyboard(agent3: Agent3Output) -> list[str]:
             _scan_text(f"{sc.scene_id}.mechanism.actor_b", m.actor_b)
             _scan_text(f"{sc.scene_id}.mechanism.result", m.result)
             _scan_text(f"{sc.scene_id}.mechanism.caption", m.caption)
+            _scan_text(f"{sc.scene_id}.mechanism.condition_badge", m.condition_badge)
+            _scan_text(f"{sc.scene_id}.mechanism.mechanism_note", m.mechanism_note)
 
             if prev_engine is not None and m.kind == prev_engine:
                 errors.append(
