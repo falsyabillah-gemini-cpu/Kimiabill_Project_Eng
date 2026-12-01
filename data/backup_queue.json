@@ -40,5 +40,26 @@
     "pinned_comment": "Team FAST or SLOW? Comment FAST or SLOW! What everyday tech should we decode next?",
     "source_reason": "manual_backup_run",
     "queued_at": "2026-11-29T22:44:47+07:00"
+  },
+  {
+    "episode_id": "ep_20261201_185015",
+    "topic_title": "The Secret Light Inside Your Watch",
+    "topic_slug": "apple_watch_blood_oxygen",
+    "pillar": "gadgets",
+    "section_tag": "EVERYDAY_TECH",
+    "source_url": "Apple Inc. - Apple Watch Series Pulse Oximetry White Paper (2020)",
+    "youtube_video_id": "uwfNKFNi8TA",
+    "youtube_url": "https://youtube.com/shorts/uwfNKFNi8TA",
+    "drive_url": "https://drive.google.com/drive/folders/1ZcO3r9M7HQwgYfk6Wcv8QFLeedckUWWr",
+    "video_artifact_ref": "46640193281:studio-episode-46640193281",
+    "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261201_185015/FINAL_apple_watch_blood_oxygen_1080p.mp4",
+    "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261201_185015/THUMBNAIL_apple_watch_blood_oxygen_9x16.jpg",
+    "footage_tier_summary": "tier_2_photo_ken_burns=3, tier_1_video=2",
+    "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+    "duration_sec": 28.7,
+    "qa_summary": "Score 9.5/10 (Vis 9.8, Sub 9.5, Aud 9.2)",
+    "pinned_comment": "Optical vs electrical: Which health sensor do you trust more? Drop your answer below and tell me what tech topic @ChemAYL-00 and you want decoded next!",
+    "source_reason": "manual_backup_run",
+    "queued_at": "2026-12-01T18:54:13+07:00"
   }
 ]
