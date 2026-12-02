@@ -264,5 +264,45 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261201_220236_r1t2",
+    "published_at_wib": "2026-12-02T22:57:27+07:00",
+    "title": "The Finger Clip's Red Secret",
+    "discipline": "biotech",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/1bEQVjYJNz4",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1IXK6ZzKGYZieVCH5FGMkZZmzWY63sIuu",
+    "qa_score": 9.5,
+    "duration_sec": 25.5,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261202_215235",
+    "published_at_wib": "2026-12-02T23:02:01+07:00",
+    "title": "How Your Watch Sees Blood",
+    "discipline": "biotech",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/KG84cA1pGlI",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/12qgcxf4sr6tODDrHZzMPd9m4Yb2f7bO7",
+    "qa_score": 10.0,
+    "duration_sec": 34.5,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash-lite (2x)"
+    },
+    "mechanisms_used": []
   }
 ]
