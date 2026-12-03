@@ -304,5 +304,23 @@
       "Agent Lain": "gemini-3.5-flash-lite (2x)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261203_221738_r1t2",
+    "published_at_wib": "2026-12-03T22:36:45+07:00",
+    "title": "Why Earbuds Delete Noise",
+    "discipline": "engineering",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1N3CwxKL9R1HJ6IbQioD5j5ELXF0KYbfS",
+    "qa_score": null,
+    "duration_sec": 30.6,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
