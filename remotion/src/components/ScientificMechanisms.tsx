@@ -1,0 +1,662 @@
+import React from "react";
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import type { MechanismVisual } from "../types";
+
+const PALETTE: Record<string, { primary: string; secondary: string; glow: string }> = {
+  blue: { primary: "#3884FF", secondary: "#38D9FF", glow: "rgba(56, 132, 255, 0.38)" },
+  cyan: { primary: "#38D9FF", secondary: "#7CF0FF", glow: "rgba(56, 217, 255, 0.38)" },
+  green: { primary: "#24C47C", secondary: "#7DFFBD", glow: "rgba(36, 196, 124, 0.38)" },
+  orange: { primary: "#FF842A", secondary: "#FFD633", glow: "rgba(255, 132, 42, 0.38)" },
+  amber: { primary: "#FFC41C", secondary: "#FFF0A6", glow: "rgba(255, 196, 28, 0.38)" },
+  red: { primary: "#EE425C", secondary: "#FF8599", glow: "rgba(238, 66, 92, 0.38)" },
+  purple: { primary: "#8B5CF6", secondary: "#C4B5FD", glow: "rgba(139, 92, 246, 0.38)" },
+};
+
+function getTheme(accent?: string | null, discipline?: string) {
+  if (accent && PALETTE[accent]) return PALETTE[accent];
+  const d = (discipline || "").toLowerCase();
+  if (d === "engineering" || d === "fisika") return PALETTE.blue;
+  if (d === "biotech" || d === "biologi") return PALETTE.green;
+  if (d === "energy" || d === "medisinal") return PALETTE.orange;
+  if (d === "materials" || d === "matematika") return PALETTE.purple;
+  return PALETTE.cyan;
+}
+
+const PROBABILITY_GROWTH_RE =
+  /(probab|paradox|birthday|combin|exponent|growth|compound|odds|chance|log|rate|curve|stat|percent|p\(|c\(|n!|%)/i;
+
+interface Props {
+  mechanism: MechanismVisual;
+  discipline: string;
+  variant: "overlay" | "full_canvas";
+}
+
+export const ScientificMechanismCard: React.FC<Props> = ({
+  mechanism,
+  discipline,
+  variant,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const theme = getTheme(mechanism.accent_color, discipline);
+  const enter = spring({
+    frame,
+    fps,
+    config: { damping: 14, stiffness: 130, mass: 0.7 },
+  });
+  const tSec = frame / fps;
+  const isFull = variant === "full_canvas";
+
+  const svgW = 860;
+  const svgH = isFull ? 480 : 285;
+
+  const actorA = (mechanism.actor_a || "Component A").trim();
+  const actorB = (mechanism.actor_b || "").trim();
+  const outcome = (mechanism.result || "Outcome").trim();
+
+  const renderScientificDiagram = () => {
+    const k = mechanism.kind;
+    const cx = svgW / 2;
+    const cy = svgH / 2;
+    const scaleY = isFull ? 1.25 : 1;
+
+    switch (k) {
+      case "electron_transfer":
+      case "redox_reaction": {
+        const travel = (tSec * 0.75) % 1;
+        const ex = interpolate(travel, [0, 1], [235, 625]);
+        const ey = cy - Math.sin(travel * Math.PI) * 95;
+        return (
+          <g>
+            {/* Donor / Anode orbital */}
+            <circle cx={210} cy={cy} r={66 * scaleY} fill="rgba(56,217,255,0.14)" stroke={theme.secondary} strokeWidth={4} />
+            <circle cx={210} cy={cy} r={42 * scaleY} fill="none" stroke={theme.secondary} strokeDasharray="7 6" strokeWidth={2.5} opacity={0.65} />
+            <text x={210} y={cy - 4} fill="#FFFFFF" fontSize={21} fontWeight={800} textAnchor="middle">{actorA.slice(0, 15)}</text>
+            <text x={210} y={cy + 24} fill={theme.secondary} fontSize={16} fontWeight={700} textAnchor="middle">e⁻ Donor</text>
+
+            {/* Curved redox vector path */}
+            <path
+              d={`M 235 ${cy - 30} Q ${cx} ${cy - 135} 625 ${cy - 30}`}
+              fill="none"
+              stroke={theme.primary}
+              strokeWidth={4}
+              strokeDasharray="10 8"
+            />
+            <polygon points={`630,${cy - 26} 610,${cy - 42} 618,${cy - 18}`} fill={theme.primary} />
+
+            {/* Animated Electron packet */}
+            <circle cx={ex} cy={ey} r={18} fill="#FFD633" stroke="#0B1221" strokeWidth={4} />
+            <text x={ex} y={ey + 6} fill="#0B1221" fontSize={18} fontWeight={900} textAnchor="middle">e⁻</text>
+
+            {/* Acceptor / Cathode orbital */}
+            <circle cx={650} cy={cy} r={66 * scaleY} fill="rgba(255,132,42,0.16)" stroke="#FF842A" strokeWidth={4} />
+            <text x={650} y={cy - 4} fill="#FFFFFF" fontSize={21} fontWeight={800} textAnchor="middle">{(actorB || "Acceptor").slice(0, 15)}</text>
+            <text x={650} y={cy + 24} fill="#FFD633" fontSize={16} fontWeight={700} textAnchor="middle">Reduction</text>
+          </g>
+        );
+      }
+
+      case "magnetic_induction": {
+        const wavePhase = (tSec * 1.4) % 1;
+        const r1 = 38 + wavePhase * 70;
+        const r2 = 38 + ((wavePhase + 0.5) % 1) * 70;
+        const glowPulse = 0.55 + 0.45 * Math.sin(tSec * 5);
+        return (
+          <g>
+            {/* Primary Copper Coil */}
+            <rect x={125} y={cy - 68} width={150} height={136} rx={20} fill="rgba(255,132,42,0.16)" stroke="#FF842A" strokeWidth={3.5} />
+            {[0, 1, 2, 3].map((row) => (
+              <ellipse key={row} cx={200} cy={cy - 38 + row * 26} rx={50} ry={10} fill="none" stroke="#FFD633" strokeWidth={3.5} />
+            ))}
+            <text x={200} y={cy + 94} fill="#FFD633" fontSize={18} fontWeight={800} textAnchor="middle">{actorA.slice(0, 16)}</text>
+
+            {/* Expanding Magnetic Flux Rings */}
+            <circle cx={cx} cy={cy} r={r1} fill="none" stroke={theme.secondary} strokeWidth={3.5} opacity={Math.max(0.15, 1 - wavePhase)} strokeDasharray="8 6" />
+            <circle cx={cx} cy={cy} r={r2} fill="none" stroke={theme.primary} strokeWidth={3} opacity={Math.max(0.15, 1 - ((wavePhase + 0.5) % 1))} />
+            <text x={cx} y={cy - 6} fill="#7CF0FF" fontSize={19} fontWeight={900} textAnchor="middle">B-Flux</text>
+            <text x={cx} y={cy + 18} fill="#E2E8F0" fontSize={15} fontWeight={700} textAnchor="middle">AC Field</text>
+
+            {/* Induced Target / Eddy Loop */}
+            <rect x={585} y={cy - 68} width={150} height={136} rx={20} fill={`rgba(56,217,255,${0.12 + glowPulse * 0.16})`} stroke={theme.secondary} strokeWidth={3.5} />
+            <circle cx={660} cy={cy} r={40} fill="none" stroke="#FFD633" strokeWidth={4} strokeDasharray="10 6" opacity={glowPulse} />
+            <text x={660} y={cy + 6} fill="#FFFFFF" fontSize={20} fontWeight={800} textAnchor="middle">{(actorB || "Target").slice(0, 14)}</text>
+            <text x={660} y={cy + 94} fill="#7DFFBD" fontSize={18} fontWeight={800} textAnchor="middle">{outcome.slice(0, 18)}</text>
+          </g>
+        );
+      }
+
+      case "circuit_signal": {
+        const packetX = interpolate((tSec * 0.95) % 1, [0, 1], [240, 620]);
+        return (
+          <g>
+            {/* Source Node / Sensor */}
+            <rect x={100} y={cy - 52} width={155} height={104} rx={16} fill="rgba(56,132,255,0.20)" stroke={theme.secondary} strokeWidth={3.5} />
+            <text x={177} y={cy + 6} fill="#FFFFFF" fontSize={20} fontWeight={800} textAnchor="middle">{actorA.slice(0, 14)}</text>
+
+            {/* PCB Bus Traces */}
+            <line x1={255} y1={cy - 18} x2={605} y2={cy - 18} stroke={theme.primary} strokeWidth={4} />
+            <line x1={255} y1={cy + 18} x2={605} y2={cy + 18} stroke={theme.secondary} strokeWidth={4} />
+
+            {/* Moving Signal Pulses */}
+            <rect x={packetX - 16} y={cy - 28} width={32} height={20} rx={6} fill="#FFD633" stroke="#0B1221" strokeWidth={2.5} />
+            <rect x={860 - packetX - 16} y={cy + 8} width={32} height={20} rx={6} fill="#24C47C" stroke="#0B1221" strokeWidth={2.5} />
+
+            {/* Logic IC / Receiver */}
+            <rect x={605} y={cy - 60} width={160} height={120} rx={18} fill="rgba(139,92,246,0.22)" stroke="#C4B5FD" strokeWidth={3.5} />
+            <text x={685} y={cy - 4} fill="#FFFFFF" fontSize={19} fontWeight={800} textAnchor="middle">{(actorB || "Controller").slice(0, 14)}</text>
+            <text x={685} y={cy + 24} fill="#7DFFBD" fontSize={16} fontWeight={700} textAnchor="middle">{outcome.slice(0, 16)}</text>
+          </g>
+        );
+      }
+
+      case "optical_emission": {
+        const pulse = (tSec * 1.1) % 1;
+        const beamEnd = interpolate(pulse, [0, 1], [310, 610]);
+        return (
+          <g>
+            {/* Emitter / LED */}
+            <rect x={115} y={cy - 54} width={150} height={108} rx={18} fill="rgba(255,214,51,0.18)" stroke="#FFD633" strokeWidth={3.5} />
+            <text x={190} y={cy + 6} fill="#FFFFFF" fontSize={20} fontWeight={800} textAnchor="middle">{actorA.slice(0, 14)}</text>
+
+            {/* Photon rays */}
+            {[-28, 0, 28].map((dy, idx) => (
+              <g key={idx}>
+                <line x1={270} y1={cy + dy} x2={590} y2={cy + dy} stroke={theme.secondary} strokeWidth={3} strokeDasharray="8 6" opacity={0.55} />
+                <circle cx={beamEnd - idx * 35} cy={cy + dy} r={8} fill="#FFD633" />
+              </g>
+            ))}
+
+            {/* Photodiode / Tissue Target */}
+            <ellipse cx={660} cy={cy} rx={72} ry={66} fill="rgba(36,196,124,0.18)" stroke="#24C47C" strokeWidth={3.5} />
+            <text x={660} y={cy - 4} fill="#FFFFFF" fontSize={19} fontWeight={800} textAnchor="middle">{(actorB || "Sensor").slice(0, 14)}</text>
+            <text x={660} y={cy + 24} fill="#7DFFBD" fontSize={16} fontWeight={700} textAnchor="middle">{outcome.slice(0, 16)}</text>
+          </g>
+        );
+      }
+
+      case "receptor_binding": {
+        const dock = interpolate(Math.sin(tSec * 2.4), [-1, 1], [0.15, 1]);
+        const ligandX = interpolate(dock, [0, 1], [205, 440]);
+        const pulse = dock > 0.8 ? (dock - 0.8) * 5 : 0;
+        return (
+          <g>
+            {/* Cell Membrane Bilayer */}
+            <rect x={455} y={30} width={38} height={svgH - 60} rx={18} fill="rgba(56,217,255,0.18)" stroke={theme.secondary} strokeWidth={3} />
+            {/* Receptor Pocket Lock */}
+            <path
+              d={`M 455 ${cy - 72} L 540 ${cy - 72} L 540 ${cy - 34} L 490 ${cy - 34} L 490 ${cy + 34} L 540 ${cy + 34} L 540 ${cy + 72} L 455 ${cy + 72} Z`}
+              fill={theme.primary}
+              stroke="#FFFFFF"
+              strokeWidth={3.5}
+            />
+            <text x={500} y={cy + 98} fill={theme.secondary} fontSize={18} fontWeight={800} textAnchor="middle">{(actorB || "Receptor").slice(0, 16)}</text>
+            {/* Ligand Key */}
+            <g transform={`translate(${ligandX}, ${cy})`}>
+              <path d="M -88 -30 L 34 -30 L 34 -18 L 66 -18 L 66 18 L 34 18 L 34 30 L -88 30 Z" fill="#FFD633" stroke="#0B1221" strokeWidth={4} />
+              <text x={-26} y={7} fill="#0B1221" fontSize={17} fontWeight={900} textAnchor="middle">{actorA.slice(0, 12)}</text>
+            </g>
+            {/* Signal cascade wave */}
+            <circle cx={605} cy={cy} r={24 + pulse * 48} fill="none" stroke="#24C47C" strokeWidth={4} opacity={Math.max(0, 1 - pulse)} />
+            <text x={700} y={cy + 7} fill="#7DFFBD" fontSize={21} fontWeight={800} textAnchor="middle">{outcome.slice(0, 16)}</text>
+          </g>
+        );
+      }
+
+      case "osmosis_membrane":
+      case "membrane_transport": {
+        const particles = [0, 1, 2, 3, 4].map((i) => {
+          const p = (tSec * 0.55 + i * 0.2) % 1;
+          const x = interpolate(p, [0, 1], [150, 700]);
+          const y = cy + Math.sin(i * 1.9 + tSec * 3) * 52;
+          return { x, y };
+        });
+        return (
+          <g>
+            <rect x={80} y={40} width={310} height={svgH - 80} rx={16} fill="rgba(56,217,255,0.08)" stroke="rgba(56,217,255,0.35)" strokeWidth={2} />
+            <rect x={470} y={40} width={310} height={svgH - 80} rx={16} fill="rgba(255,196,28,0.10)" stroke="rgba(255,196,28,0.35)" strokeWidth={2} />
+            {[0, 1, 2, 3, 4].map((row) => {
+              const py = 54 + row * ((svgH - 108) / 4.2);
+              if (row === 2) {
+                return (
+                  <g key={row}>
+                    <rect x={408} y={py - 12} width={44} height={42} rx={8} fill="rgba(36,196,124,0.28)" stroke="#24C47C" strokeWidth={3} />
+                  </g>
+                );
+              }
+              return (
+                <g key={row}>
+                  <circle cx={420} cy={py} r={10} fill="#38D9FF" />
+                  <circle cx={440} cy={py} r={10} fill="#38D9FF" />
+                  <line x1={420} y1={py + 10} x2={420} y2={py + 22} stroke="#94A3B8" strokeWidth={2} />
+                  <line x1={440} y1={py + 10} x2={440} y2={py + 22} stroke="#94A3B8" strokeWidth={2} />
+                </g>
+              );
+            })}
+            {particles.map((d, i) => (
+              <g key={i} transform={`translate(${d.x}, ${d.y})`}>
+                <circle cx={0} cy={0} r={12} fill="#EE425C" stroke="#FFFFFF" strokeWidth={2} />
+                <circle cx={-12} cy={10} r={7} fill="#FFFFFF" />
+                <circle cx={12} cy={10} r={7} fill="#FFFFFF" />
+              </g>
+            ))}
+            <text x={235} y={68} fill="#7CF0FF" fontSize={18} fontWeight={700} textAnchor="middle">{actorA.slice(0, 18)}</text>
+            <text x={625} y={68} fill="#FFD633" fontSize={18} fontWeight={700} textAnchor="middle">{(actorB || outcome).slice(0, 18)}</text>
+          </g>
+        );
+      }
+
+      case "protein_cleavage": {
+        const cutPos = interpolate((tSec * 0.45) % 1, [0, 1], [160, 680]);
+        const nodes = [0, 1, 2, 3, 4, 5, 6];
+        return (
+          <g>
+            {nodes.map((n, idx) => {
+              const nx = 155 + n * 92;
+              const separated = nx < cutPos - 15;
+              const ny = cy + (separated ? -22 : 12) + Math.sin(tSec * 3 + n) * 8;
+              const nextNx = nx + 92;
+              return (
+                <g key={n}>
+                  {idx < nodes.length - 1 && Math.abs(nx + 46 - cutPos) > 40 && (
+                    <line x1={nx} y1={ny} x2={nextNx} y2={cy + (nextNx < cutPos - 15 ? -22 : 12)} stroke="#94A3B8" strokeWidth={6} />
+                  )}
+                  <circle cx={nx} cy={ny} r={24} fill={separated ? "#24C47C" : theme.primary} stroke="#FFFFFF" strokeWidth={3} />
+                  <text x={nx} y={ny + 6} fill="#FFFFFF" fontSize={16} fontWeight={800} textAnchor="middle">AA</text>
+                </g>
+              );
+            })}
+            {/* Protease Enzyme Wedge */}
+            <g transform={`translate(${cutPos}, ${cy - 48})`}>
+              <polygon points="-28,-22 28,-22 0,34" fill="#FFD633" stroke="#0B1221" strokeWidth={3.5} />
+              <text x={0} y={-32} fill="#FFD633" fontSize={18} fontWeight={800} textAnchor="middle">{(actorB || "Enzyme").slice(0, 14)}</text>
+            </g>
+          </g>
+        );
+      }
+
+      case "phase_transition":
+      case "phase_thermal": {
+        const heat = interpolate(Math.sin(tSec * 1.4), [-1, 1], [0.1, 1]);
+        const particles = Array.from({ length: 10 }, (_, i) => {
+          const baseX = 330 + (i % 5) * 82;
+          const baseY = cy - 35 + Math.floor(i / 5) * 65;
+          const amp = 10 + heat * 62;
+          const px = baseX + Math.sin(tSec * (3 + heat * 6) + i * 1.7) * amp;
+          const py = baseY + Math.cos(tSec * (3.5 + heat * 6) + i * 2.3) * amp * 0.85;
+          return { px, py };
+        });
+        const thermH = 140 * heat;
+        return (
+          <g>
+            {/* Thermometer */}
+            <rect x={120} y={cy - 90} width={34} height={155} rx={17} fill="#0F172A" stroke="#FFFFFF" strokeWidth={3} />
+            <rect x={127} y={cy + 60 - thermH} width={20} height={thermH} rx={10} fill="#EE425C" />
+            <circle cx={137} cy={cy + 78} r={26} fill="#EE425C" stroke="#FFFFFF" strokeWidth={3} />
+            <text x={137} y={cy - 105} fill="#FFD633" fontSize={18} fontWeight={800} textAnchor="middle">ΔT / Heat</text>
+
+            {/* Expanding Particles Box */}
+            <rect x={245} y={35} width={520} height={svgH - 70} rx={20} fill="rgba(255,132,42,0.10)" stroke={theme.primary} strokeWidth={3} />
+            {particles.map((p, i) => (
+              <circle key={i} cx={p.px} cy={p.py} r={14} fill={heat > 0.6 ? "#FF842A" : "#38D9FF"} stroke="#FFFFFF" strokeWidth={2.5} />
+            ))}
+            <text x={505} y={svgH - 46} fill="#E2E8F0" fontSize={17} fontWeight={700} textAnchor="middle">{actorA} → {outcome}</text>
+          </g>
+        );
+      }
+
+      case "surface_surfactant": {
+        const lift = interpolate(Math.sin(tSec * 1.6), [-1, 1], [0, -52]);
+        const angleList = Array.from({ length: 10 }, (_, i) => (i / 10) * Math.PI * 2 + tSec * 0.4);
+        return (
+          <g>
+            <line x1={120} y1={cy + 82} x2={740} y2={cy + 82} stroke="#94A3B8" strokeWidth={5} />
+            <g transform={`translate(${cx}, ${cy + 12 + lift})`}>
+              <circle cx={0} cy={0} r={46} fill="#FFD633" stroke="#FF842A" strokeWidth={4} />
+              <text x={0} y={6} fill="#0B1221" fontSize={18} fontWeight={900} textAnchor="middle">{actorA.slice(0, 10)}</text>
+              {angleList.map((ang, idx) => {
+                const hx = Math.cos(ang) * 86;
+                const hy = Math.sin(ang) * 86;
+                const tx = Math.cos(ang) * 52;
+                const ty = Math.sin(ang) * 52;
+                return (
+                  <g key={idx}>
+                    <line x1={tx} y1={ty} x2={hx} y2={hy} stroke="#38D9FF" strokeWidth={3.5} />
+                    <circle cx={hx} cy={hy} r={11} fill="#38D9FF" stroke="#FFFFFF" strokeWidth={2} />
+                  </g>
+                );
+              })}
+            </g>
+            <text x={195} y={cy - 70} fill="#7CF0FF" fontSize={18} fontWeight={700} textAnchor="middle">{(actorB || "Polar Shell").slice(0, 18)}</text>
+          </g>
+        );
+      }
+
+      case "acid_base_bubble": {
+        const bubbles = [0, 1, 2, 3, 4, 5].map((i) => {
+          const p = (tSec * 0.65 + i * 0.17) % 1;
+          return {
+            x: cx - 130 + (i % 5) * 65 + Math.sin(tSec * 4 + i) * 10,
+            y: interpolate(p, [0, 1], [cy + 75, 48]),
+            r: 10 + (i % 3) * 5,
+          };
+        });
+        return (
+          <g>
+            <rect x={210} y={cy + 40} width={440} height={66} rx={12} fill="rgba(56,217,255,0.22)" stroke={theme.secondary} strokeWidth={3} />
+            <text x={cx} y={cy + 80} fill="#FFFFFF" fontSize={20} fontWeight={800} textAnchor="middle">{actorA}{actorB ? ` + ${actorB}` : ""}</text>
+            {bubbles.map((b, i) => (
+              <circle key={i} cx={b.x} cy={b.y} r={b.r} fill="rgba(124,240,255,0.38)" stroke="#FFFFFF" strokeWidth={2.5} />
+            ))}
+            <text x={cx + 215} y={85} fill="#FFD633" fontSize={20} fontWeight={800} textAnchor="middle">{outcome.slice(0, 16)} ↑</text>
+          </g>
+        );
+      }
+
+      case "crystal_lattice": {
+        const disrupt = interpolate(Math.sin(tSec * 1.5), [-1, 1], [0, 18]);
+        const pts: Array<{ x: number; y: number }> = [];
+        for (let r = -1; r <= 1; r++) {
+          for (let c = -2; c <= 2; c++) {
+            pts.push({
+              x: cx + c * 82 + (r % 2) * 20 + (c === 0 ? disrupt : 0),
+              y: cy + r * 62 + (r === 0 ? -disrupt * 0.6 : 0),
+            });
+          }
+        }
+        return (
+          <g>
+            {pts.map((pt, i) => (
+              <g key={i}>
+                {i % 5 !== 4 && (
+                  <line x1={pt.x} y1={pt.y} x2={pts[i + 1].x} y2={pts[i + 1].y} stroke={theme.secondary} strokeWidth={2.5} opacity={0.65} />
+                )}
+                <circle cx={pt.x} cy={pt.y} r={16} fill={i % 2 === 0 ? theme.primary : "#FFD633"} stroke="#FFFFFF" strokeWidth={2.5} />
+              </g>
+            ))}
+            <text x={cx} y={svgH - 28} fill="#E2E8F0" fontSize={18} fontWeight={800} textAnchor="middle">{actorA}{actorB ? ` ↔ ${actorB}` : ""}</text>
+          </g>
+        );
+      }
+
+      case "force_wave": {
+        const pts = Array.from({ length: 42 }, (_, i) => {
+          const x = 110 + i * 15.5;
+          const y = cy + Math.sin(i * 0.42 - tSec * 6.5) * 58;
+          return `${x},${y}`;
+        }).join(" ");
+        return (
+          <g>
+            <line x1={100} y1={cy} x2={760} y2={cy} stroke="rgba(255,255,255,0.28)" strokeDasharray="6 6" strokeWidth={2} />
+            <polyline fill="none" stroke={theme.secondary} strokeWidth={6} strokeLinecap="round" points={pts} />
+            <text x={cx} y={48} fill="#FFD633" fontSize={20} fontWeight={800} textAnchor="middle">Oscillation & Energy Transfer (λ)</text>
+            <text x={cx} y={svgH - 28} fill="#E2E8F0" fontSize={18} fontWeight={700} textAnchor="middle">{actorA}{actorB ? ` → ${actorB}` : ""}</text>
+          </g>
+        );
+      }
+
+      case "math_geometry": {
+        const blob = `${mechanism.title} ${actorA} ${actorB} ${outcome} ${mechanism.mechanism_note || ""}`;
+        const isProbOrGrowth = PROBABILITY_GROWTH_RE.test(blob);
+
+        if (isProbOrGrowth) {
+          const sweep = interpolate(enter, [0, 1], [0.15, 1]);
+          const maxSteps = 28;
+          const baseX = 165;
+          const plotW = 530;
+          const baseY = cy + 78;
+          const plotH = 148;
+          const curvePts: string[] = [];
+          let dotX = baseX;
+          let dotY = baseY;
+          for (let i = 0; i <= maxSteps; i++) {
+            const norm = (i / maxSteps) * sweep;
+            const px = baseX + norm * plotW;
+            const py = baseY - Math.pow(norm, 2.2) * plotH;
+            curvePts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+            dotX = px;
+            dotY = py;
+          }
+          const areaPts = `${baseX},${baseY} ${curvePts.join(" ")} ${dotX.toFixed(1)},${baseY}`;
+          const markerPulse = 10 + Math.sin(tSec * 5) * 3;
+          return (
+            <g>
+              {/* Grid & Axes */}
+              <line x1={baseX} y1={baseY} x2={baseX + plotW + 25} y2={baseY} stroke="rgba(255,255,255,0.45)" strokeWidth={3} />
+              <line x1={baseX} y1={baseY + 12} x2={baseX} y2={baseY - plotH - 34} stroke="rgba(255,255,255,0.45)" strokeWidth={3} />
+              <line x1={baseX} y1={baseY - plotH * 0.5} x2={baseX + plotW} y2={baseY - plotH * 0.5} stroke="rgba(255,214,51,0.32)" strokeDasharray="7 6" strokeWidth={2} />
+              {/* Exponential / Non-linear Curve */}
+              <polygon points={areaPts} fill="rgba(139,92,246,0.22)" />
+              <polyline fill="none" stroke="#FFD633" strokeWidth={5.5} strokeLinecap="round" points={curvePts.join(" ")} />
+              <circle cx={dotX} cy={dotY} r={markerPulse} fill="#38D9FF" stroke="#FFFFFF" strokeWidth={3} />
+              <text x={baseX + 14} y={baseY - plotH - 12} fill="#C4B5FD" fontSize={18} fontWeight={800} textAnchor="start">{outcome.slice(0, 22)}</text>
+              <text x={cx + 20} y={baseY + 32} fill="#E2E8F0" fontSize={18} fontWeight={700} textAnchor="middle">{actorA}{actorB ? ` vs ${actorB}` : ""}</text>
+            </g>
+          );
+        }
+
+        const sweep = interpolate(enter, [0, 1], [0, 1]);
+        const hexPts = Array.from({ length: 6 }, (_, i) => {
+          const a = (i / 6) * Math.PI * 2 - Math.PI / 6;
+          return `${cx + Math.cos(a) * 86 * sweep},${cy + Math.sin(a) * 86 * sweep}`;
+        }).join(" ");
+        return (
+          <g>
+            <line x1={140} y1={cy + 85} x2={720} y2={cy + 85} stroke="rgba(255,255,255,0.35)" strokeWidth={2.5} />
+            <line x1={170} y1={35} x2={170} y2={cy + 95} stroke="rgba(255,255,255,0.35)" strokeWidth={2.5} />
+            <polygon points={hexPts} fill="rgba(139,92,246,0.26)" stroke="#FFD633" strokeWidth={4.5} />
+            <text x={cx} y={cy + 8} fill="#FFFFFF" fontSize={23} fontWeight={900} textAnchor="middle">
+              {(mechanism.condition_badge || outcome || "120° Optimal").slice(0, 18)}
+            </text>
+          </g>
+        );
+      }
+
+      case "mechanical_stress":
+      case "polymer_crosslink": {
+        const bend = Math.sin(tSec * 2.5) * 24;
+        return (
+          <g>
+            <path d={`M 140 ${cy - 30} Q ${cx} ${cy - 30 + bend} 720 ${cy - 30}`} fill="none" stroke={theme.secondary} strokeWidth={7} />
+            <path d={`M 140 ${cy + 40} Q ${cx} ${cy + 40 + bend} 720 ${cy + 40}`} fill="none" stroke={theme.primary} strokeWidth={7} />
+            {[260, 430, 600].map((bx, i) => (
+              <line key={i} x1={bx} y1={cy - 30 + bend * 0.7} x2={bx} y2={cy + 40 + bend * 0.7} stroke="#FFD633" strokeWidth={5} strokeDasharray="6 4" />
+            ))}
+            <text x={cx} y={svgH - 28} fill="#E2E8F0" fontSize={18} fontWeight={700} textAnchor="middle">{actorA}{actorB ? ` × ${actorB}` : ""}</text>
+          </g>
+        );
+      }
+
+      case "micro_structure_callout": {
+        const zoomR = 66 * scaleY + Math.sin(tSec * 2) * 4;
+        return (
+          <g>
+            {/* Surface Base Plate */}
+            <rect x={115} y={cy + 40} width={630} height={36} rx={10} fill="rgba(56,217,255,0.2)" stroke={theme.secondary} strokeWidth={2.5} />
+            {/* Microscopic Surface Peaks */}
+            <polyline
+              fill="none"
+              stroke="#FFD633"
+              strokeWidth={4}
+              points={`130,${cy + 40} 185,${cy + 16} 235,${cy + 40} 290,${cy + 14} 340,${cy + 40} 395,${cy + 16} 450,${cy + 40} 505,${cy + 12} 560,${cy + 40} 615,${cy + 18} 670,${cy + 40} 720,${cy + 20}`}
+            />
+            {/* Magnifier Lens */}
+            <circle cx={cx} cy={cy - 18} r={zoomR} fill="rgba(15,23,42,0.72)" stroke={theme.secondary} strokeWidth={4} />
+            <text x={cx} y={cy - 24} fill="#FFFFFF" fontSize={20} fontWeight={800} textAnchor="middle">{actorA.slice(0, 15)}</text>
+            <text x={cx} y={cy + 4} fill="#7DFFBD" fontSize={17} fontWeight={700} textAnchor="middle">{(actorB || outcome).slice(0, 16)}</text>
+          </g>
+        );
+      }
+
+      case "highlight_stat":
+      case "stat_highlight":
+      case "minimal_formula_badge": {
+        const pop = spring({ frame, fps, config: { damping: 12, stiffness: 150 } });
+        const subLine =
+          actorA.toLowerCase() === outcome.toLowerCase() && !actorB
+            ? mechanism.caption || mechanism.mechanism_note || ""
+            : `${actorA}${actorB ? ` + ${actorB}` : ""}`;
+        return (
+          <g transform={`scale(${0.92 + 0.08 * pop})`} style={{ transformOrigin: `${cx}px ${cy}px` }}>
+            <rect x={140} y={cy - 76} width={580} height={152} rx={26} fill="rgba(15,23,42,0.75)" stroke="#FFD633" strokeWidth={4} />
+            <text x={cx} y={subLine ? cy - 10 : cy + 10} fill="#FFD633" fontSize={36} fontWeight={900} textAnchor="middle">
+              {outcome}
+            </text>
+            {subLine ? (
+              <text x={cx} y={cy + 36} fill="#E2E8F0" fontSize={22} fontWeight={700} textAnchor="middle">
+                {subLine.slice(0, 42)}
+              </text>
+            ) : null}
+          </g>
+        );
+      }
+
+      case "concept_comparison": {
+        return (
+          <g>
+            <rect x={95} y={cy - 74} width={295} height={148} rx={22} fill="rgba(56,217,255,0.16)" stroke={theme.secondary} strokeWidth={3.5} />
+            <text x={242} y={cy - 8} fill="#FFFFFF" fontSize={24} fontWeight={800} textAnchor="middle">{actorA.slice(0, 16)}</text>
+            <text x={242} y={cy + 30} fill="#7CF0FF" fontSize={18} fontWeight={700} textAnchor="middle">Side A</text>
+
+            <text x={cx} y={cy + 10} fill="#FFD633" fontSize={30} fontWeight={900} textAnchor="middle">VS</text>
+
+            <rect x={470} y={cy - 74} width={295} height={148} rx={22} fill="rgba(255,132,42,0.18)" stroke="#FF842A" strokeWidth={3.5} />
+            <text x={617} y={cy - 8} fill="#FFFFFF" fontSize={24} fontWeight={800} textAnchor="middle">{(actorB || outcome).slice(0, 16)}</text>
+            <text x={617} y={cy + 30} fill="#FFD633" fontSize={18} fontWeight={700} textAnchor="middle">Side B</text>
+          </g>
+        );
+      }
+
+      case "molecular_reaction":
+      case "process_flow":
+      case "three_step_flow":
+      default: {
+        const pulseX = interpolate((tSec * 0.85) % 1, [0, 1], [235, 625]);
+        return (
+          <g>
+            <rect x={75} y={cy - 54} width={205} height={108} rx={20} fill="rgba(56,132,255,0.22)" stroke={theme.secondary} strokeWidth={3.5} />
+            <text x={177} y={cy + 7} fill="#FFFFFF" fontSize={20} fontWeight={800} textAnchor="middle">{actorA.slice(0, 15)}</text>
+
+            <line x1={290} y1={cy} x2={345} y2={cy} stroke="#FFD633" strokeWidth={4} />
+            <rect x={350} y={cy - 54} width={175} height={108} rx={20} fill="rgba(139,92,246,0.24)" stroke="#C4B5FD" strokeWidth={3.5} />
+            <text x={437} y={cy + 7} fill="#FFFFFF" fontSize={19} fontWeight={800} textAnchor="middle">{(actorB || "Stage 2").slice(0, 14)}</text>
+
+            <line x1={535} y1={cy} x2={585} y2={cy} stroke="#24C47C" strokeWidth={4} />
+            <rect x={590} y={cy - 54} width={205} height={108} rx={20} fill="rgba(36,196,124,0.24)" stroke="#24C47C" strokeWidth={3.5} />
+            <text x={692} y={cy + 7} fill="#7DFFBD" fontSize={20} fontWeight={800} textAnchor="middle">{outcome.slice(0, 16)}</text>
+
+            <circle cx={pulseX} cy={cy - 68} r={8} fill="#FFD633" />
+          </g>
+        );
+      }
+    }
+  };
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        right: 60,
+        top: isFull ? 320 : 295,
+        transform: `translateY(${interpolate(enter, [0, 1], [32, 0])}px) scale(${interpolate(enter, [0, 1], [0.93, 1])})`,
+        opacity: enter,
+        background: isFull ? "rgba(8, 15, 30, 0.86)" : "rgba(10, 18, 34, 0.80)",
+        backdropFilter: "blur(10px)",
+        border: `2.5px solid ${theme.secondary}`,
+        borderRadius: 28,
+        boxShadow: `0 18px 46px rgba(0,0,0,0.48), 0 0 28px ${theme.glow}`,
+        padding: isFull ? "24px 26px 22px" : "16px 20px 14px",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 10,
+      }}
+    >
+      {/* Header Row: Title + Condition Badge */}
+      <div
+        style={{
+          width: "100%",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 12,
+        }}
+      >
+        <div
+          style={{
+            background: theme.primary,
+            color: "#FFFFFF",
+            fontSize: 22,
+            fontWeight: 900,
+            padding: "6px 16px",
+            borderRadius: 999,
+            letterSpacing: 0.4,
+          }}
+        >
+          {mechanism.title}
+        </div>
+        {mechanism.condition_badge ? (
+          <div
+            style={{
+              background: "rgba(255, 214, 51, 0.16)",
+              border: "1.5px solid #FFD633",
+              color: "#FFD633",
+              fontSize: 20,
+              fontWeight: 800,
+              padding: "5px 14px",
+              borderRadius: 999,
+            }}
+          >
+            {mechanism.condition_badge}
+          </div>
+        ) : null}
+      </div>
+
+      {/* Main SVG Scientific Simulation */}
+      <svg
+        viewBox={`0 0 ${svgW} ${svgH}`}
+        style={{ width: "100%", height: isFull ? 440 : 245, overflow: "visible" }}
+      >
+        {renderScientificDiagram()}
+      </svg>
+
+      {/* Bottom Concrete Label Pill */}
+      <div
+        style={{
+          width: "100%",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderTop: "1px solid rgba(255,255,255,0.14)",
+          paddingTop: 10,
+          gap: 12,
+        }}
+      >
+        <div
+          style={{
+            color: "#E2E8F0",
+            fontSize: 20,
+            fontWeight: 700,
+            flex: 1,
+            minWidth: 0,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {mechanism.caption || mechanism.mechanism_note || `${actorA}${actorB ? ` × ${actorB}` : ""}`}
+        </div>
+        <div
+          style={{
+            color: "#7DFFBD",
+            fontSize: 21,
+            fontWeight: 900,
+            whiteSpace: "nowrap",
+          }}
+        >
+          → {outcome}
+        </div>
+      </div>
+    </div>
+  );
+};

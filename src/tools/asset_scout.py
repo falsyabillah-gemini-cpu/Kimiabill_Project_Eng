@@ -59,6 +59,7 @@ DISALLOWED_TITLE_TOKENS: tuple[str, ...] = (
     "scp-", "tutorial", "university", "seminar", "arduino", "demo", "conference",
     "slide", "powerpoint", "ukulele", "guitar", "horseback", "flamingo", "cctv",
     "wallet theft", "hubblecast", "esocast", "graduation", "recipe",
+    "green screen", "greenscreen",
 )
 
 UNSAFE_TOKENS: tuple[str, ...] = (

@@ -158,12 +158,26 @@ jobs:
             git push
           fi
 
-      - name: Install FFmpeg & Dependencies
+      - name: Setup Node.js 22 for Remotion (Cached)
+        if: ${{ steps.guard.outputs.skip != 'true' && inputs.resume_artifact_run_id == '' && !(github.event_name == 'repository_dispatch' && (github.event.action == 'telegram_feedback' || github.event.action == 'telegram_approve' || github.event.action == 'telegram_save_backup')) }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "remotion/package-lock.json"
+
+      - name: Install FFmpeg, Remotion & Verify Chrome
         if: ${{ steps.guard.outputs.skip != 'true' && !(github.event_name == 'repository_dispatch' && (github.event.action == 'telegram_feedback' || github.event.action == 'telegram_approve' || github.event.action == 'telegram_save_backup')) }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
           pip install -q -r requirements.txt
+          if [ -z "${{ inputs.resume_artifact_run_id }}" ] && [ -f remotion/package.json ]; then
+            npm --prefix remotion ci --no-audit --no-fund
+            if [ ! -x /usr/bin/google-chrome ] && [ ! -x /usr/bin/chromium ]; then
+              npx --prefix remotion remotion browser ensure
+            fi
+          fi
 
       - name: Rescue Upload from Existing Artifact (Optional)
         if: ${{ steps.guard.outputs.skip != 'true' && inputs.resume_artifact_run_id != '' }}

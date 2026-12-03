@@ -10,7 +10,7 @@ import json
 import os
 import re
 import subprocess
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +18,7 @@ import edge_tts
 import requests
 
 from src.brand_config import BASE_DIR, get_brand_spoken_name
-from src.state import SceneSpec, SubtitleChunk
+from src.state import SceneSpec, SubtitleChunk, WordTiming
 
 DEFAULT_ELEVENLABS_VOICE_ID = "pNInz6obpgDQGcFmaJgB"  # Adam (clear, energetic English male voice)
 DEFAULT_ELEVENLABS_MODEL_ID = "eleven_multilingual_v2"
@@ -38,6 +38,7 @@ class SceneVoiceResult:
     end_sec: float
     duration_sec: float
     subtitles: list[SubtitleChunk]
+    word_timings: list[WordTiming] = field(default_factory=list)
 
 
 def _load_pronunciation_dict() -> dict[str, Any]:
@@ -340,6 +341,63 @@ def _synthesize_all_scenes(
     return results
 
 
+def _aligned_word_tuples(
+    sub_text: str,
+    word_events: list[tuple[float, float, str]],
+    speech_duration: float,
+) -> list[tuple[float, float, str]]:
+    """Map real WordBoundary events or proportional weights onto clean on-screen English words."""
+    sub_words = [w for w in sub_text.strip().split() if w]
+    if not sub_words:
+        return []
+    if word_events:
+        max_ev = max(e[1] for e in word_events)
+        scale = (speech_duration / max_ev) if max_ev > 0 else 1.0
+        scaled_events = [(s * scale, e * scale, w) for s, e, w in word_events]
+        if len(sub_words) == len(scaled_events):
+            return [(scaled_events[i][0], scaled_events[i][1], sub_words[i]) for i in range(len(sub_words))]
+        # Map across the real spoken window preserving onset/offset envelope even when contractions/numbers split differently
+        span_start = max(0.0, scaled_events[0][0])
+        span_end = max(span_start + 0.25, min(speech_duration, scaled_events[-1][1]))
+        weights = [max(len(w), 2) + (3 if w.endswith((".", "!", "?", ",")) else 0) for w in sub_words]
+        total_w = sum(weights)
+        usable_dur = span_end - span_start
+        cursor = span_start
+        mapped: list[tuple[float, float, str]] = []
+        for w, wt in zip(sub_words, weights):
+            dur = usable_dur * (wt / total_w)
+            mapped.append((cursor, cursor + dur, w))
+            cursor += dur
+        return mapped
+
+    weights = [max(len(w), 2) + (3 if w.endswith((".", "!", "?", ",")) else 0) for w in sub_words]
+    total_w = sum(weights)
+    usable_dur = max(0.3, speech_duration - 0.06)
+    cursor = 0.02
+    mapped = []
+    for w, wt in zip(sub_words, weights):
+        dur = usable_dur * (wt / total_w)
+        mapped.append((cursor, cursor + dur, w))
+        cursor += dur
+    return mapped
+
+
+def _aligned_english_word_timings(
+    sub_text: str,
+    word_events: list[tuple[float, float, str]],
+    offset_sec: float,
+    speech_duration: float,
+) -> list[WordTiming]:
+    """Emit word-by-word WordTiming records aligned to final trimmed episode timeline."""
+    tuples = _aligned_word_tuples(sub_text, word_events, speech_duration)
+    out: list[WordTiming] = []
+    for s, e, w in tuples:
+        w_s = round(offset_sec + max(0.0, s), 3)
+        w_e = round(offset_sec + max(s + 0.04, min(speech_duration, e)), 3)
+        out.append(WordTiming(start=w_s, end=w_e, word=w))
+    return out
+
+
 def _align_subtitles_to_duration(
     sub_text: str,
     word_events: list[tuple[float, float, str]],
@@ -347,18 +405,10 @@ def _align_subtitles_to_duration(
     speech_duration: float,
 ) -> list[SubtitleChunk]:
     """Keep clean standard American English spelling on screen while using real speech timing."""
-    if not word_events:
-        return _fallback_proportional_chunks(sub_text, offset_sec=offset_sec, speech_duration=speech_duration)
-    sub_words = [w for w in sub_text.strip().split() if w]
-    max_ev = max(e[1] for e in word_events) if word_events else speech_duration
-    scale = (speech_duration / max_ev) if max_ev > 0 else 1.0
-    scaled_events = [(s * scale, e * scale, w) for s, e, w in word_events]
-
-    # When normalized TTS tokens differ in count from clean American English words, remap timings linearly over clean words
-    if len(sub_words) == len(scaled_events):
-        mapped = [(scaled_events[i][0], scaled_events[i][1], sub_words[i]) for i in range(len(sub_words))]
-        return _group_words_to_chunks(mapped, offset_sec=offset_sec)
-    return _fallback_proportional_chunks(sub_text, offset_sec=offset_sec, speech_duration=speech_duration)
+    mapped = _aligned_word_tuples(sub_text, word_events, speech_duration)
+    if not mapped:
+        return []
+    return _group_words_to_chunks(mapped, offset_sec=offset_sec)
 
 
 def generate_episode_voiceover(
@@ -486,6 +536,12 @@ def generate_episode_voiceover(
             offset_sec=cursor,
             speech_duration=speech_dur,
         )
+        w_timings = _aligned_english_word_timings(
+            sub_text=sub_text,
+            word_events=word_events,
+            offset_sec=cursor,
+            speech_duration=speech_dur,
+        )
 
         is_last = idx == len(raw_parts) - 1
         # Zero dead-air outro: final scene ends cleanly 0.15s after final spoken syllable
@@ -499,6 +555,7 @@ def generate_episode_voiceover(
                 end_sec=round(cursor + seg_dur, 3),
                 duration_sec=round(seg_dur, 3),
                 subtitles=subs,
+                word_timings=w_timings,
             )
         )
         all_subtitles.extend(subs)
