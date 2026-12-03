@@ -61,5 +61,26 @@
     "pinned_comment": "Optical vs electrical: Which health sensor do you trust more? Drop your answer below and tell me what tech topic @ChemAYL-00 and you want decoded next!",
     "source_reason": "manual_backup_run",
     "queued_at": "2026-12-01T18:54:13+07:00"
+  },
+  {
+    "episode_id": "ep_20261203_214751",
+    "topic_title": "Why Your Watch Glows Red",
+    "topic_slug": "why-your-watch-glows-red",
+    "pillar": "biotech",
+    "section_tag": "EVERYDAY_TECH",
+    "source_url": "IEEE Transactions on Biomedical Engineering: Pulse Oximetry Principles, 2021",
+    "youtube_video_id": "q_Jeem9vvOI",
+    "youtube_url": "https://youtube.com/shorts/q_Jeem9vvOI",
+    "drive_url": "https://drive.google.com/drive/folders/1w6aQgL9TjAZ0f3o2AbIowCow8aNoKvwr",
+    "video_artifact_ref": "47130609102:studio-episode-47130609102",
+    "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261203_214751/FINAL_why-your-watch-glows-red_1080p.mp4",
+    "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261203_214751/THUMBNAIL_why-your-watch-glows-red_9x16.jpg",
+    "footage_tier_summary": "tier_2_photo_ken_burns=3, tier_1_video=2",
+    "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+    "duration_sec": 29.8,
+    "qa_summary": "Score 9.5/10 (Vis 9.8, Sub 9.5, Aud 9.2)",
+    "pinned_comment": "Thanks @ChemAYL-00 for the Apple watch request! 🍎 Which wavelength wins — RED or IR? Drop ONE word below! What everyday tech should Bill explain next?",
+    "source_reason": "manual_backup_run",
+    "queued_at": "2026-12-03T21:57:52+07:00"
   }
 ]
