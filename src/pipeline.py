@@ -44,6 +44,7 @@ from src.tools.qa_gate import lint_agent3_storyboard, run_gate0_checks
 from src.tools.social_publisher import publish_to_all_platforms
 from src.tools.thumbnail_maker import generate_cover_thumbnail
 from src.tools.trend_scout import build_agent1_input_brief, get_blocked_topic_sets
+from src.tools.topic_dedup import candidate_text, is_duplicate_topic
 from src.tools.tts_engine import generate_episode_voiceover
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -402,6 +403,7 @@ def run_agent_1_to_3(
             "PRIORITY 1: When `viral_candidates` has fresh everyday-relatable tech/science news, adapt them (`source_mode: 'viral_trend'`).\n"
             "PRIORITY 2 (Fallback): Select and sharpen unused ideas from `idea_bank_fallback_candidates` (`source_mode: 'idea_bank'`).\n"
             "Every candidate must be visualizable with REAL, concrete, family-safe everyday/tech/lab footage (never full animation), "
+            "MUST NOT repeat the same underlying PHENOMENON/object as anything in `avoid_titles` even if reworded (e.g. smartwatch green light = pulse oximeter = PPG blood sensing is ONE topic), "
             "MUST NOT repeat ANY topic or closely matching concept in `avoid_titles`, and MUST apply any `weekly_growth_directives`."
         ),
         user_payload={
@@ -460,6 +462,23 @@ def run_agent_1_to_3(
         (c for c in state.agent1.candidates if c.id == state.agent2.winner_id),
         state.agent1.candidates[0],
     )
+    # Deterministic concept-level duplicate guard (LLMs miss reworded repeats of the same phenomenon).
+    if not (requested_by and topic_hint):
+        recent_titles = blocked_titles[:120]
+        if is_duplicate_topic(candidate_text(winner), recent_titles):
+            fresh = [c for c in state.agent1.candidates if not is_duplicate_topic(candidate_text(c), recent_titles)]
+            if fresh:
+                best = max(
+                    fresh,
+                    key=lambda c: next((x.overall_score for x in state.agent2.scores if x.id == c.id), 0),
+                )
+                print(f"[dedup] winner '{winner.title}' repeats a past concept -> using '{best.title}'")
+                winner = best
+                state.agent2.winner_id = best.id
+            else:
+                raise RuntimeError(
+                    f"All Agent 1 candidates repeat past concepts (winner: {winner.title}); retry for fresh ideas."
+                )
     if winner.source_mode == "idea_bank":
         memory.mark_idea_used(winner.id, episode_id)
 
