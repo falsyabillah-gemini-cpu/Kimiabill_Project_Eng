@@ -588,6 +588,34 @@
       "ai_audit_result": null,
       "created_at": "2026-12-04T20:56:11+07:00",
       "updated_at": "2026-12-04T20:56:14+07:00"
+    },
+    "ep_20261204_213025": {
+      "episode_id": "ep_20261204_213025",
+      "slot": "slot_0400",
+      "topic_title": "Smartwatch Wrist Light Mystery",
+      "topic_slug": "bio_01_smartwatch_wrist_light",
+      "pillar": "biotech",
+      "section_tag": "EVERYDAY_TECH",
+      "source_url": "IEEE Transactions on Biomedical Engineering, 2019, DOI:10.1109/TBME.2018.2885444",
+      "youtube_video_id": "J5m39aBK1U4",
+      "youtube_url": "https://youtube.com/shorts/J5m39aBK1U4",
+      "drive_url": "https://drive.google.com/drive/folders/1Uja8vyefeGQ8hy8tj5VOQXz-2VlIrXcf",
+      "video_artifact_ref": "47354557646:studio-episode-47354557646",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261204_213025/FINAL_bio_01_smartwatch_wrist_light_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261204_213025/THUMBNAIL_bio_01_smartwatch_wrist_light_9x16.jpg",
+      "footage_tier_summary": "tier_2_photo_ken_burns=5",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.5/10 (Vis 9.5, Sub 9.5, Aud 9.5)",
+      "pinned_comment": "Sleep: Tracking or No-Tracking? Let us know below! Also, @ChemAYL-00, thanks for the Apple-related request! What other tech mysteries should we tackle next?",
+      "duration_sec": 36.3,
+      "target_publish_iso": "2026-12-05T04:00:00+07:00",
+      "telegram_message_id": 235,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-04T21:41:19+07:00",
+      "updated_at": "2026-12-04T21:41:22+07:00"
     }
   }
 }
