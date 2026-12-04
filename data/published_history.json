@@ -322,5 +322,25 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261204_204745",
+    "published_at_wib": "2026-12-04T21:54:40+07:00",
+    "title": "How Watches Read Oxygen Levels",
+    "discipline": "biotech",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/2TCobEUdYBk",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1_DvBKbPunI1GeqF-ZLbhZTbpzSJEaEQf",
+    "qa_score": 8.0,
+    "duration_sec": 35.5,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.6-flash (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
   }
 ]
