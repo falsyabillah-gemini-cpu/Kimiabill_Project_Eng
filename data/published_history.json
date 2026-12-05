@@ -342,5 +342,23 @@
       "Agent Lain": "gemini-3.6-flash (fallback dari gemini-2.5-flash)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261205_203741",
+    "published_at_wib": "2026-12-05T20:46:43+07:00",
+    "title": "Inside The Liquid Charging Cable",
+    "discipline": "engineering",
+    "section": "TECH_RADAR",
+    "youtube_url": "https://youtube.com/shorts/UDCLxnpEhHA",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1rb9h2tzQroWcmu2nOkW7_1avmrWmi72j",
+    "qa_score": null,
+    "duration_sec": 27.7,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]

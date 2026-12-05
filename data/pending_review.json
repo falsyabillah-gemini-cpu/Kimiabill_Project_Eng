@@ -696,10 +696,10 @@
       "target_publish_iso": "2026-12-05T21:00:00+07:00",
       "telegram_message_id": 246,
       "reminder_sent": false,
-      "status": "awaiting_review",
+      "status": "approved",
       "ai_audit_result": null,
       "created_at": "2026-12-05T20:45:00+07:00",
-      "updated_at": "2026-12-05T20:45:05+07:00"
+      "updated_at": "2026-12-05T20:46:43+07:00"
     }
   }
 }
