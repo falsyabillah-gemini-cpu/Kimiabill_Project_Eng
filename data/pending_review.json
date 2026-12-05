@@ -672,6 +672,34 @@
       "ai_audit_result": null,
       "created_at": "2026-12-04T23:45:48+07:00",
       "updated_at": "2026-12-04T23:45:52+07:00"
+    },
+    "ep_20261205_203741": {
+      "episode_id": "ep_20261205_203741",
+      "slot": "slot_2100",
+      "topic_title": "Inside The Liquid Charging Cable",
+      "topic_slug": "liquid_charging_cable",
+      "pillar": "engineering",
+      "section_tag": "TECH_RADAR",
+      "source_url": "Tesla V3 Supercharger Thermal Management Whitepaper, 2023",
+      "youtube_video_id": "UDCLxnpEhHA",
+      "youtube_url": "https://youtube.com/shorts/UDCLxnpEhHA",
+      "drive_url": "https://drive.google.com/drive/folders/1rb9h2tzQroWcmu2nOkW7_1avmrWmi72j",
+      "video_artifact_ref": "47525969530:studio-episode-47525969530",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261205_203741/FINAL_liquid_charging_cable_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261205_203741/THUMBNAIL_liquid_charging_cable_9x16.jpg",
+      "footage_tier_summary": "tier_2_photo_ken_burns=1, tier_3_ai_scene_ken_burns=1, tier_1_video=3",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.5/10 (Vis 10.0, Sub 9.5, Aud 9.0)",
+      "pinned_comment": "Team Liquid or Team Copper? Comment LIQUID or COPPER! 👇 What everyday tech should we decode next?",
+      "duration_sec": 27.7,
+      "target_publish_iso": "2026-12-05T21:00:00+07:00",
+      "telegram_message_id": 246,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-05T20:45:00+07:00",
+      "updated_at": "2026-12-05T20:45:05+07:00"
     }
   }
 }
