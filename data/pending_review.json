@@ -667,11 +667,11 @@
       "duration_sec": 29.7,
       "target_publish_iso": "2026-12-05T04:00:00+07:00",
       "telegram_message_id": 243,
-      "reminder_sent": false,
+      "reminder_sent": true,
       "status": "awaiting_review",
       "ai_audit_result": null,
       "created_at": "2026-12-04T23:45:48+07:00",
-      "updated_at": "2026-12-04T23:45:52+07:00"
+      "updated_at": "2026-12-05T22:33:26+07:00"
     },
     "ep_20261205_203741": {
       "episode_id": "ep_20261205_203741",
@@ -723,11 +723,11 @@
       "duration_sec": 35.7,
       "target_publish_iso": "2026-12-06T04:00:00+07:00",
       "telegram_message_id": 253,
-      "reminder_sent": false,
+      "reminder_sent": true,
       "status": "awaiting_review",
       "ai_audit_result": null,
       "created_at": "2026-12-05T21:27:28+07:00",
-      "updated_at": "2026-12-05T21:27:31+07:00"
+      "updated_at": "2026-12-05T22:33:26+07:00"
     }
   }
 }
