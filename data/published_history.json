@@ -360,5 +360,45 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261204_233809_r1t2",
+    "published_at_wib": "2026-12-05T23:26:08+07:00",
+    "title": "Silent Rooftop Electricity",
+    "discipline": "energy",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/oWUwYDKt2rk",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1voMxNbtgCRVk5Uz9GRg5bTQBSJ4lIAhl",
+    "qa_score": 8.0,
+    "duration_sec": 29.7,
+    "hook_line": "",
+    "revisions_used": 1,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.6-flash (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261205_211907",
+    "published_at_wib": "2026-12-05T23:28:12+07:00",
+    "title": "Why Painless Patches Track Glucose",
+    "discipline": "biotech",
+    "section": "TECH_RADAR",
+    "youtube_url": "https://youtube.com/shorts/HMUJ_rxxQnk",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1hAePZqaMPeUbZy1SFijlXGGN60X8-rxC",
+    "qa_score": 8.0,
+    "duration_sec": 35.7,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.6-flash (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
   }
 ]
