@@ -400,5 +400,25 @@
       "Agent Lain": "gemini-3.6-flash (fallback dari gemini-2.5-flash)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261206_203157_r1t2",
+    "published_at_wib": "2026-12-06T21:30:33+07:00",
+    "title": "The Blinding Micro Screen",
+    "discipline": "materials",
+    "section": "TECH_RADAR",
+    "youtube_url": "https://youtube.com/shorts/q478UsgVJdI",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1qSTcgzJvSSuGqMGl5HMsJYjJvSi4wNSQ",
+    "qa_score": 9.5,
+    "duration_sec": 28.6,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
   }
 ]
