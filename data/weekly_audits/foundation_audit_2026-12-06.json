@@ -1,0 +1,32 @@
+{
+  "audited_at_wib": "2026-12-06T22:15:41+07:00",
+  "week_ending": "2026-12-06",
+  "overall_status": "KRITIS",
+  "compile_ok": true,
+  "episodes_checked": 11,
+  "gh_runs_checked": 20,
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "area": "Agent 7 / Auto-Upload",
+      "title": "1 episode(s) this week missing a YouTube URL",
+      "detail": "Episodes missing YouTube URL: ep_20261203_221738_r1t2.",
+      "fix_hint": "Check the 34 MB payload cap, Apps Script webhook logs, and run rescue upload if artifacts exist."
+    },
+    {
+      "severity": "HIGH",
+      "area": "Cron Schedule / <=15m SLA",
+      "title": "8 upload(s) exceeded the 15-minute SLA after 21:00 / 04:00 WIB",
+      "detail": "ep_20261130_213533 (+46m -> 21:46 WIB); ep_20261201_222701_r1t2 (+112m -> 22:52 WIB); ep_20261201_220236_r1t2 (+117m -> 22:57 WIB); ep_20261202_215235 (+122m -> 23:02 WIB); ep_20261204_204745 (+54m -> 21:54 WIB)",
+      "fix_hint": "Review GitHub Actions cron offset or Proxy & QA rendering speed."
+    },
+    {
+      "severity": "KRITIS",
+      "area": "GitHub Actions Workflow",
+      "title": "5 workflow run mingguan gagal/dibatalkan",
+      "detail": "#47526811619 (failure), #47144991445 (failure), #47140556865 (failure), #47012531062 (failure), #46914282434 (failure)",
+      "fix_hint": "Baca log run gagal di GitHub Actions dan bereskan akar error-nya."
+    }
+  ],
+  "markdown_block": "## Audit Pondasi Sistem & Workflow Mingguan (Antigravity System Check — Status: KRITIS)\n- **Cakupan Pemeriksaan:** Compile Python `src/` (OK), 11 episode minggu ini di arsip, SLA keterlambatan <=15 menit, stabilitas model & fallback, serta 20 run GitHub Actions terakhir.\n- **[CRITICAL] Agent 7 / Auto-Upload — 1 episode(s) this week missing a YouTube URL:** Episodes missing YouTube URL: ep_20261203_221738_r1t2. *(Saran: Check the 34 MB payload cap, Apps Script webhook logs, and run rescue upload if artifacts exist.)*\n- **[HIGH] Cron Schedule / <=15m SLA — 8 upload(s) exceeded the 15-minute SLA after 21:00 / 04:00 WIB:** ep_20261130_213533 (+46m -> 21:46 WIB); ep_20261201_222701_r1t2 (+112m -> 22:52 WIB); ep_20261201_220236_r1t2 (+117m -> 22:57 WIB); ep_20261202_215235 (+122m -> 23:02 WIB); ep_20261204_204745 (+54m -> 21:54 WIB) *(Saran: Review GitHub Actions cron offset or Proxy & QA rendering speed.)*\n- **[KRITIS] GitHub Actions Workflow — 5 workflow run mingguan gagal/dibatalkan:** #47526811619 (failure), #47144991445 (failure), #47140556865 (failure), #47012531062 (failure), #46914282434 (failure) *(Saran: Baca log run gagal di GitHub Actions dan bereskan akar error-nya.)*\n\n👉 **Butuh Konfirmasi:** Balas **`bereskan`** di chat Antigravity kalau kamu ingin temuan di atas langsung saya perbaiki sekarang."
+}

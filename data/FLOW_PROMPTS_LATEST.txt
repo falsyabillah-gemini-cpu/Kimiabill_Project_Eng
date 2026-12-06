@@ -1,4 +1,4 @@
-PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-11-29)
+PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-12-06)
 ====================================================================
 
 1) LINK MENUJU GOOGLE AI FLOW
@@ -13,8 +13,8 @@ PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-11-29)
 
 3) LETAK FILE PROMPT MINGGUAN
    - Langsung di badan email ini (lihat bagian #5 di bawah)
-   - Google Drive : Kimiabill_Studio / Flow_Clip_Bank / PROMPT_GOOGLE_FLOW_TERBARU.txt (https://drive.google.com/file/d/1lu-RUBWMa8arRNsJuvHh628gqLJHP-72/view?usp=drivesdk)
-   - GitHub Repo  : data/FLOW_PROMPTS_LATEST.txt & data/weekly_audits/FLOW_PROMPTS_2026-11-29.txt
+   - Google Drive : Kimiabill_Studio / Flow_Clip_Bank / PROMPT_GOOGLE_FLOW_TERBARU.txt (https://drive.google.com/file/d/1h4RVWJzWYKBvB3I8cx822zvWsFQH4_rE/view?usp=drivesdk)
+   - GitHub Repo  : data/FLOW_PROMPTS_LATEST.txt & data/weekly_audits/FLOW_PROMPTS_2026-12-06.txt
 
 4) CEK SISA KREDIT & PERENCANAAN PENGGUNAAN
    Agent tidak dapat membaca sisa kredit Google Flow secara otomatis karena tidak ada API saldo akun Google One/Flow.
@@ -27,39 +27,39 @@ Opsional: isi angka sisa kredit di GitHub Repo Variable `FLOW_CREDITS_REMAINING`
 
 5) DAFTAR PROMPT SIAP SALIN KE GOOGLE AI FLOW (PILIHAN SAJA, TIDAK SEMUANYA)
 --------------------------------------------------------------------
-[1] Mon 21:00 WIB | Topik: Why Nothing Sticks to This Pan
-    Simpan di Drive sebagai : ptfe_water_bead.mp4
+[1] Mon 04:00 WIB | Topik: Why Smartwatches Read Blood Oxygen
+    Simpan di Drive sebagai : smartwatch_blood_oxygen_sensor.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Extreme macro droplet sliding off non-stick coating requires high visual contrast.
+    Kenapa pakai Flow       : Visualizes invisible infrared light penetrating human skin capillaries cleanly.
     PROMPT (Copy-Paste)     :
-    Extreme macro close-up, water droplet bouncing and sliding effortlessly off a dark non-stick frying pan surface, hydrophobic coating effect, 9:16 vertical, photorealistic, sharp focus, studio lighting, no text, 4k.
+    Extreme macro close-up of a smartwatch optical sensor glowing with deep red and infrared light against human wrist skin, cinematic lighting, 9:16 vertical, 4k photorealistic, no text or watermarks.
 
-[2] Tue 04:00 WIB | Topik: How Electric Cars Refuel While Braking
-    Simpan di Drive sebagai : regenerative_brake_glow.mp4
+[2] Mon 21:00 WIB | Topik: Why Nothing Sticks To Pans
+    Simpan di Drive sebagai : ptfe_nonstick_pan_surface.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Visualizing invisible magnetic induction and electric current generation inside wheels.
+    Kenapa pakai Flow       : Shows microscopic water bead repulsion on polymer coatings with high contrast.
     PROMPT (Copy-Paste)     :
-    Cinematic macro shot of an electric car brake rotor glowing with blue energy lines as magnetic fields activate, regenerative braking mechanism, 9:16 vertical, photorealistic, high detail, cyberpunk tech aesthetic, 4k.
+    Macro shot of liquid water droplets instantly bouncing and rolling off a matte black non-stick frying pan surface, hydrophobic coating effect, 9:16 vertical format, highly detailed, photorealistic.
 
-[3] Wed 21:00 WIB | Topik: Why Your Phone Glass Survives Drops
-    Simpan di Drive sebagai : ion_exchange_glass.mp4
+[3] Tue 21:00 WIB | Topik: Why Phone Glass Survives Drops
+    Simpan di Drive sebagai : ion_exchange_glass_molecular.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Microscopic molecular ion swapping requires stylized high-impact scientific animation.
+    Kenapa pakai Flow       : Illustrates atomic potassium ion substitution inside silicate glass matrix.
     PROMPT (Copy-Paste)     :
-    Macro animation of glass surface under extreme stress, potassium ions embedding into silica network, stress compression layer glowing, 9:16 vertical, photorealistic scientific visualization, high contrast, 4k.
+    Scientific 3D animation close-up of larger purple potassium ions swapping places with smaller sodium ions inside a crystal glass lattice matrix, glowing edges, 9:16 vertical, photorealistic macro.
 
-[4] Sat 21:00 WIB | Topik: The Physics of UltraFast EV Charging
-    Simpan di Drive sebagai : fast_charging_ions.mp4
+[4] Fri 04:00 WIB | Topik: How Dead Phones Process Payments
+    Simpan di Drive sebagai : nfc_inductive_coupling_chip.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Showcasing lithium-ion highway flow inside high-capacity battery cells safely.
+    Kenapa pakai Flow       : Visualizes invisible radio frequency magnetic waves powering a passive microchip.
     PROMPT (Copy-Paste)     :
-    Cutaway view of a lithium-ion battery cell interior, glowing energetic ions rushing through separator membrane during ultra-fast charging, 9:16 vertical, photorealistic macro, vibrant electric blue and gold hues, 4k.
+    Close-up macro of a copper NFC antenna coil on a smartphone logic board glowing with faint blue electromagnetic pulses when scanned, dark background, 9:16 vertical, photorealistic.
 
-[5] Sun 04:00 WIB | Topik: NextGen MicroLED Display Breakthroughs Analyzed
-    Simpan di Drive sebagai : micro_led_grid.mp4
+[5] Sat 04:00 WIB | Topik: Solid State Battery Safety Breakthroughs
+    Simpan di Drive sebagai : solid_state_battery_electrolyte.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Sub-pixel microscopic precision and extreme brightness require crisp CGI fidelity.
+    Kenapa pakai Flow       : Shows solid electrolyte layer blocking lithium dendrite growth vividly.
     PROMPT (Copy-Paste)     :
-    Extreme macro shot of microscopic self-illuminating RGB LED pixels turning on and off individually, ultra-high resolution screen matrix, 9:16 vertical, photorealistic, vivid colors, futuristic technology display, 4k.
+    Cross-section macro view of a solid-state lithium battery interface showing solid ceramic electrolyte layers blocking glowing lithium dendrite fibers, futuristic tech style, 9:16 vertical, 4k.
 
 -- Kimiabill Studio Automated Planner
