@@ -756,6 +756,34 @@
       },
       "created_at": "2026-12-05T21:27:28+07:00",
       "updated_at": "2026-12-05T23:28:12+07:00"
+    },
+    "ep_20261206_203157_r1t2": {
+      "episode_id": "ep_20261206_203157_r1t2",
+      "slot": "slot_2100",
+      "topic_title": "The Blinding Micro Screen",
+      "topic_slug": "why_micro_led_blinds",
+      "pillar": "materials",
+      "section_tag": "TECH_RADAR",
+      "source_url": "Nature Photonics: Inorganic Gallium Nitride Subpixel Displays (2025)",
+      "youtube_video_id": "q478UsgVJdI",
+      "youtube_url": "https://youtube.com/shorts/q478UsgVJdI",
+      "drive_url": "https://drive.google.com/drive/folders/1qSTcgzJvSSuGqMGl5HMsJYjJvSi4wNSQ",
+      "video_artifact_ref": "47655294291:studio-episode-47655294291",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261206_203157_r1t2/FINAL_why_micro_led_blinds_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261206_203157_r1t2/THUMBNAIL_why_micro_led_blinds_9x16.jpg",
+      "footage_tier_summary": "tier_1_video=3, tier_2_photo_ken_burns=2",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.5/10 (Vis 9.5, Sub 10.0, Aud 9.0)",
+      "pinned_comment": "Team BRIGHT or DARK? Comment BRIGHT or DARK! 👇 What everyday tech should we decode next?",
+      "duration_sec": 28.6,
+      "target_publish_iso": "2026-12-06T21:00:00+07:00",
+      "telegram_message_id": 261,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-06T20:38:26+07:00",
+      "updated_at": "2026-12-06T20:38:30+07:00"
     }
   }
 }
