@@ -420,5 +420,25 @@
       "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261206_211348",
+    "published_at_wib": "2026-12-06T23:23:15+07:00",
+    "title": "The Un-Explodable Battery Trap",
+    "discipline": "engineering",
+    "section": "TECH_RADAR",
+    "youtube_url": "https://youtube.com/shorts/8imWRUJljKU",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1NAxWYKUSqPOO1xeMDVN4Wgv5qM0mm8nu",
+    "qa_score": 8.0,
+    "duration_sec": 30.9,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.6-flash (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
   }
 ]
