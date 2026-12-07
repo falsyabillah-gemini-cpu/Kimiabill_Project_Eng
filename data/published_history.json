@@ -458,5 +458,23 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261207_213354",
+    "published_at_wib": "2026-12-07T21:57:43+07:00",
+    "title": "Your Watch Sees Oxygen",
+    "discipline": "biotech",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/YEA9ieUD2jY",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1CkwIfl84oMQcjn7_evmHdgu8ppYAKOKR",
+    "qa_score": null,
+    "duration_sec": 30.6,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
