@@ -440,5 +440,23 @@
       "Agent Lain": "gemini-3.6-flash (fallback dari gemini-2.5-flash)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261207_205805_r1t2",
+    "published_at_wib": "2026-12-07T21:17:49+07:00",
+    "title": "Why Elevators Never Fall",
+    "discipline": "engineering",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/qs1chiC06iY",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/14UaIE7mVooDm_wQhAz7a4peHvdsK06z_",
+    "qa_score": null,
+    "duration_sec": 23.0,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
