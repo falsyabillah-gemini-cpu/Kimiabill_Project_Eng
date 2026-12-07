@@ -840,6 +840,34 @@
       },
       "created_at": "2026-12-06T21:20:01+07:00",
       "updated_at": "2026-12-06T23:23:15+07:00"
+    },
+    "ep_20261207_205805_r1t2": {
+      "episode_id": "ep_20261207_205805_r1t2",
+      "slot": "slot_2100",
+      "topic_title": "Why Elevators Never Fall",
+      "topic_slug": "why-elevators-never-fall",
+      "pillar": "engineering",
+      "section_tag": "EVERYDAY_TECH",
+      "source_url": "ASME A17.1 Safety Code for Elevators and Escalators",
+      "youtube_video_id": "qs1chiC06iY",
+      "youtube_url": "https://youtube.com/shorts/qs1chiC06iY",
+      "drive_url": "https://drive.google.com/drive/folders/14UaIE7mVooDm_wQhAz7a4peHvdsK06z_",
+      "video_artifact_ref": "47835172114:studio-episode-47835172114",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261207_205805_r1t2/FINAL_why-elevators-never-fall_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261207_205805_r1t2/THUMBNAIL_why-elevators-never-fall_9x16.jpg",
+      "footage_tier_summary": "tier_2_photo_ken_burns=3, tier_3_ai_scene_ken_burns=1, tier_1_video=1",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.5/10 (Vis 9.0, Sub 10.0, Aud 10.0)",
+      "pinned_comment": "Team BRAKES or CABLES? Comment BRAKES or CABLES! 👇 What everyday tech should we decode next?",
+      "duration_sec": 23.0,
+      "target_publish_iso": "2026-12-07T21:00:00+07:00",
+      "telegram_message_id": 277,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-07T21:08:18+07:00",
+      "updated_at": "2026-12-07T21:08:22+07:00"
     }
   }
 }
