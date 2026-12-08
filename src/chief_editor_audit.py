@@ -409,6 +409,8 @@ def run_chief_editor_audit_episode(episode_id: str) -> dict[str, Any]:
         )
         mark_review_status(episode_id, "approved_by_ai", {"ai_audit_result": verdict_dict})
         try:
+            from src.tools.weekly_growth_auditor import mark_audience_request_fulfilled
+
             record_published_episode(
                 episode_id=episode_id,
                 title=str(entry.get("topic_title") or episode_id),
@@ -421,6 +423,9 @@ def run_chief_editor_audit_episode(episode_id: str) -> dict[str, Any]:
                 hook_line="",
                 revisions_used=rev_count,
             )
+            req_id = str(entry.get("audience_request_id") or "")
+            if req_id:
+                mark_audience_request_fulfilled(req_id, episode_id, youtube_url=str(entry.get("youtube_url") or ""))
         except Exception:
             pass
         disable_audit_keyboard(entry.get("telegram_message_id"), "🤖 Approved by AI Chief Editor")

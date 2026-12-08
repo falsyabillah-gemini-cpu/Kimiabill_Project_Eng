@@ -58,6 +58,10 @@ def queue_audience_requests(
     week_ending: str,
 ) -> list[dict[str, Any]]:
     """Persist new pure-science viewer requests into data/audience_requests.json without duplicates."""
+    from src.tools.topic_dedup import is_duplicate_topic
+    from src.tools.trend_scout import get_blocked_topic_sets
+
+    blocked_titles, _, _ = get_blocked_topic_sets(BASE_DIR)
     existing = load_audience_requests()
     seen_ids = {x.get("source_comment_id") for x in existing if x.get("source_comment_id")}
     seen_sigs = {
@@ -70,6 +74,8 @@ def queue_audience_requests(
         topic_clean = req.topic_title.strip()
         requester_clean = (req.requester_name or "Penonton").strip()
         if not comment_clean or not topic_clean:
+            continue
+        if is_duplicate_topic(topic_clean, blocked_titles):
             continue
         sig = (requester_clean.lower(), comment_clean.lower()[:80])
         if (req.source_comment_id and req.source_comment_id in seen_ids) or sig in seen_sigs:
@@ -101,15 +107,32 @@ def queue_audience_requests(
 
 
 def get_next_pending_audience_request() -> Optional[dict[str, Any]]:
-    for item in load_audience_requests():
-        if item.get("status") == "pending":
-            return item
-    return None
+    from src.tools.topic_dedup import is_duplicate_topic
+    from src.tools.trend_scout import get_blocked_topic_sets
+
+    items = load_audience_requests()
+    blocked_titles, _, _ = get_blocked_topic_sets(BASE_DIR)
+    changed = False
+    chosen: Optional[dict[str, Any]] = None
+    for item in items:
+        if item.get("status") != "pending":
+            continue
+        topic = str(item.get("topic_title") or "")
+        if topic and is_duplicate_topic(topic, blocked_titles):
+            item["status"] = "skipped_duplicate"
+            changed = True
+            continue
+        chosen = item
+        break
+    if changed and REQUESTS_PATH.exists():
+        REQUESTS_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+    return chosen
 
 
-def mark_audience_request_fulfilled(
+def mark_audience_request_status(
     request_id: str,
-    episode_id: str,
+    status: str,
+    episode_id: Optional[str] = None,
     youtube_url: Optional[str] = None,
 ) -> None:
     if not request_id or not REQUESTS_PATH.exists():
@@ -118,13 +141,22 @@ def mark_audience_request_fulfilled(
     changed = False
     for it in items:
         if it.get("request_id") == request_id:
-            it["status"] = "published"
-            it["fulfilled_episode_id"] = episode_id
+            it["status"] = status
+            if episode_id:
+                it["fulfilled_episode_id"] = episode_id
             if youtube_url:
                 it["fulfilled_youtube_url"] = youtube_url
             changed = True
     if changed:
         REQUESTS_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def mark_audience_request_fulfilled(
+    request_id: str,
+    episode_id: str,
+    youtube_url: Optional[str] = None,
+) -> None:
+    mark_audience_request_status(request_id, "published", episode_id=episode_id, youtube_url=youtube_url)
 
 
 def record_published_episode(

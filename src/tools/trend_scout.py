@@ -265,6 +265,15 @@ def get_blocked_topic_sets(base_dir: Path) -> tuple[list[str], set[str], set[str
         except Exception:
             pass
 
+    bak_p = base_dir / "data" / "backup_queue.json"
+    if bak_p.exists():
+        try:
+            for row in __import__("json").loads(bak_p.read_text(encoding="utf-8")):
+                if isinstance(row, dict):
+                    _add(row.get("topic_title", "") or row.get("title", ""), row.get("topic_slug", ""))
+        except Exception:
+            pass
+
     return titles, titles_lower, slugs
 
 
@@ -303,6 +312,8 @@ def build_agent1_input_brief(
     is_tech_radar: bool = False,
 ) -> dict[str, Any]:
     """Assemble compact context for Agent 1: viral everyday sci-tech trends + balanced fallback ideas."""
+    from src.tools.topic_dedup import is_duplicate_topic
+
     memory = StudioMemory(base_dir)
     blocked_titles, blocked_norm, blocked_slugs = get_blocked_topic_sets(base_dir)
 
@@ -310,12 +321,14 @@ def build_agent1_input_brief(
     viral_filtered = [
         v for v in raw_viral
         if _norm_topic_key(v["title"]) not in blocked_norm
+        and not is_duplicate_topic(v["title"], blocked_titles)
     ]
 
-    raw_fallback = memory.get_balanced_unused_ideas(count=10)
+    raw_fallback = memory.get_balanced_unused_ideas(count=15)
     fallback_ideas = [
         fb for fb in raw_fallback
         if _norm_topic_key(fb.get("title", "")) not in blocked_norm
+        and not is_duplicate_topic(fb.get("title", ""), blocked_titles)
     ][:5]
     discipline_balance = memory.discipline_counts()
 
