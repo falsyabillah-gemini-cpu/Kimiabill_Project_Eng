@@ -476,5 +476,25 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261208_204809",
+    "published_at_wib": "2026-12-08T21:46:49+07:00",
+    "title": "Why Watches See Red",
+    "discipline": "biotech",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/fbQuOoXX8Ug",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1EEcM0DpT9TbUq4ASI6wRib1nwp5DqTK5",
+    "qa_score": 9.5,
+    "duration_sec": 29.4,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-flash-lite-latest (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
   }
 ]
