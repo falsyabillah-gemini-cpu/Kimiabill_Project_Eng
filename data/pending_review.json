@@ -919,11 +919,11 @@
       "duration_sec": 29.4,
       "target_publish_iso": "2026-12-08T21:00:00+07:00",
       "telegram_message_id": 291,
-      "reminder_sent": false,
+      "reminder_sent": true,
       "status": "awaiting_review",
       "ai_audit_result": null,
       "created_at": "2026-12-08T21:01:44+07:00",
-      "updated_at": "2026-12-08T21:01:49+07:00"
+      "updated_at": "2026-12-08T21:39:49+07:00"
     }
   }
 }
