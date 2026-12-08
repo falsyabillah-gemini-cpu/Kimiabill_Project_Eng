@@ -896,6 +896,34 @@
       "ai_audit_result": null,
       "created_at": "2026-12-07T21:45:42+07:00",
       "updated_at": "2026-12-07T21:57:42+07:00"
+    },
+    "ep_20261208_204809": {
+      "episode_id": "ep_20261208_204809",
+      "slot": "slot_2100",
+      "topic_title": "Why Watches See Red",
+      "topic_slug": "watch-blood-red-light",
+      "pillar": "biotech",
+      "section_tag": "EVERYDAY_TECH",
+      "source_url": "Allen J. Photoplethysmography and its application in clinical physiological measurement. Physiol Meas. 2007;28(3):R1-R39. doi:10.1088/0967-3334/28/3/R01",
+      "youtube_video_id": "fbQuOoXX8Ug",
+      "youtube_url": "https://youtube.com/shorts/fbQuOoXX8Ug",
+      "drive_url": "https://drive.google.com/drive/folders/1EEcM0DpT9TbUq4ASI6wRib1nwp5DqTK5",
+      "video_artifact_ref": "48073826626:studio-episode-48073826626",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261208_204809/FINAL_watch-blood-red-light_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261208_204809/THUMBNAIL_watch-blood-red-light_9x16.jpg",
+      "footage_tier_summary": "tier_2_photo_ken_burns=5",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 7.6/10 (Vis 7.4, Sub 7.8, Aud 7.5)",
+      "pinned_comment": "Red or Green? 🚥 Which LED color does your watch show most? Huge thanks to @ChemAYL-00 for the Apple request! What should I explain next?",
+      "duration_sec": 29.4,
+      "target_publish_iso": "2026-12-08T21:00:00+07:00",
+      "telegram_message_id": 291,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-08T21:01:44+07:00",
+      "updated_at": "2026-12-08T21:01:49+07:00"
     }
   }
 }
