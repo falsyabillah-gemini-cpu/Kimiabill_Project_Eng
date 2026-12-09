@@ -4,5 +4,23 @@
     "slug": "smartwatch-green-light-pulse",
     "reason": "owner_rejected",
     "rejected_at": "2026-12-01T15:01:11+00:00"
+  },
+  {
+    "title": "Why Apple Watches Track Blood Oxygen",
+    "slug": "smartwatch-blood-oxygen-ppg",
+    "reason": "owner_rejected_duplicate_cluster",
+    "rejected_at": "2026-12-08T18:43:55+00:00"
+  },
+  {
+    "title": "Why Watches See Red",
+    "slug": "watch-blood-red-light",
+    "reason": "owner_rejected_duplicate_cluster",
+    "rejected_at": "2026-12-08T18:43:55+00:00"
+  },
+  {
+    "title": "Your Watch Sees Oxygen",
+    "slug": "watch-sees-oxygen",
+    "reason": "owner_rejected_duplicate_cluster",
+    "rejected_at": "2026-12-08T18:43:55+00:00"
   }
 ]

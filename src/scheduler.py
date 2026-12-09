@@ -636,6 +636,14 @@ def handle_reject_and_next_episode(episode_id: Optional[str] = None, reason: str
     slug = str(entry.get("topic_slug") or ep_id)
 
     add_rejected_topic(BASE_DIR, title=title or ep_id, slug=slug, reason=reason)
+    req_id = str(entry.get("audience_request_id") or "")
+    if req_id:
+        try:
+            from src.tools.weekly_growth_auditor import mark_audience_request_status
+
+            mark_audience_request_status(req_id, "rejected", episode_id=ep_id)
+        except Exception:
+            pass
     old_vid_id = str(entry.get("youtube_video_id") or "")
     if old_vid_id:
         delete_youtube_video(old_vid_id)
@@ -733,6 +741,14 @@ def handle_reject_and_use_backup(episode_id: Optional[str] = None, reason: str =
     target_iso = str(entry.get("target_publish_iso") or compute_target_publish_iso(slot))
 
     add_rejected_topic(BASE_DIR, title=title or ep_id, slug=slug, reason=reason)
+    req_id = str(entry.get("audience_request_id") or "")
+    if req_id:
+        try:
+            from src.tools.weekly_growth_auditor import mark_audience_request_status
+
+            mark_audience_request_status(req_id, "rejected", episode_id=ep_id)
+        except Exception:
+            pass
     old_vid_id = str(entry.get("youtube_video_id") or "")
     if old_vid_id:
         delete_youtube_video(old_vid_id)

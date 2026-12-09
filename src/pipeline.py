@@ -492,22 +492,21 @@ def run_agent_1_to_3(
         state.agent1.candidates[0],
     )
     # Deterministic concept-level duplicate guard (LLMs miss reworded repeats of the same phenomenon).
-    if not (requested_by and topic_hint):
-        recent_titles = blocked_titles[:120]
-        if is_duplicate_topic(candidate_text(winner), recent_titles):
-            fresh = [c for c in state.agent1.candidates if not is_duplicate_topic(candidate_text(c), recent_titles)]
-            if fresh:
-                best = max(
-                    fresh,
-                    key=lambda c: next((x.overall_score for x in state.agent2.scores if x.id == c.id), 0),
-                )
-                print(f"[dedup] winner '{winner.title}' repeats a past concept -> using '{best.title}'")
-                winner = best
-                state.agent2.winner_id = best.id
-            else:
-                raise RuntimeError(
-                    f"All Agent 1 candidates repeat past concepts (winner: {winner.title}); retry for fresh ideas."
-                )
+    recent_titles = blocked_titles[:120]
+    if is_duplicate_topic(candidate_text(winner), recent_titles):
+        fresh = [c for c in state.agent1.candidates if not is_duplicate_topic(candidate_text(c), recent_titles)]
+        if fresh:
+            best = max(
+                fresh,
+                key=lambda c: next((x.overall_score for x in state.agent2.scores if x.id == c.id), 0),
+            )
+            print(f"[dedup] winner '{winner.title}' repeats a past concept -> using '{best.title}'")
+            winner = best
+            state.agent2.winner_id = best.id
+        else:
+            raise RuntimeError(
+                f"All Agent 1 candidates repeat past concepts (winner: {winner.title}); retry for fresh ideas."
+            )
     if winner.source_mode == "idea_bank":
         memory.mark_idea_used(winner.id, episode_id)
 
@@ -651,6 +650,10 @@ def run_agent_1_to_3(
         state.agent3 = cand_a3
 
     assert state.agent3 is not None
+    if is_duplicate_topic(state.agent3.topic_title, recent_titles):
+        raise RuntimeError(
+            f"Agent 3 topic_title '{state.agent3.topic_title}' repeats a past concept; retry for fresh ideas."
+        )
     if requested_by and not state.agent3.requested_by:
         state.agent3.requested_by = requested_by
     state.status = "scripted"

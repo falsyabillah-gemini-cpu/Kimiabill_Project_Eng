@@ -13,8 +13,10 @@ _STOP = {
 # Concept clusters: any hit in the same cluster => same underlying phenomenon.
 CLUSTERS: dict[str, tuple[str, ...]] = {
     "ppg_pulse_sensor": (
-        "smartwatch", "watch", "green light", "ppg", "photoplethysmo", "pulse oximeter", "oximeter", "finger clip",
-        "heart rate", "heartrate", "spo2", "blood oxygen", "see blood", "sees blood", "blood laser", "red light finger",
+        "smartwatch", "watch", "apple watch", "green light", "red light", "green led", "red led",
+        "ppg", "photoplethysmo", "pulse oximeter", "oximeter", "finger clip",
+        "heart rate", "heartrate", "spo2", "blood oxygen", "see blood", "sees blood",
+        "sees oxygen", "see red", "watches see", "blood laser", "red light finger",
     ),
     "phone_glass": (
         "phone glass", "screen glass", "gorilla", "glass stove", "ceramic glass", "phone screen", "screen ages",
