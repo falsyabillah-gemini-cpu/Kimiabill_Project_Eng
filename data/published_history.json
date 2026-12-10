@@ -496,5 +496,25 @@
       "Agent Lain": "gemini-flash-lite-latest (fallback dari gemini-2.5-flash)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261127_010007",
+    "published_at_wib": "2026-12-10T22:28:21+07:00",
+    "title": "Why Microwaves Need Spinners",
+    "discipline": "engineering",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/cazAftFWvZE",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/183HN4PeuOoEk1nEUBRFJkMAqV7TqPvdo",
+    "qa_score": 9.2,
+    "duration_sec": 21.1,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
   }
 ]
