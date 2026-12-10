@@ -91,13 +91,13 @@
       "qa_summary": "Score 9.2/10 (Vis 9.5, Sub 9.0, Aud 9.0)",
       "pinned_comment": "Team STRIPES or Team EVEN? Comment STRIPES or EVEN! 👇 What everyday tech should we decode next?",
       "duration_sec": 21.1,
-      "target_publish_iso": "2026-11-27T21:00:00+07:00",
-      "telegram_message_id": 101,
+      "target_publish_iso": "2026-12-10T21:00:00+07:00",
+      "telegram_message_id": 322,
       "reminder_sent": false,
-      "status": "saved_as_backup",
+      "status": "awaiting_review",
       "ai_audit_result": null,
       "created_at": "2026-11-27T01:03:08+07:00",
-      "updated_at": "2026-11-27T01:04:39+07:00"
+      "updated_at": "2026-12-10T21:42:26+07:00"
     },
     "ep_20261127_212639": {
       "episode_id": "ep_20261127_212639",
