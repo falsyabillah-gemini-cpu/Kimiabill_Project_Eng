@@ -536,5 +536,25 @@
       "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261201_185015",
+    "published_at_wib": "2026-12-11T22:21:17+07:00",
+    "title": "The Secret Light Inside Your Watch",
+    "discipline": "gadgets",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/uwfNKFNi8TA",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1ZcO3r9M7HQwgYfk6Wcv8QFLeedckUWWr",
+    "qa_score": 9.5,
+    "duration_sec": 28.7,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
   }
 ]
