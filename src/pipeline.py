@@ -378,12 +378,15 @@ def run_agent_1_to_3(
         t_pub = os.environ.get("TARGET_PUBLISH_TIME_WIB", "").strip()
         slots = get_daily_slots_wib()
         slot_time = t_pub if t_pub in slots else (slots[0] if datetime.now(WIB).hour < 12 else slots[1])
+        blocked_for_map, _, _ = get_blocked_topic_sets(BASE_DIR)
         for row in weekly_dir.get("next_week_topic_map") or []:
             if str(row.get("day_label", "")).lower().startswith(day_abbr.lower()) and str(row.get("slot_time_wib", "")) == slot_time:
-                slot_map_hint.append(
-                    f"AGENT 8 TOPIC ROADMAP FOR THIS SLOT ({day_abbr} {slot_time} WIB / {row.get('section', '')}): "
-                    f"Prioritize '{row.get('planned_topic')}' (pillar={row.get('discipline')}; rationale={row.get('rationale')})."
-                )
+                planned = str(row.get("planned_topic") or "")
+                if planned and not is_duplicate_topic(planned, blocked_for_map):
+                    slot_map_hint.append(
+                        f"AGENT 8 TOPIC ROADMAP FOR THIS SLOT ({day_abbr} {slot_time} WIB / {row.get('section', '')}): "
+                        f"Prioritize '{planned}' (pillar={row.get('discipline')}; rationale={row.get('rationale')})."
+                    )
                 break
     except Exception:
         slot_map_hint = []
@@ -426,9 +429,13 @@ def run_agent_1_to_3(
             "video candidates across our 5 pillars: gadgets, engineering, materials, energy, biotech.\n"
             f"{req_a1_note}{radar_instruction}"
             "Follow `trend_brief.global_viral_style_benchmarks` (Veritasium, Cleo Abram, Zack D. Films, Branch Education, MKBHD Shorts):\n"
+            "- PROVEN VIRAL ARCHETYPES (prioritize these over generic trivia):\n"
+            "  1) Counterintuitive Everyday Paradox ('Wait, if Teflon is non-stick, why does it stick to the pan?')\n"
+            "  2) Personal Stakes / Hidden Limit ('Why fast charging secretly stops at 80%')\n"
+            "  3) Surprising Mechanism Inside Daily Objects ('Why EV charging cables pump liquid coolant')\n"
             "- ZERO-SPOILER PUNCHY TITLE: Title MUST be **3 to 6 English words**, creating a sharp curiosity gap "
             "(e.g., 'How Dead Phones Still Pay', 'Why Fast Charging Hits A Wall', 'Why Nothing Sticks To Teflon') — "
-            "NEVER spoil the answer inside the title or write dry textbook headlines!\n"
+            "NEVER spoil the answer inside the title and NEVER write dry textbook headlines ('Breakthroughs', 'Architecture', 'Future of...', 'Secret Behind...')!\n"
             "PRIORITY 1: When `viral_candidates` has fresh everyday-relatable tech/science news, adapt them (`source_mode: 'viral_trend'`).\n"
             "PRIORITY 2 (Fallback): Select and sharpen unused ideas from `idea_bank_fallback_candidates` (`source_mode: 'idea_bank'`).\n"
             "Every candidate must be visualizable with REAL, concrete, family-safe everyday/tech/lab footage (never full animation), "
@@ -463,10 +470,10 @@ def run_agent_1_to_3(
         model=a2_cfg.get("model", a2_cfg["recommended_prod_model"]),
         system_prompt=(
             f"You are Agent 2 (Global Shorts Hook & Editorial Auditor) for {brand_name}. Score all candidates strictly on:\n"
-            "(1) EVERYDAY RELATABILITY FOR GLOBAL AUDIENCES: Will someone scrolling Shorts in the US/UK/worldwide immediately recognize "
-            "this object or daily tech annoyance ('Wait, I use that every day—how DOES that work?')?\n"
-            "(2) ZERO-SPOILER 3-6 WORD TITLE & 0-3s CURIOSITY HOOK: Penalize titles that give away the mechanism! "
-            "Reward mystery titles and hooks that open with a bold bet, contrast, or everyday puzzle "
+            "(1) 1.5-SECOND SCROLL-STOP POWER & EVERYDAY RELATABILITY: Does this feature an object or frustration a US/UK/global "
+            "viewer touches daily PLUS a counterintuitive paradox or personal stakes ('Wait, why DOES that happen?!')? Penalize dry trivia!\n"
+            "(2) ZERO-SPOILER 3-6 WORD TITLE & 0-3s CURIOSITY HOOK: Penalize titles that give away the mechanism or sound like textbooks! "
+            "Reward mystery titles and hooks that open with a bold bet, contradiction, or everyday puzzle "
             "(ZERO slow greetings, ZERO 'Have you ever wondered...' clichés, ZERO dictionary definitions).\n"
             "(3) CONCRETE VISUAL CONTRAST & NO DUPLICATES: Reject any candidate that overlaps `avoid_titles`.\n"
             "Pick the #1 winner and give max 4 sharp improvement notes (rewriting title to <=6 spoiler-free English words if needed). "
@@ -528,9 +535,9 @@ def run_agent_1_to_3(
         duration_rule = f"~{lo_d}-{hi_d}s spoken (~{lo_w}-{hi_w} English words across 5-6 tight scenes)"
     else:
         duration_rule = (
-            "~34-46s spoken (~95-125 English words across 5-6 tight scenes, ~17-22 words per scene)"
+            "~28-38s spoken (~88-112 English words across 5-6 tight scenes, ~16-20 words per scene)"
             if is_radar
-            else "~30-44s spoken (~88-118 English words across 5-6 tight scenes, ~16-21 words per scene)"
+            else "~26-36s spoken (~82-105 English words across 5 tight scenes, ~16-21 words per scene)"
         )
     spoken_requester = requested_by.lstrip("@") if requested_by else ""
     req_a3_note = (
@@ -552,11 +559,11 @@ def run_agent_1_to_3(
         f"- In spoken `narration`, ALWAYS write '{spoken_brand}' (ZERO underscores, ZERO '@' symbols!). Never use 'Follow' on YouTube.\n"
         "- TITLE RULE: `title` MUST be 3 to 6 punchy English words WITHOUT spoiling the answer!\n"
         f"{req_a3_note}{radar_a3_note}"
-        "SHORTS RETENTION STRUCTURE (STRICT 30-46s TARGET):\n"
-        "- Scene 1 (0-3s Hook — ZERO GREETING, ZERO SPOILER): Start directly with a surprising contrast, everyday frustration, "
+        "SHORTS RETENTION STRUCTURE (STRICT 26-38s HIGH-RETENTION TARGET):\n"
+        "- Scene 1 (0-2.5s Pattern-Interrupt Hook — ZERO GREETING, ZERO SPOILER): Start directly with an impossible paradox, personal stakes, "
         "or a 1-second visual bet ('Wait—how does a dead phone still pay at checkout?'). NEVER start with 'Hey guys' or 'Have you ever wondered'.\n"
-        "- Middle scenes (Reveal -> Hidden Mechanism -> Twist): Crisp re-hook ('Here is the weird twist...') explaining the real mechanism.\n"
-        f"- Final scene (Payoff — ZERO DEAD-AIR OUTRO): End cleanly RIGHT after the aha moment! Never say 'Thank you for watching'. "
+        "- Middle scenes (Reveal -> Re-Hook -> Hidden Mechanism): Include a sharp mid-video re-hook around scene 3 ('Here is the weird twist—' / 'Except there is a catch:') so viewers never swipe away mid-explanation.\n"
+        f"- Final scene (Fast Payoff & Loop-Ready Ending — ZERO DEAD-AIR OUTRO): End cleanly RIGHT after the aha twist! Never say 'Thank you for watching'. "
         f"If adding a quick <=1.5s CTA, say '{youtube_cta}' + optional 1-word poll.\n"
         "VISUAL SHOT QUERY RULES (3-TIER WATERFALL):\n"
         "- Every scene's `visual_query` MUST be a concrete 2 to 4 word English phrase naming a real filmable physical object/action "
@@ -1098,6 +1105,9 @@ def prepare_episode_thumbnail(episode_id: str) -> EpisodeState:
             pc.pinned_comment = pc.pinned_comment.replace("@bill_explains", brand_handle)
             if "follow " in pc.caption.lower() and "subscribe" not in pc.caption.lower():
                 pc.caption = f"{pc.caption.rstrip()}\n\n{get_youtube_cta()} ({brand_handle})"
+            low_tags = {t.lower().lstrip("#") for t in (pc.hashtags or [])}
+            if "shorts" not in low_tags:
+                pc.hashtags = ["#Shorts", *(pc.hashtags or [])][:8]
 
     thumb_path = paths["ep_dir"] / f"THUMBNAIL_{state.agent3.episode_slug}_9x16.jpg"
     if not pkg.thumbnail_path or not Path(pkg.thumbnail_path).exists():
