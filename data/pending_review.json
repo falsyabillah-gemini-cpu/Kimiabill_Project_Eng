@@ -535,7 +535,7 @@
     },
     "ep_20261203_214751": {
       "episode_id": "ep_20261203_214751",
-      "slot": "slot_2100",
+      "slot": "slot_0400",
       "topic_title": "Why Your Watch Glows Red",
       "topic_slug": "why-your-watch-glows-red",
       "pillar": "biotech",
@@ -553,13 +553,13 @@
       "qa_summary": "Score 9.5/10 (Vis 9.8, Sub 9.5, Aud 9.2)",
       "pinned_comment": "Thanks @ChemAYL-00 for the Apple watch request! 🍎 Which wavelength wins — RED or IR? Drop ONE word below! What everyday tech should Bill explain next?",
       "duration_sec": 29.8,
-      "target_publish_iso": "2026-12-03T21:00:00+07:00",
-      "telegram_message_id": null,
+      "target_publish_iso": "2026-12-12T04:00:00+07:00",
+      "telegram_message_id": 357,
       "reminder_sent": false,
-      "status": "saved_as_backup",
+      "status": "awaiting_review",
       "ai_audit_result": null,
       "created_at": "2026-12-03T21:57:52+07:00",
-      "updated_at": "2026-12-03T21:57:52+07:00"
+      "updated_at": "2026-12-11T22:14:40+07:00"
     },
     "ep_20261203_221738_r1t2": {
       "episode_id": "ep_20261203_221738_r1t2",
