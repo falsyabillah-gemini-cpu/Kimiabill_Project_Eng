@@ -1,0 +1,163 @@
+{
+  "next_week_topic_map": [
+    {
+      "day_label": "Mon",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "Why Non-Stick Surfaces Repel Eggs",
+      "rationale": "Double down on high-performing materials discipline."
+    },
+    {
+      "day_label": "Mon",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "How Tempered Glass Resists Hammers",
+      "rationale": "High visual contrast object hook."
+    },
+    {
+      "day_label": "Tue",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "Why Smartphone Glass Bends Safely",
+      "rationale": "Fill viewer requested material science gap."
+    },
+    {
+      "day_label": "Tue",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "Why High Voltage Lines Hum",
+      "rationale": "Leverage proven energy discipline performance."
+    },
+    {
+      "day_label": "Wed",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "gadgets",
+      "planned_topic": "How Phone Cameras Process Light",
+      "rationale": "Target underrepresented gadget pillar."
+    },
+    {
+      "day_label": "Wed",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "Why Plastic Bends Into Crazes",
+      "rationale": "Everyday household polymer physics breakdown."
+    },
+    {
+      "day_label": "Thu",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "gadgets",
+      "planned_topic": "Why Dark OLED Pixels Save Power",
+      "rationale": "High household utility gadget topic."
+    },
+    {
+      "day_label": "Thu",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "gadgets",
+      "planned_topic": "How Capacitive Screens Sense Touch",
+      "rationale": "Everyday interactive device mechanics."
+    },
+    {
+      "day_label": "Fri",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "biotech",
+      "planned_topic": "How Carbon Filters Trap Odors",
+      "rationale": "Biotech and environmental household science."
+    },
+    {
+      "day_label": "Fri",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "biotech",
+      "planned_topic": "How Face ID Maps Darkness",
+      "rationale": "Infrared sensor everyday tech hook."
+    },
+    {
+      "day_label": "Sat",
+      "slot_time_wib": "04:00",
+      "section": "TECH_RADAR",
+      "discipline": "energy",
+      "planned_topic": "Solid State Battery Safety Breakthroughs",
+      "rationale": "Tech radar weekend directive on solid-state tech."
+    },
+    {
+      "day_label": "Sat",
+      "slot_time_wib": "21:00",
+      "section": "TECH_RADAR",
+      "discipline": "energy",
+      "planned_topic": "Ultra Fast Charging Physics Explained",
+      "rationale": "Aligns with high-speed energy transfer focus."
+    },
+    {
+      "day_label": "Sun",
+      "slot_time_wib": "04:00",
+      "section": "TECH_RADAR",
+      "discipline": "gadgets",
+      "planned_topic": "Next Generation Micro LED Displays",
+      "rationale": "Weekend tech radar micro-LED directive."
+    },
+    {
+      "day_label": "Sun",
+      "slot_time_wib": "21:00",
+      "section": "TECH_RADAR",
+      "discipline": "engineering",
+      "planned_topic": "Silicon Photonics Chip Architecture",
+      "rationale": "Advanced hardware engineering radar topic."
+    }
+  ],
+  "flow_clip_prompts": [
+    {
+      "slot_label": "Mon 04:00 WIB (EVERYDAY_TECH)",
+      "topic_title": "Why Non-Stick Surfaces Repel Eggs",
+      "suggested_filename": "fluoropolymer_surface_repel.mp4",
+      "why_flow_needed": "Macro view of water droplet sliding on microscopic fluoropolymer chains.",
+      "flow_prompt_en": "Extreme macro view, 9:16 vertical, hyper-realistic 8k render of water droplets beading and sliding instantly off a microscopic non-stick polymer coating surface, extreme depth of field, studio cinematic lighting, zero text or watermarks.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Tue 21:00 WIB (EVERYDAY_TECH)",
+      "topic_title": "Why High Voltage Lines Hum",
+      "suggested_filename": "corona_discharge_humid_air.mp4",
+      "why_flow_needed": "Visualizing violet ion glow around high-voltage cables in damp air.",
+      "flow_prompt_en": "Cinematic macro night shot, 9:16 vertical, high-voltage power line humming in a heavy rainstorm with faint purple corona discharge ionizing water droplets in the air, glowing electrical arcs, realistic physics, 4k resolution, no text.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Thu 04:00 WIB (EVERYDAY_TECH)",
+      "topic_title": "Why Dark OLED Pixels Save Power",
+      "suggested_filename": "oled_subpixel_grid_matrix.mp4",
+      "why_flow_needed": "Microscopic close-up of organic LED pixels switching completely off.",
+      "flow_prompt_en": "Extreme close-up macro, 9:16 vertical, microscopic grid of RGB OLED subpixels on a smartphone screen, individual red and green pixels glowing intensely while adjacent black pixels are completely dark and inactive, clean tech aesthetic, 8k.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Sat 04:00 WIB (TECH_RADAR)",
+      "topic_title": "Solid State Battery Safety Breakthroughs",
+      "suggested_filename": "solid_state_electrolyte_layer.mp4",
+      "why_flow_needed": "Visualizing solid ceramic electrolyte interface without dendrite short-circuits.",
+      "flow_prompt_en": "Futuristic laboratory macro visualization, 9:16 vertical, clean solid-state battery architecture showing lithium ions safely passing through a solid ceramic electrolyte crystal lattice, glowing particle simulation, sleek tech lighting, 8k.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Sun 21:00 WIB (TECH_RADAR)",
+      "topic_title": "Silicon Photonics Chip Architecture",
+      "suggested_filename": "silicon_photonics_optical_chip.mp4",
+      "why_flow_needed": "Showing laser light routing through microscopic silicon optical waveguides.",
+      "flow_prompt_en": "High-tech microscopic view, 9:16 vertical, silicon photonics computer chip with bright neon laser light pulses traveling through microscopic nanoscale optical waveguides etched into silicon, futuristic data processing visual, 8k resolution.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    }
+  ]
+}

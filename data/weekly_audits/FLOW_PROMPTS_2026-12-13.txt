@@ -1,0 +1,65 @@
+PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-12-13)
+====================================================================
+
+1) LINK MENUJU GOOGLE AI FLOW
+   https://labs.google/fx/tools/flow
+
+2) LOKASI MENARUH VIDEO OUTPUT DI GOOGLE DRIVE
+   Folder : Kimiabill_Studio / Flow_Clip_Bank
+   Link   : https://drive.google.com/drive/folders/1fevpiP_ZWgKE8PVpaBvVzlJH472d2twV
+   Penting: Upload hasil MP4 (format vertikal 9:16, durasi 6-8 detik) ke folder ini
+   dengan nama file sesuai daftar di bawah agar Agent 6 otomatis mengenali & memakainya
+   lebih dulu sebelum mencari stok gratis Wikimedia/NASA/Pixabay.
+
+3) LETAK FILE PROMPT MINGGUAN
+   - Langsung di badan email ini (lihat bagian #5 di bawah)
+   - Google Drive : Kimiabill_Studio / Flow_Clip_Bank / PROMPT_GOOGLE_FLOW_TERBARU.txt (https://drive.google.com/file/d/1WjCqeMJpRBSoCJgBUrMI_DPoZ2eyvold/view?usp=drivesdk)
+   - GitHub Repo  : data/FLOW_PROMPTS_LATEST.txt & data/weekly_audits/FLOW_PROMPTS_2026-12-13.txt
+
+4) CEK SISA KREDIT & PERENCANAAN PENGGUNAAN
+   Agent tidak dapat membaca sisa kredit Google Flow secara otomatis karena tidak ada API saldo akun Google One/Flow.
+Cek saldo langsung di pojok kanan atas profil Google Flow: https://labs.google/fx/tools/flow
+Opsional: isi angka sisa kredit di GitHub Repo Variable `FLOW_CREDITS_REMAINING` agar jumlah prompt minggu depan otomatis menyesuaikan.
+   Perkiraan kebutuhan 5 klip di bawah:
+   - Mode hemat (Veo 3.1 Lite 720p, 10 cr/klip)     : ~50 kredit total
+   - Mode detail (Omni Flash 1.2 720p, 18-24 cr/klip): ~100 kredit total
+   Catatan: Google Flow juga memberi 50 kredit harian (tidak diakumulasi/no rollover).
+
+5) DAFTAR PROMPT SIAP SALIN KE GOOGLE AI FLOW (PILIHAN SAJA, TIDAK SEMUANYA)
+--------------------------------------------------------------------
+[1] Mon 04:00 WIB (EVERYDAY_TECH) | Topik: Why Non-Stick Surfaces Repel Eggs
+    Simpan di Drive sebagai : fluoropolymer_surface_repel.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Macro view of water droplet sliding on microscopic fluoropolymer chains.
+    PROMPT (Copy-Paste)     :
+    Extreme macro view, 9:16 vertical, hyper-realistic 8k render of water droplets beading and sliding instantly off a microscopic non-stick polymer coating surface, extreme depth of field, studio cinematic lighting, zero text or watermarks.
+
+[2] Tue 21:00 WIB (EVERYDAY_TECH) | Topik: Why High Voltage Lines Hum
+    Simpan di Drive sebagai : corona_discharge_humid_air.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Visualizing violet ion glow around high-voltage cables in damp air.
+    PROMPT (Copy-Paste)     :
+    Cinematic macro night shot, 9:16 vertical, high-voltage power line humming in a heavy rainstorm with faint purple corona discharge ionizing water droplets in the air, glowing electrical arcs, realistic physics, 4k resolution, no text.
+
+[3] Thu 04:00 WIB (EVERYDAY_TECH) | Topik: Why Dark OLED Pixels Save Power
+    Simpan di Drive sebagai : oled_subpixel_grid_matrix.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Microscopic close-up of organic LED pixels switching completely off.
+    PROMPT (Copy-Paste)     :
+    Extreme close-up macro, 9:16 vertical, microscopic grid of RGB OLED subpixels on a smartphone screen, individual red and green pixels glowing intensely while adjacent black pixels are completely dark and inactive, clean tech aesthetic, 8k.
+
+[4] Sat 04:00 WIB (TECH_RADAR) | Topik: Solid State Battery Safety Breakthroughs
+    Simpan di Drive sebagai : solid_state_electrolyte_layer.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Visualizing solid ceramic electrolyte interface without dendrite short-circuits.
+    PROMPT (Copy-Paste)     :
+    Futuristic laboratory macro visualization, 9:16 vertical, clean solid-state battery architecture showing lithium ions safely passing through a solid ceramic electrolyte crystal lattice, glowing particle simulation, sleek tech lighting, 8k.
+
+[5] Sun 21:00 WIB (TECH_RADAR) | Topik: Silicon Photonics Chip Architecture
+    Simpan di Drive sebagai : silicon_photonics_optical_chip.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Showing laser light routing through microscopic silicon optical waveguides.
+    PROMPT (Copy-Paste)     :
+    High-tech microscopic view, 9:16 vertical, silicon photonics computer chip with bright neon laser light pulses traveling through microscopic nanoscale optical waveguides etched into silicon, futuristic data processing visual, 8k resolution.
+
+-- Kimiabill Studio Automated Planner
