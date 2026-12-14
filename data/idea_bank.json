@@ -8,7 +8,11 @@
       "title": "How Your Phone Pays Without Battery",
       "phenomenon": "Passive NFC inductive coupling powering a card/phone chip at 13.56 MHz",
       "hook_3s": "Ever wonder how a dead phone or plastic card can still tap to pay?",
-      "real_footage_keywords": ["contactless payment tap phone", "credit card terminal", "microchip closeup"]
+      "real_footage_keywords": [
+        "contactless payment tap phone",
+        "credit card terminal",
+        "microchip closeup"
+      ]
     },
     {
       "id": "gad_02",
@@ -16,7 +20,11 @@
       "title": "Why Black Pixels Save OLED Battery",
       "phenomenon": "Self-emissive OLED organic diodes turning off individual black pixels vs backlit LCD",
       "hook_3s": "Dark mode isn't just for your eyes — on this screen, black actually turns pixels off!",
-      "real_footage_keywords": ["smartphone screen macro", "dark mode phone night", "oled pixel display"]
+      "real_footage_keywords": [
+        "smartphone screen macro",
+        "dark mode phone night",
+        "oled pixel display"
+      ]
     },
     {
       "id": "gad_03",
@@ -24,7 +32,11 @@
       "title": "How Earbuds Erase Airplane Roar",
       "phenomenon": "Active noise cancellation using destructive wave interference (180-degree phase flip)",
       "hook_3s": "These tiny earbuds don't block noise — they fight sound by creating anti-sound!",
-      "real_footage_keywords": ["wireless earbuds closeup", "airplane window passenger", "sound wave animation"]
+      "real_footage_keywords": [
+        "wireless earbuds closeup",
+        "airplane window passenger",
+        "sound wave animation"
+      ]
     },
     {
       "id": "gad_04",
@@ -32,7 +44,11 @@
       "title": "Why Fast Charging Slows at 80%",
       "phenomenon": "Constant-current to constant-voltage Li-ion charging curve preventing lithium plating",
       "hook_3s": "Your phone rockets from 0 to 80% in minutes, then crawls to 100 — here's why!",
-      "real_footage_keywords": ["phone charging cable", "battery charging screen", "lithium battery closeup"]
+      "real_footage_keywords": [
+        "phone charging cable",
+        "battery charging screen",
+        "lithium battery closeup"
+      ]
     },
     {
       "id": "gad_05",
@@ -40,7 +56,11 @@
       "title": "Why Phone Cameras Look So Sharp",
       "phenomenon": "Computational photography stacking multi-frame bursts and lens stabilization",
       "hook_3s": "A lens smaller than a fingernail shouldn't beat a DSLR — until your phone cheats!",
-      "real_footage_keywords": ["smartphone camera lens", "taking photo night city", "camera aperture closeup"]
+      "real_footage_keywords": [
+        "smartphone camera lens",
+        "taking photo night city",
+        "camera aperture closeup"
+      ]
     },
     {
       "id": "gad_06",
@@ -48,7 +68,11 @@
       "title": "How Touchscreens Ignore Your Gloves",
       "phenomenon": "Projected capacitive grid sensing changes in the human body's electric field",
       "hook_3s": "Pressing harder won't wake a touchscreen — your phone only listens to electricity!",
-      "real_footage_keywords": ["finger scrolling smartphone", "touchscreen glass closeup", "typing phone winter"]
+      "real_footage_keywords": [
+        "finger scrolling smartphone",
+        "touchscreen glass closeup",
+        "typing phone winter"
+      ]
     },
     {
       "id": "eng_01",
@@ -56,7 +80,11 @@
       "title": "Why Induction Stoves Stay Cool",
       "phenomenon": "High-frequency magnetic fields inducing eddy currents directly inside ferromagnetic cookware",
       "hook_3s": "This stove boils water in seconds, yet you can touch the glass right next to the pot!",
-      "real_footage_keywords": ["induction stove boiling water", "frying pan cooking kitchen", "magnetic coil closeup"]
+      "real_footage_keywords": [
+        "induction stove boiling water",
+        "frying pan cooking kitchen",
+        "magnetic coil closeup"
+      ]
     },
     {
       "id": "eng_02",
@@ -64,7 +92,11 @@
       "title": "Why Microwaves Leave Cold Spots",
       "phenomenon": "Standing electromagnetic wave nodes inside a resonant cavity requiring a turntable",
       "hook_3s": "Why is your bowl scorching hot while the middle of your food is still frozen?",
-      "real_footage_keywords": ["microwave oven spinning plate", "heating food microwave", "kitchen timer closeup"]
+      "real_footage_keywords": [
+        "microwave oven spinning plate",
+        "heating food microwave",
+        "kitchen timer closeup"
+      ]
     },
     {
       "id": "eng_03",
@@ -72,7 +104,11 @@
       "title": "How Elevators Never Freefall",
       "phenomenon": "Centrifugal overspeed governor triggering mechanical wedge brakes on guide rails",
       "hook_3s": "Even if every elevator cable snapped at once, this 1852 trick still catches you!",
-      "real_footage_keywords": ["elevator doors opening", "skyscraper elevator shaft", "steel cable pulley"]
+      "real_footage_keywords": [
+        "elevator doors opening",
+        "skyscraper elevator shaft",
+        "steel cable pulley"
+      ]
     },
     {
       "id": "eng_04",
@@ -80,7 +116,11 @@
       "title": "Why Traffic Lights Know You Arrived",
       "phenomenon": "Inductive wire loops buried in asphalt detecting metal vehicle mass via inductance shift",
       "hook_3s": "Notice those rectangle cuts in the road? They're giant metal detectors watching your car!",
-      "real_footage_keywords": ["traffic light intersection", "cars waiting red light", "asphalt road closeup"]
+      "real_footage_keywords": [
+        "traffic light intersection",
+        "cars waiting red light",
+        "asphalt road closeup"
+      ]
     },
     {
       "id": "eng_05",
@@ -88,7 +128,11 @@
       "title": "How Noise-Free Fridges Make Cold",
       "phenomenon": "Vapor-compression cycle expanding refrigerant through an expansion valve to absorb heat",
       "hook_3s": "Your fridge doesn't actually make cold — it steals heat and dumps it behind your kitchen!",
-      "real_footage_keywords": ["opening refrigerator door", "cold ice frost freezer", "copper coils condenser"]
+      "real_footage_keywords": [
+        "opening refrigerator door",
+        "cold ice frost freezer",
+        "copper coils condenser"
+      ]
     },
     {
       "id": "eng_06",
@@ -96,7 +140,11 @@
       "title": "Why Bridges Have Weird Metal Teeth",
       "phenomenon": "Thermal expansion joints preventing buckling in steel and concrete under temperature swings",
       "hook_3s": "Those clunky metal teeth on bridges aren't sloppy construction — they stop the road from exploding!",
-      "real_footage_keywords": ["bridge expansion joint", "highway bridge cars", "steel bridge structure"]
+      "real_footage_keywords": [
+        "bridge expansion joint",
+        "highway bridge cars",
+        "steel bridge structure"
+      ]
     },
     {
       "id": "mat_01",
@@ -104,7 +152,11 @@
       "title": "Why Nothing Sticks to This Pan",
       "phenomenon": "Fluorine-shielded PTFE polymer chains creating ultra-low surface energy",
       "hook_3s": "If nothing sticks to Teflon, how on earth did they get it to stick to the pan?",
-      "real_footage_keywords": ["nonstick frying pan egg", "cooking pan oil", "metal surface closeup"]
+      "real_footage_keywords": [
+        "nonstick frying pan egg",
+        "cooking pan oil",
+        "metal surface closeup"
+      ]
     },
     {
       "id": "mat_02",
@@ -112,7 +164,11 @@
       "title": "Why Your Phone Glass Survives Drops",
       "phenomenon": "Ion-exchange chemical strengthening swapping sodium for larger potassium ions in Gorilla Glass",
       "hook_3s": "Chemists force-fed giant potassium atoms into glass to armor your screen against concrete!",
-      "real_footage_keywords": ["smartphone screen water drop", "glass screen closeup", "phone drop floor"]
+      "real_footage_keywords": [
+        "smartphone screen water drop",
+        "glass screen closeup",
+        "phone drop floor"
+      ]
     },
     {
       "id": "mat_03",
@@ -120,7 +176,11 @@
       "title": "Why Car Windows Shatter Into Pebbles",
       "phenomenon": "Tempered glass internal compressive-tensile stress balance vs laminated windshield PVB layer",
       "hook_3s": "Why does a side window explode into harmless cubes while a windshield stays in one piece?",
-      "real_footage_keywords": ["car windshield rain", "tempered glass texture", "car window closeup"]
+      "real_footage_keywords": [
+        "car windshield rain",
+        "tempered glass texture",
+        "car window closeup"
+      ]
     },
     {
       "id": "mat_04",
@@ -128,7 +188,11 @@
       "title": "Why Plastic Bottles Turn Cloudy White",
       "phenomenon": "Crazing and stress-induced polymer chain alignment scattering light when bent",
       "hook_3s": "Bend a clear plastic spoon and a white streak appears — you just rearranged its molecules!",
-      "real_footage_keywords": ["plastic bottle crushing", "clear plastic macro", "sunlight refraction plastic"]
+      "real_footage_keywords": [
+        "plastic bottle crushing",
+        "clear plastic macro",
+        "sunlight refraction plastic"
+      ]
     },
     {
       "id": "mat_05",
@@ -136,7 +200,11 @@
       "title": "Why Stainless Steel Never Rusts",
       "phenomenon": "Self-healing nanometer-thin chromium oxide passive layer sealing steel from oxygen",
       "hook_3s": "Scratch a stainless sink and it repairs its invisible armor in milliseconds!",
-      "real_footage_keywords": ["stainless steel kitchen sink", "metal polishing closeup", "water droplets metal"]
+      "real_footage_keywords": [
+        "stainless steel kitchen sink",
+        "metal polishing closeup",
+        "water droplets metal"
+      ]
     },
     {
       "id": "mat_06",
@@ -144,7 +212,11 @@
       "title": "Why Memory Foam Remembers Your Hand",
       "phenomenon": "Viscoelastic open-cell polyurethane softening with body heat and slow air rebound",
       "hook_3s": "Push into memory foam and watch it freeze — it's actually waiting for your body heat!",
-      "real_footage_keywords": ["pressing hand memory foam", "pillow bed texture", "foam sponge macro"]
+      "real_footage_keywords": [
+        "pressing hand memory foam",
+        "pillow bed texture",
+        "foam sponge macro"
+      ]
     },
     {
       "id": "ene_01",
@@ -152,7 +224,11 @@
       "title": "How Electric Cars Refuel While Braking",
       "phenomenon": "Regenerative braking reversing the traction motor into a generator to recharge the battery",
       "hook_3s": "Every time an electric car slows down, its wheels run backward as a power plant!",
-      "real_footage_keywords": ["electric car charging", "car wheel braking city", "ev dashboard energy"]
+      "real_footage_keywords": [
+        "electric car charging",
+        "car wheel braking city",
+        "ev dashboard energy"
+      ]
     },
     {
       "id": "ene_02",
@@ -160,7 +236,11 @@
       "title": "Why Airplane Windows Have Tiny Holes",
       "phenomenon": "Bleed hole equalizing cabin pressure across outer structural acrylic panes",
       "hook_3s": "Notice that tiny pinhole at the bottom of an airplane window? It stops it from blowing out!",
-      "real_footage_keywords": ["airplane window clouds", "jet wing flying", "aircraft cabin window"]
+      "real_footage_keywords": [
+        "airplane window clouds",
+        "jet wing flying",
+        "aircraft cabin window"
+      ]
     },
     {
       "id": "ene_03",
@@ -168,7 +248,11 @@
       "title": "How Solar Panels Turn Sunlight Into Power",
       "phenomenon": "Photovoltaic p-n junction freeing electrons via photon energy bandgaps",
       "hook_3s": "Zero moving parts, zero fuel — how does plain sunlight push electrons out of silicon?",
-      "real_footage_keywords": ["solar panels rooftop sun", "sunlight sky timelapse", "silicon wafer closeup"]
+      "real_footage_keywords": [
+        "solar panels rooftop sun",
+        "sunlight sky timelapse",
+        "silicon wafer closeup"
+      ]
     },
     {
       "id": "ene_04",
@@ -176,7 +260,11 @@
       "title": "Why Power Lines Buzz in Rain",
       "phenomenon": "Corona discharge ionizing humid air around high-voltage conductors",
       "hook_3s": "Ever heard overhead power lines crackle on foggy nights? The air itself is sparking!",
-      "real_footage_keywords": ["high voltage power lines", "rainy evening city", "electricity tower sunset"]
+      "real_footage_keywords": [
+        "high voltage power lines",
+        "rainy evening city",
+        "electricity tower sunset"
+      ]
     },
     {
       "id": "ene_05",
@@ -184,7 +272,11 @@
       "title": "Why White Roofs Cool Whole Cities",
       "phenomenon": "High solar albedo + radiative cooling reflecting infrared energy back to space",
       "hook_3s": "One bucket of ultra-white paint can drop a rooftop's temperature below the air around it!",
-      "real_footage_keywords": ["white building rooftop sun", "city skyline summer heat", "painting roof white"]
+      "real_footage_keywords": [
+        "white building rooftop sun",
+        "city skyline summer heat",
+        "painting roof white"
+      ]
     },
     {
       "id": "ene_06",
@@ -192,7 +284,11 @@
       "title": "Why Wind Turbines Have Three Blades",
       "phenomenon": "Aerodynamic tip-speed ratio vs gyroscopic yaw stability and cost trade-off",
       "hook_3s": "Why three blades instead of two or ten? Add one more and physics starts losing money!",
-      "real_footage_keywords": ["wind turbine spinning", "offshore wind farm", "wind energy landscape"]
+      "real_footage_keywords": [
+        "wind turbine spinning",
+        "offshore wind farm",
+        "wind energy landscape"
+      ]
     },
     {
       "id": "bio_01",
@@ -200,7 +296,11 @@
       "title": "How Smartwatches Read Your Pulse",
       "phenomenon": "Photoplethysmography (PPG) flashing green LEDs to measure blood volume absorption",
       "hook_3s": "Flip your smartwatch over — that green light is actually measuring shadows of your blood!",
-      "real_footage_keywords": ["smartwatch green light wrist", "running fitness tracker", "heart rate monitor"]
+      "real_footage_keywords": [
+        "smartwatch green light wrist",
+        "running fitness tracker",
+        "heart rate monitor"
+      ]
     },
     {
       "id": "bio_02",
@@ -208,7 +308,11 @@
       "title": "Why Blue Light Tricks Your Brain",
       "phenomenon": "480nm melanopsin retinal ganglion cells suppressing melatonin secretion",
       "hook_3s": "One glance at your phone at 2 AM sends a fake sunrise straight into your brain!",
-      "real_footage_keywords": ["scrolling phone bed night", "blue screen face glow", "sleeping person bedroom"]
+      "real_footage_keywords": [
+        "scrolling phone bed night",
+        "blue screen face glow",
+        "sleeping person bedroom"
+      ]
     },
     {
       "id": "bio_03",
@@ -216,7 +320,11 @@
       "title": "How Filters Clean Dirty Water",
       "phenomenon": "Activated carbon micropore adsorption trapping chlorine and organic odors",
       "hook_3s": "One teaspoon of this black powder hides more surface area than an entire football field!",
-      "real_footage_keywords": ["pouring filtered water glass", "water pitcher filter", "activated charcoal macro"]
+      "real_footage_keywords": [
+        "pouring filtered water glass",
+        "water pitcher filter",
+        "activated charcoal macro"
+      ]
     },
     {
       "id": "bio_04",
@@ -224,7 +332,11 @@
       "title": "Why Face ID Works in Pitch Dark",
       "phenomenon": "Infrared dot projector mapping 30,000 invisible 3D points on facial contours",
       "hook_3s": "Your phone unlocks in total darkness by blasting your face with 30,000 invisible dots!",
-      "real_footage_keywords": ["unlocking smartphone face", "dark room phone face", "infrared sensor tech"]
+      "real_footage_keywords": [
+        "unlocking smartphone face",
+        "dark room phone face",
+        "infrared sensor tech"
+      ]
     },
     {
       "id": "bio_05",
@@ -232,7 +344,11 @@
       "title": "Why VR Headsets Make You Dizzy",
       "phenomenon": "Vestibular-visual sensory conflict between inner-ear fluid and 90fps optical flow",
       "hook_3s": "Your eyes swear you're riding a rollercoaster, while your inner ear calls out the lie!",
-      "real_footage_keywords": ["person wearing vr headset", "virtual reality gaming", "digital motion tunnel"]
+      "real_footage_keywords": [
+        "person wearing vr headset",
+        "virtual reality gaming",
+        "digital motion tunnel"
+      ]
     },
     {
       "id": "bio_06",
@@ -240,7 +356,311 @@
       "title": "How Air Fryers Crisp Without Oil",
       "phenomenon": "Rapid superheated convection + Maillard dehydration mimicking deep frying",
       "hook_3s": "An air fryer isn't frying anything — it's blasting your food with a miniature hurricane!",
-      "real_footage_keywords": ["air fryer crispy fries", "kitchen cooking hot air", "crispy food closeup"]
+      "real_footage_keywords": [
+        "air fryer crispy fries",
+        "kitchen cooking hot air",
+        "crispy food closeup"
+      ]
+    },
+    {
+      "id": "gad_07",
+      "discipline": "gadgets",
+      "title": "Why QR Codes Work When Torn",
+      "phenomenon": "Reed-Solomon error correction encoding redundant mathematical parity blocks inside QR squares",
+      "hook_3s": "Rip a third of a QR code right off — and your camera still scans it instantly!",
+      "real_footage_keywords": [
+        "scanning qr code smartphone",
+        "torn paper qr sticker",
+        "camera lens macro"
+      ]
+    },
+    {
+      "id": "gad_08",
+      "discipline": "gadgets",
+      "title": "Why Polarized Glasses Blackout Monitors",
+      "phenomenon": "Linearly polarized sunglass lenses blocking perpendicular polarized light emitted by display filters",
+      "hook_3s": "Tilt a monitor 90 degrees wearing polarized sunglasses and the bright display turns pitch black!",
+      "real_footage_keywords": [
+        "polarized sunglasses computer monitor",
+        "rotating tablet display",
+        "sunglasses lens closeup"
+      ]
+    },
+    {
+      "id": "gad_09",
+      "discipline": "gadgets",
+      "title": "Why E-Readers Need Zero Power",
+      "phenomenon": "Electrophoretic E-Ink microcapsules moving charged black and white pigment beads into place until flipped",
+      "hook_3s": "Pull the battery straight out of an e-reader and the page stays frozen for months!",
+      "real_footage_keywords": [
+        "e-reader tablet closeup",
+        "reading ereader sunlight",
+        "electronic ink page turn"
+      ]
+    },
+    {
+      "id": "gad_10",
+      "discipline": "gadgets",
+      "title": "Why Shaking Devices Counts Steps",
+      "phenomenon": "Microscopic MEMS silicon accelerometer springs flexing under inertia to shift capacitance",
+      "hook_3s": "Your pocket knows every step you take because a microscopic silicon weight bounces inside a chip!",
+      "real_footage_keywords": [
+        "person walking holding device",
+        "microchip silicon wafer macro",
+        "fitness step counter"
+      ]
+    },
+    {
+      "id": "gad_11",
+      "discipline": "gadgets",
+      "title": "How Shazam Hears Songs In Crowds",
+      "phenomenon": "Audio spectrogram peak constellation hashing matching frequency-time fingerprints in milliseconds",
+      "hook_3s": "In a roaring cafe, one app listens for three seconds and names a song out of 100 million tracks!",
+      "real_footage_keywords": [
+        "noisy cafe music",
+        "microphone closeup",
+        "audio waveform equalizer"
+      ]
+    },
+    {
+      "id": "eng_07",
+      "discipline": "engineering",
+      "title": "Why Golf Balls Need Dimples",
+      "phenomenon": "Dimples tripping a thin turbulent boundary layer that delays airflow separation and halves pressure drag",
+      "hook_3s": "A smooth golf ball drops out of the sky in half the distance — dents actually make it fly farther!",
+      "real_footage_keywords": [
+        "golf ball dimples macro",
+        "golf tee swing slow motion",
+        "wind tunnel airflow smoke"
+      ]
+    },
+    {
+      "id": "eng_08",
+      "discipline": "engineering",
+      "title": "How Airbags Explode Safely On Time",
+      "phenomenon": "MEMS deceleration trigger firing a solid propellant pellet that generates nitrogen gas in 30 milliseconds",
+      "hook_3s": "A car airbag doesn't pump air — a tiny chemical pellet explodes with pure nitrogen faster than you blink!",
+      "real_footage_keywords": [
+        "car steering wheel dashboard",
+        "crash test slow motion",
+        "automobile safety interior"
+      ]
+    },
+    {
+      "id": "eng_09",
+      "discipline": "engineering",
+      "title": "How Train Wheels Turn Without Differentials",
+      "phenomenon": "Conical train wheel treads rolling on outer vs inner rail circumferences to steer automatically",
+      "hook_3s": "Train wheels are welded onto solid steel axles — so how do they round curves without screeching?",
+      "real_footage_keywords": [
+        "train wheels steel tracks",
+        "high speed train curve",
+        "railroad track macro"
+      ]
+    },
+    {
+      "id": "eng_10",
+      "discipline": "engineering",
+      "title": "Why Pens Have That Tiny Hole",
+      "phenomenon": "Vent pinhole in ballpoint barrels equalizing air pressure so gravity feeds thick ink smoothly",
+      "hook_3s": "See that pinhole on the side of your cheap pen? Plug it with tape and the ink stops flowing!",
+      "real_footage_keywords": [
+        "ballpoint pen writing paper",
+        "plastic pen closeup macro",
+        "ink nib paper closeup"
+      ]
+    },
+    {
+      "id": "eng_11",
+      "discipline": "engineering",
+      "title": "How Noise Barriers Silence Highways",
+      "phenomenon": "Diffractive acoustic edges and porous mineral wool absorbing mid-frequency tire roar",
+      "hook_3s": "How does a concrete wall beside a highway mute traffic without having a roof overhead?",
+      "real_footage_keywords": [
+        "highway sound barrier wall",
+        "cars speeding highway",
+        "acoustic foam texture"
+      ]
+    },
+    {
+      "id": "mat_07",
+      "discipline": "materials",
+      "title": "How Kevlar Stops Speeding Bullets",
+      "phenomenon": "Tightly hydrogen-bonded aramid polymer chains spreading kinetic shock across woven fibrils",
+      "hook_3s": "It looks like yellow fabric, yet weaves five times stronger than steel per pound to catch bullets!",
+      "real_footage_keywords": [
+        "woven aramid yellow fabric",
+        "carbon fiber weave macro",
+        "high impact testing lab"
+      ]
+    },
+    {
+      "id": "mat_08",
+      "discipline": "materials",
+      "title": "Why Cast Iron Gets More Slippery",
+      "phenomenon": "High-heat polymerization cross-linking cooking oil fatty acids into a hydrophobic carbon patina",
+      "hook_3s": "The more you bake oil into raw cast iron, the harder you turn liquid grease into solid slick armor!",
+      "real_footage_keywords": [
+        "cast iron skillet cooking",
+        "frying egg cast iron",
+        "oil heating pan smoke"
+      ]
+    },
+    {
+      "id": "mat_09",
+      "discipline": "materials",
+      "title": "How Memory Metal Unbends In Tea",
+      "phenomenon": "Nitinol nickel-titanium alloy snapping from deformed martensite back to austenite crystal symmetry on heating",
+      "hook_3s": "Crush this metal wire into a knot, drop it in hot water, and watch it snap straight on command!",
+      "real_footage_keywords": [
+        "metal wire hot water",
+        "titanium alloy laboratory",
+        "bending metal wire hand"
+      ]
+    },
+    {
+      "id": "mat_10",
+      "discipline": "materials",
+      "title": "Why Drywall Slows House Fires",
+      "phenomenon": "Gypsum calcium sulfate dihydrate crystals releasing 21% bound water as cooling steam during heat",
+      "hook_3s": "Every wall in your bedroom secretly hides gallons of frozen water locked inside chalky rock!",
+      "real_footage_keywords": [
+        "gypsum drywall construction",
+        "firefighter torch wall test",
+        "mineral crystal macro"
+      ]
+    },
+    {
+      "id": "mat_11",
+      "discipline": "materials",
+      "title": "Why Ice Cubes Float On Water",
+      "phenomenon": "Hexagonal hydrogen-bonded ice crystal lattice expanding 9% larger than chaotic liquid water",
+      "hook_3s": "Almost every solid sinks in its own liquid — if water obeyed that rule, Earth's oceans would freeze solid!",
+      "real_footage_keywords": [
+        "ice cubes floating glass",
+        "freezing water timelapse",
+        "crystal ice macro"
+      ]
+    },
+    {
+      "id": "ene_07",
+      "discipline": "energy",
+      "title": "Why Superconductors Float Over Magnets",
+      "phenomenon": "Meissner effect expelling magnetic flux lines and locking quantum vortices inside cooled superconductors",
+      "hook_3s": "Cool this ceramic disk with liquid nitrogen and it locks midair upside down over a magnet!",
+      "real_footage_keywords": [
+        "magnetic levitation liquid nitrogen",
+        "neodymium magnet metal",
+        "cryogenic lab fog"
+      ]
+    },
+    {
+      "id": "ene_08",
+      "discipline": "energy",
+      "title": "Why Lightning Zigzags In Midair",
+      "phenomenon": "Stepped leader ionized plasma channels hopping between pocket electric fields before the return stroke",
+      "hook_3s": "A lightning bolt doesn't shoot straight down — it probes invisible pockets of air fifty meters at a time!",
+      "real_footage_keywords": [
+        "lightning storm slow motion",
+        "thunderstorm dark clouds",
+        "electric arc plasma lab"
+      ]
+    },
+    {
+      "id": "ene_09",
+      "discipline": "energy",
+      "title": "How Tiny Chips Chill Without Fans",
+      "phenomenon": "Peltier thermoelectric bismuth-telluride junctions pumping heat from one ceramic plate to the other",
+      "hook_3s": "Plug electricity into this flat ceramic wafer and one side freezes while the back turns scorching hot!",
+      "real_footage_keywords": [
+        "thermoelectric cooler frost",
+        "heatsink electronics macro",
+        "frost forming metal plate"
+      ]
+    },
+    {
+      "id": "ene_10",
+      "discipline": "energy",
+      "title": "Why Wireless Coils Heat Up Coins",
+      "phenomenon": "Oscillating inductive field inducing swirling eddy currents inside conductive metal disks",
+      "hook_3s": "Drop a coin on a wireless power pad and physics turns spare change into a miniature stove!",
+      "real_footage_keywords": [
+        "wireless charging pad",
+        "metal coins on desk",
+        "copper coil electronics"
+      ]
+    },
+    {
+      "id": "ene_11",
+      "discipline": "energy",
+      "title": "Why Toaster Coils Glow Orange",
+      "phenomenon": "Nichrome high-resistance alloy converting current to Joule heat radiating 900°C blackbody photons",
+      "hook_3s": "The same electricity heats your toaster coils red-hot while leaving its rubber cord ice cold!",
+      "real_footage_keywords": [
+        "toaster glowing heating coil",
+        "pop up toaster bread",
+        "electric filament macro"
+      ]
+    },
+    {
+      "id": "bio_07",
+      "discipline": "biotech",
+      "title": "How Gecko Feet Stick Without Glue",
+      "phenomenon": "Millions of nanoscale keratin setae creating cumulative Van der Waals molecular attraction",
+      "hook_3s": "Zero glue, zero suction cups — a gecko hangs from ceiling glass using atomic static pull!",
+      "real_footage_keywords": [
+        "gecko climbing glass window",
+        "lizard foot closeup macro",
+        "nanoscale surface lab"
+      ]
+    },
+    {
+      "id": "bio_08",
+      "discipline": "biotech",
+      "title": "Why Onions Attack Your Eyes",
+      "phenomenon": "Cut cell enzymes producing volatile syn-propanethial-S-oxide gas that forms mild sulfuric acid in tears",
+      "hook_3s": "Chopping an onion launches an airborne chemical weapon that turns your own tears into weak acid!",
+      "real_footage_keywords": [
+        "chopping onion kitchen knife",
+        "person rubbing eyes kitchen",
+        "onion layers macro"
+      ]
+    },
+    {
+      "id": "bio_09",
+      "discipline": "biotech",
+      "title": "Why Spicy Peppers Feel Hot",
+      "phenomenon": "Capsaicin binding TRPV1 thermal ion channels and tricking pain nerves at 43°C threshold",
+      "hook_3s": "A chili pepper is room temperature, yet one bite convinces your brain your tongue is literally on fire!",
+      "real_footage_keywords": [
+        "red chili pepper slice",
+        "spicy food eating closeup",
+        "pepper seeds macro"
+      ]
+    },
+    {
+      "id": "bio_10",
+      "discipline": "biotech",
+      "title": "Why Mints Trick Cold Nerves",
+      "phenomenon": "Menthol activating TRPM8 ion receptors to send icy nerve signals without lowering temperature",
+      "hook_3s": "Chew mint gum before sipping room-temperature water and physics fakes a frostbite signal!",
+      "real_footage_keywords": [
+        "fresh mint leaves water",
+        "chewing gum glass water",
+        "ice cold water pouring"
+      ]
+    },
+    {
+      "id": "bio_11",
+      "discipline": "biotech",
+      "title": "How Glow Sticks Shine Without Heat",
+      "phenomenon": "Chemiluminescence oxidizing diphenyl oxalate with peroxide to excite fluorescent dye photons coldly",
+      "hook_3s": "Snap a plastic tube and chemical bonds snap directly into glowing light with zero heat!",
+      "real_footage_keywords": [
+        "glow sticks dark room",
+        "neon liquid laboratory flask",
+        "glowing fluid macro"
+      ]
     }
   ]
 }

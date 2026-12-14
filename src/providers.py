@@ -71,7 +71,6 @@ DEFAULT_MODELS: dict[str, str] = {
 # Ordered strictly from highest-intelligence free tier model down to reliable Flash fallbacks
 GEMINI_FALLBACK_MODELS: tuple[str, ...] = (
     "gemini-3.8-flash",
-    "gemini-2.5-flash",
     "gemini-3.6-flash",
     "gemini-3.5-flash",
     "gemini-3.5-flash-lite",
@@ -538,7 +537,7 @@ def call_structured_agent(
                             url,
                             json_body=body,
                             max_attempts=1 if has_more else 2,
-                            timeout=16 if has_more else 28,
+                            timeout=24 if has_more else 38,
                             fail_fast_429=True,
                         )
                     except requests.RequestException as exc:

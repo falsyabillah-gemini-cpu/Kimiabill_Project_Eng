@@ -84,12 +84,32 @@ def push_backup_video(
 
 
 def pop_next_backup_video(base_dir: Path = BASE_DIR) -> Optional[dict[str, Any]]:
-    """Pop the oldest valid standby backup video (FIFO) from `data/backup_queue.json`."""
+    """Pop the oldest valid non-duplicate standby backup video (FIFO) from `data/backup_queue.json`."""
+    from src.tools.topic_dedup import is_duplicate_topic
+    from src.tools.trend_scout import get_blocked_topic_sets
+
+    blocked_texts, blocked_norm, blocked_slugs = get_blocked_topic_sets(
+        base_dir, include_backup_queue=False
+    )
     items = load_backup_queue(base_dir)
     while items:
         cand = items.pop(0)
-        if isinstance(cand, dict) and (cand.get("youtube_video_id") or cand.get("youtube_url") or cand.get("drive_url")):
-            save_backup_queue(items, base_dir)
-            return cand
+        if not isinstance(cand, dict) or not (
+            cand.get("youtube_video_id") or cand.get("youtube_url") or cand.get("drive_url")
+        ):
+            continue
+        cand_title = str(cand.get("topic_title") or cand.get("title") or "").strip()
+        cand_slug = str(cand.get("topic_slug") or "").strip().lower()
+        cand_norm = " ".join(cand_title.lower().split())
+        cand_probe = f"{cand_title} {cand_slug.replace('-', ' ').replace('_', ' ')}".strip()
+        if (
+            (cand_slug and cand_slug in blocked_slugs)
+            or (cand_norm and cand_norm in blocked_norm)
+            or is_duplicate_topic(cand_probe, blocked_texts)
+        ):
+            print(f"[backup_queue] Skipping duplicate/rejected standby item '{cand_title}' ({cand.get('episode_id')}).")
+            continue
+        save_backup_queue(items, base_dir)
+        return cand
     save_backup_queue(items, base_dir)
     return None

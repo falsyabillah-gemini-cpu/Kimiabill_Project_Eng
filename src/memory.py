@@ -182,37 +182,65 @@ class StudioMemory:
         return counts
 
     def get_balanced_unused_ideas(self, count: int = 5) -> list[dict]:
-        """Pick unused ideas from idea_bank prioritizing underrepresented everyday sci-tech pillars."""
+        """Pick unused, non-duplicate ideas from idea_bank prioritizing underrepresented everyday sci-tech pillars."""
+        from src.tools.topic_dedup import is_duplicate_topic
+
         counts = self.discipline_counts()
         ordered_disciplines = sorted(counts.keys(), key=lambda d: counts[d])
         picked: list[dict] = []
         picked_ids: set[str] = set()
 
+        history_probes: list[str] = []
+        with sqlite3.connect(self.db_path) as conn:
+            for slug, title, phen in conn.execute("SELECT slug, title, phenomenon FROM episodes").fetchall():
+                history_probes.extend(x for x in (title, phen, str(slug or "").replace("-", " ").replace("_", " ")) if x)
+            for pub, title in conn.execute("SELECT published_at_wib, title FROM episode_analytics").fetchall():
+                if not str(pub or "").startswith("2026-03"):
+                    history_probes.append(str(title or ""))
+        for fn, getter in (
+            ("published_history.json", lambda r: [r.get("title", ""), str(r.get("episode_slug", "")).replace("-", " ")]),
+            ("rejected_topics.json", lambda r: [r.get("title", ""), str(r.get("slug", "")).replace("-", " ")]),
+        ):
+            p = self.base_dir / "data" / fn
+            if p.exists():
+                try:
+                    for row in json.loads(p.read_text(encoding="utf-8")):
+                        if isinstance(row, dict):
+                            history_probes.extend(x for x in getter(row) if x)
+                except Exception:
+                    pass
+
+        def _row_dict(row: tuple) -> dict:
+            return {
+                "id": row[0],
+                "discipline": row[1],
+                "title": row[2],
+                "phenomenon": row[3],
+                "hook_3s": row[4],
+                "real_footage_keywords": json.loads(row[5]),
+            }
+
+        def _is_dup_row(row: tuple) -> bool:
+            return bool(is_duplicate_topic(f"{row[2]}. {row[3]}", history_probes))
+
         with sqlite3.connect(self.db_path) as conn:
             for disc in ordered_disciplines:
                 if len(picked) >= count:
                     break
-                row = conn.execute(
+                rows = conn.execute(
                     """
                     SELECT id, discipline, title, phenomenon, hook_3s, real_footage_keywords
                     FROM idea_bank
                     WHERE used_by_episode IS NULL AND discipline = ?
-                    ORDER BY id ASC LIMIT 1
+                    ORDER BY id ASC
                     """,
                     (disc,),
-                ).fetchone()
-                if row and row[0] not in picked_ids:
-                    picked_ids.add(row[0])
-                    picked.append(
-                        {
-                            "id": row[0],
-                            "discipline": row[1],
-                            "title": row[2],
-                            "phenomenon": row[3],
-                            "hook_3s": row[4],
-                            "real_footage_keywords": json.loads(row[5]),
-                        }
-                    )
+                ).fetchall()
+                for row in rows:
+                    if row[0] not in picked_ids and not _is_dup_row(row):
+                        picked_ids.add(row[0])
+                        picked.append(_row_dict(row))
+                        break
             if len(picked) < count:
                 rows = conn.execute(
                     """
@@ -225,41 +253,9 @@ class StudioMemory:
                 for row in rows:
                     if len(picked) >= count:
                         break
-                    if row[0] not in picked_ids:
+                    if row[0] not in picked_ids and not _is_dup_row(row):
                         picked_ids.add(row[0])
-                        picked.append(
-                            {
-                                "id": row[0],
-                                "discipline": row[1],
-                                "title": row[2],
-                                "phenomenon": row[3],
-                                "hook_3s": row[4],
-                                "real_footage_keywords": json.loads(row[5]),
-                            }
-                        )
-            # Recycle ideas gracefully if entire bank has been used
-            if len(picked) < count:
-                rows = conn.execute(
-                    """
-                    SELECT id, discipline, title, phenomenon, hook_3s, real_footage_keywords
-                    FROM idea_bank
-                    ORDER BY RANDOM() LIMIT ?
-                    """,
-                    (count - len(picked),),
-                ).fetchall()
-                for row in rows:
-                    if row[0] not in picked_ids:
-                        picked_ids.add(row[0])
-                        picked.append(
-                            {
-                                "id": row[0],
-                                "discipline": row[1],
-                                "title": row[2],
-                                "phenomenon": row[3],
-                                "hook_3s": row[4],
-                                "real_footage_keywords": json.loads(row[5]),
-                            }
-                        )
+                        picked.append(_row_dict(row))
         return picked
 
     def list_past_topics(self, limit: int = 30) -> list[dict]:

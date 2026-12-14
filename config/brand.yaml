@@ -51,7 +51,7 @@ video:
   proxy_fps: 15
   final_resolution: [1080, 1920]
   final_fps: 30
-  target_duration_sec: [30, 46]
+  target_duration_sec: [26, 38]
   visual_policy:
     real_footage_only: true
     no_full_animation: true
@@ -73,9 +73,9 @@ voice:
   engine: "edge_tts"
   voice_name: "en-US-AndrewNeural"
   style_notes: "Warm, articulate, energetic young-adult male narrator — crisp pronunciation, upbeat Shorts pacing"
-  rate: "+3%"
+  rate: "+11%"
   pitch: "+2Hz"
-  target_wpm: [150, 178]
+  target_wpm: [162, 188]
 
 audio_mix:
   voice_lufs: -15.0

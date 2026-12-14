@@ -59,9 +59,9 @@ def queue_audience_requests(
 ) -> list[dict[str, Any]]:
     """Persist new pure-science viewer requests into data/audience_requests.json without duplicates."""
     from src.tools.topic_dedup import is_duplicate_topic
-    from src.tools.trend_scout import get_blocked_topic_sets
+    from src.tools.trend_scout import get_blocked_concept_texts
 
-    blocked_titles, _, _ = get_blocked_topic_sets(BASE_DIR)
+    blocked_probes = get_blocked_concept_texts(BASE_DIR)
     existing = load_audience_requests()
     seen_ids = {x.get("source_comment_id") for x in existing if x.get("source_comment_id")}
     seen_sigs = {
@@ -75,7 +75,7 @@ def queue_audience_requests(
         requester_clean = (req.requester_name or "Penonton").strip()
         if not comment_clean or not topic_clean:
             continue
-        if is_duplicate_topic(topic_clean, blocked_titles):
+        if is_duplicate_topic(topic_clean, blocked_probes):
             continue
         sig = (requester_clean.lower(), comment_clean.lower()[:80])
         if (req.source_comment_id and req.source_comment_id in seen_ids) or sig in seen_sigs:
@@ -108,17 +108,17 @@ def queue_audience_requests(
 
 def get_next_pending_audience_request() -> Optional[dict[str, Any]]:
     from src.tools.topic_dedup import is_duplicate_topic
-    from src.tools.trend_scout import get_blocked_topic_sets
+    from src.tools.trend_scout import get_blocked_concept_texts
 
     items = load_audience_requests()
-    blocked_titles, _, _ = get_blocked_topic_sets(BASE_DIR)
+    blocked_probes = get_blocked_concept_texts(BASE_DIR)
     changed = False
     chosen: Optional[dict[str, Any]] = None
     for item in items:
         if item.get("status") != "pending":
             continue
         topic = str(item.get("topic_title") or "")
-        if topic and is_duplicate_topic(topic, blocked_titles):
+        if topic and is_duplicate_topic(topic, blocked_probes):
             item["status"] = "skipped_duplicate"
             changed = True
             continue
@@ -1268,7 +1268,7 @@ def run_agent_8_weekly_audit() -> Agent8WeeklyAuditOutput:
                 ),
                 user_payload={
                     "week_ending": today_wib,
-                    "studio_target_duration": "38-48s (EVERYDAY_TECH) & 45-55s (TECH_RADAR), 5-6 tight scenes + 3-6 word zero-spoiler title",
+                    "studio_target_duration": "26-38s crisp high-retention pacing (86-112 spoken words across 5-6 tight scenes) + 3-6 word zero-spoiler title",
                     "channel_stats": webhook_stats.get("channel", {}),
                     "ypp_targets": {"tier1_subs": 500, "tier1_shorts_views_90d": 3000000, "full_subs": 1000, "full_shorts_views_90d": 10000000},
                     "recent_videos": enriched,
@@ -1307,7 +1307,7 @@ def run_agent_8_weekly_audit() -> Agent8WeeklyAuditOutput:
             ),
             top_performing_patterns=[
                 f"Top performing Shorts so far: {top_line}",
-                "Tight 38-48s everyday tech curiosity scripts with zero-spoiler 3-6 word titles",
+                "Tight 26-38s everyday tech curiosity scripts with zero-spoiler 3-6 word titles",
             ],
             bottlenecks_and_weaknesses=[
                 f"Lower-view baseline videos: {bot_line}",
@@ -1317,10 +1317,10 @@ def run_agent_8_weekly_audit() -> Agent8WeeklyAuditOutput:
                 f"Top topics: {top_line}",
                 f"Pillar coverage tracked across {len(topic_landscape.get('discipline_breakdown') or [])} everyday sci-tech pillars",
             ],
-            flow_clip_prompts=_build_default_flow_starter_prompts([], count=5),
-            agent_1_directives=["Prioritize underrepresented everyday sci-tech pillars and avoid duplicate titles."],
+            flow_clip_prompts=_build_default_flow_starter_prompts(memory.get_balanced_unused_ideas(count=8), count=5),
+            agent_1_directives=["Prioritize underrepresented everyday sci-tech pillars and avoid duplicate concepts."],
             agent_2_directives=["Keep 3-6 word zero-spoiler hooks anchored in recognizable daily-life objects."],
-            agent_3_directives=["Maintain 38-48s brisk pacing on weekdays and 45-55s TECH_RADAR depth on weekends; select distinct Sci-Tech engines from mechanism_bank_catalog."],
+            agent_3_directives=["Maintain crisp 26-38s pacing (86-112 words) with pattern-interrupt hooks; select distinct Sci-Tech engines from mechanism_bank_catalog."],
             agent_4_animator_directives=[
                 "Keep mechanistic cards strictly inside the upper/mid safe box above captions (y<=1310).",
                 "Rotate Sci-Tech engines (magnetic_induction, optical_emission, phase_thermal, crystal_lattice, circuit_signal) so consecutive scenes stay visually fresh.",
@@ -1338,8 +1338,8 @@ def run_agent_8_weekly_audit() -> Agent8WeeklyAuditOutput:
             next_week_experiments=["Test faster 1.5s physical hook opening vs question hook on weekday slots."],
             recommended_weekend_hours_wib=["04:00", "21:00"],
             tech_radar_weekend_directives=[
-                "Solid-state battery safety & charging breakthroughs",
-                "Next-gen micro-LED & silicon photonics chips",
+                "Next-gen quantum dots, photonic sensors & passive thermal materials",
+                "Bio-inspired adhesives, smart grid storage & superconductor tech",
             ],
             audience_geo_insights=f"Top countries summary: {countries_summary.get('top_countries', []) or 'Pending Analytics threshold'}",
         )
@@ -1360,9 +1360,15 @@ def run_agent_8_weekly_audit() -> Agent8WeeklyAuditOutput:
     flow_quota_n, _flow_budget_note = _recommended_flow_clip_quota(_parse_flow_credits_remaining())
     try:
         from src.tools.telegram_notify import get_agent_specific_owner_directives as _get_owner_dirs
+        from src.tools.topic_dedup import is_duplicate_topic
+        from src.tools.trend_scout import get_blocked_concept_texts, get_blocked_topic_sets
+
+        blocked_titles, _, _ = get_blocked_topic_sets(BASE_DIR)
+        blocked_probes = get_blocked_concept_texts(BASE_DIR)
+        merged_avoid = list(dict.fromkeys([*blocked_titles, *topic_landscape_brief["all_produced_titles"]]))
 
         pending_queue = [r for r in load_audience_requests() if r.get("status") == "pending"][:7]
-        everyday_cands = memory.get_balanced_unused_ideas(count=12)
+        everyday_cands = memory.get_balanced_unused_ideas(count=20)
         topic_map_res = call_structured_agent(
             provider=a1_cfg.get("provider", "auto"),
             model=a1_cfg.get("model", a1_cfg.get("recommended_prod_model", "gemini-3.8-flash")),
@@ -1374,7 +1380,7 @@ def run_agent_8_weekly_audit() -> Agent8WeeklyAuditOutput:
                 "prioritize `pending_audience_requests`, fill underrepresented pillars, and focus strictly on relatable daily-life technology.\n"
                 "- Sat & Sun (`04:00` and `21:00` WIB) MUST be `section: 'TECH_RADAR'`: latest sci-tech breakthroughs aligned with Agent 8's `tech_radar_weekend_directives`.\n"
                 "Craft `planned_topic` as **3-6 word zero-spoiler English curiosity titles** (NEVER spoil the answer!), "
-                "and NEVER repeat any title in `avoid_titles`.\n\n"
+                "NEVER repeat ANY underlying object/phenomenon in `avoid_titles` even with different wording, and keep all 14 slots distinct!\n\n"
                 f"ALSO populate `flow_clip_prompts` with EXACTLY {flow_quota_n} HIGH-IMPACT B-roll clip prompts (NOT all 14!) "
                 "where custom Google AI Flow generation adds the most value. Use lowercase snake_case `.mp4` `suggested_filename`."
             ),
@@ -1396,15 +1402,38 @@ def run_agent_8_weekly_audit() -> Agent8WeeklyAuditOutput:
                     {"title": k.get("title"), "discipline": k.get("discipline"), "phenomenon": k.get("phenomenon")}
                     for k in everyday_cands
                 ],
-                "avoid_titles": topic_landscape_brief["all_produced_titles"],
+                "avoid_titles": merged_avoid[:120],
                 "target_flow_prompt_count": flow_quota_n,
             },
             response_model=NextWeekTopicMapOutput,
             handoff_path=AUDITS_DIR / f"agent1_topic_map_{today_wib}.json",
         )
         if topic_map_res.next_week_topic_map:
-            audit.next_week_topic_map = list(topic_map_res.next_week_topic_map)
-            print(f"[agent8->agent1] Agent 1 drafted {len(audit.next_week_topic_map)} topic slots for next week!")
+            seen_probes = list(blocked_probes)
+            fresh_pool = list(everyday_cands)
+            cleaned_slots = []
+            for slot_item in topic_map_res.next_week_topic_map:
+                if is_duplicate_topic(slot_item.planned_topic, seen_probes):
+                    replacement = next(
+                        (
+                            c for c in fresh_pool
+                            if not is_duplicate_topic(f"{c.get('title','')}. {c.get('phenomenon','')}", seen_probes)
+                        ),
+                        None,
+                    )
+                    if replacement:
+                        print(f"[agent8->dedup] Replaced duplicate roadmap slot '{slot_item.planned_topic}' -> '{replacement['title']}'")
+                        slot_item.planned_topic = replacement["title"]
+                        if replacement.get("discipline"):
+                            slot_item.discipline = replacement["discipline"]
+                        slot_item.rationale = f"Fresh everyday {slot_item.discipline} concept: {replacement.get('phenomenon', '')[:80]}"
+                    else:
+                        print(f"[agent8->dedup] Dropped duplicate roadmap slot '{slot_item.planned_topic}' (no fresh bank item left)")
+                        continue
+                seen_probes.append(slot_item.planned_topic)
+                cleaned_slots.append(slot_item)
+            audit.next_week_topic_map = cleaned_slots
+            print(f"[agent8->agent1] Agent 1 drafted {len(audit.next_week_topic_map)} deduplicated topic slots for next week!")
         if topic_map_res.flow_clip_prompts:
             audit.flow_clip_prompts = list(topic_map_res.flow_clip_prompts)[:flow_quota_n]
             print(f"[agent8->agent1] Agent 1 picked {len(audit.flow_clip_prompts)} priority Google AI Flow prompts!")

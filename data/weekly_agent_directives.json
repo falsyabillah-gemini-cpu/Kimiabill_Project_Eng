@@ -22,33 +22,33 @@
       "day_label": "Mon",
       "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "materials",
-      "planned_topic": "Why Non-Stick Surfaces Repel Eggs",
-      "rationale": "Double down on high-performing materials discipline."
+      "discipline": "engineering",
+      "planned_topic": "Why Golf Balls Need Dimples",
+      "rationale": "Fresh everyday engineering hook: Dimples tripping a thin turbulent boundary layer that delays airflow separation and halves"
     },
     {
       "day_label": "Mon",
       "slot_time_wib": "21:00",
       "section": "EVERYDAY_TECH",
       "discipline": "materials",
-      "planned_topic": "How Tempered Glass Resists Hammers",
-      "rationale": "High visual contrast object hook."
+      "planned_topic": "How Kevlar Stops Speeding Bullets",
+      "rationale": "Fresh everyday materials hook: Tightly hydrogen-bonded aramid polymer chains spreading kinetic shock across woven fibrils"
     },
     {
       "day_label": "Tue",
       "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "materials",
-      "planned_topic": "Why Smartphone Glass Bends Safely",
-      "rationale": "Fill viewer requested material science gap."
+      "discipline": "energy",
+      "planned_topic": "Why Superconductors Float Over Magnets",
+      "rationale": "Fresh everyday energy hook: Meissner effect expelling magnetic flux lines and locking quantum vortices inside cooled s"
     },
     {
       "day_label": "Tue",
       "slot_time_wib": "21:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "energy",
-      "planned_topic": "Why High Voltage Lines Hum",
-      "rationale": "Leverage proven energy discipline performance."
+      "discipline": "biotech",
+      "planned_topic": "How Gecko Feet Stick Without Glue",
+      "rationale": "Fresh everyday biotech hook: Millions of nanoscale keratin setae creating cumulative Van der Waals molecular attraction"
     },
     {
       "day_label": "Wed",
@@ -62,17 +62,17 @@
       "day_label": "Wed",
       "slot_time_wib": "21:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "materials",
-      "planned_topic": "Why Plastic Bends Into Crazes",
-      "rationale": "Everyday household polymer physics breakdown."
+      "discipline": "gadgets",
+      "planned_topic": "Why QR Codes Work When Torn",
+      "rationale": "Fresh everyday gadgets hook: Reed-Solomon error correction encoding redundant mathematical parity blocks inside QR squa"
     },
     {
       "day_label": "Thu",
       "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "gadgets",
-      "planned_topic": "Why Dark OLED Pixels Save Power",
-      "rationale": "High household utility gadget topic."
+      "discipline": "biotech",
+      "planned_topic": "Why Onions Attack Your Eyes",
+      "rationale": "Fresh everyday biotech hook: Cut cell enzymes producing volatile syn-propanethial-S-oxide gas that forms mild sulfuric "
     },
     {
       "day_label": "Thu",
@@ -87,40 +87,40 @@
       "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
       "discipline": "biotech",
-      "planned_topic": "How Carbon Filters Trap Odors",
-      "rationale": "Biotech and environmental household science."
+      "planned_topic": "Why Spicy Peppers Feel Hot",
+      "rationale": "Fresh everyday biotech hook: Capsaicin binding TRPV1 thermal ion channels and tricking pain nerves at 43°C threshold"
     },
     {
       "day_label": "Fri",
       "slot_time_wib": "21:00",
       "section": "EVERYDAY_TECH",
       "discipline": "biotech",
-      "planned_topic": "How Face ID Maps Darkness",
-      "rationale": "Infrared sensor everyday tech hook."
+      "planned_topic": "Why Mints Trick Cold Nerves",
+      "rationale": "Fresh everyday biotech hook: Menthol activating TRPM8 ion receptors to send icy nerve signals without lowering temperat"
     },
     {
       "day_label": "Sat",
       "slot_time_wib": "04:00",
       "section": "TECH_RADAR",
-      "discipline": "energy",
-      "planned_topic": "Solid State Battery Safety Breakthroughs",
-      "rationale": "Tech radar weekend directive on solid-state tech."
+      "discipline": "biotech",
+      "planned_topic": "How Glow Sticks Shine Without Heat",
+      "rationale": "Fresh everyday biotech hook: Chemiluminescence oxidizing diphenyl oxalate with peroxide to excite fluorescent dye photo"
     },
     {
       "day_label": "Sat",
       "slot_time_wib": "21:00",
       "section": "TECH_RADAR",
       "discipline": "energy",
-      "planned_topic": "Ultra Fast Charging Physics Explained",
-      "rationale": "Aligns with high-speed energy transfer focus."
+      "planned_topic": "Why Lightning Zigzags In Midair",
+      "rationale": "Fresh everyday energy hook: Stepped leader ionized plasma channels hopping between pocket electric fields before the r"
     },
     {
       "day_label": "Sun",
       "slot_time_wib": "04:00",
       "section": "TECH_RADAR",
-      "discipline": "gadgets",
-      "planned_topic": "Next Generation Micro LED Displays",
-      "rationale": "Weekend tech radar micro-LED directive."
+      "discipline": "energy",
+      "planned_topic": "How Tiny Chips Chill Without Fans",
+      "rationale": "Fresh everyday energy hook: Peltier thermoelectric bismuth-telluride junctions pumping heat from one ceramic plate to "
     },
     {
       "day_label": "Sun",
@@ -187,8 +187,8 @@
     "Refine question hooks to increase immediate viewer curiosity."
   ],
   "agent_3_directives": [
-    "Maintain strict 38-48s pacing for weekdays and 45-55s depth for weekend TECH_RADAR.",
-    "Incorporate distinct mechanistic engines into storyboard scenes to avoid repetition."
+    "Maintain crisp 26-38s high-retention pacing (86-112 spoken words) with pattern-interrupt hooks and loop-ready endings.",
+    "Select distinct Sci-Tech engines from mechanism_bank_catalog across consecutive scenes."
   ],
   "agent_4_animator_directives": [
     "Expand mechanistic visualization beyond magnetic induction by utilizing optical emission and phase thermal presets.",
@@ -258,8 +258,8 @@
     "21:00"
   ],
   "tech_radar_weekend_directives": [
-    "Explore solid-state battery safety innovations and ultra-fast charging physics.",
-    "Analyze next-generation micro-LED displays and silicon photonics chip architecture."
+    "Next-gen quantum dots, photonic sensors & passive radiative cooling materials",
+    "Bio-inspired dry adhesives, grid thermal storage & compact superconductor tech"
   ],
   "audience_requests": [],
   "audience_geo_insights": "International viewership accounts for 79.44% of total non-ID views, led by Canada (900 views), Great Britain (697 views), Netherlands (521 views), the United States (388 views), and Australia (364 views). This confirms that English-language everyday science content successfully resonates with Western Tier-1 geo markets."
