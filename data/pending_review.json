@@ -1036,6 +1036,34 @@
       },
       "created_at": "2026-12-09T21:26:33+07:00",
       "updated_at": "2026-12-11T22:22:11+07:00"
+    },
+    "ep_20261215_092707": {
+      "episode_id": "ep_20261215_092707",
+      "slot": "slot_2100",
+      "topic_title": "Why QR Codes Work When Torn",
+      "topic_slug": "why-qr-codes-work-when-torn",
+      "pillar": "gadgets",
+      "section_tag": "EVERYDAY_TECH",
+      "source_url": "ISO/IEC 18004:2015 Information technology — Automatic identification and data capture techniques — QR Code bar code symbology specification",
+      "youtube_video_id": "ZQOOH949gGI",
+      "youtube_url": "https://youtube.com/shorts/ZQOOH949gGI",
+      "drive_url": "https://drive.google.com/drive/folders/1MFIrQMp_IgYhVz-ohS7yhLaOLEBMv2yV",
+      "video_artifact_ref": "49446748413:studio-episode-49446748413",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261215_092707/FINAL_why-qr-codes-work-when-torn_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261215_092707/THUMBNAIL_why-qr-codes-work-when-torn_9x16.jpg",
+      "footage_tier_summary": "tier_2_photo_ken_burns=2, tier_1_video=3",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.5/10 (Vis 9.5, Sub 9.8, Aud 9.5)",
+      "pinned_comment": "Team Paper Menu or QR Code Menu? Comment PAPER or QR! 👇 What everyday tech should we decode next?",
+      "duration_sec": 31.6,
+      "target_publish_iso": "2026-12-15T21:00:00+07:00",
+      "telegram_message_id": 429,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-15T09:33:59+07:00",
+      "updated_at": "2026-12-15T09:34:04+07:00"
     }
   }
 }
