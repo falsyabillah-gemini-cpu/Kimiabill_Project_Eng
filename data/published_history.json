@@ -594,5 +594,23 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261215_220649_r1t3",
+    "published_at_wib": "2026-12-15T22:50:48+07:00",
+    "title": "Why Airbags Don't Use Air",
+    "discipline": "engineering",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/R0Ze9fNrGbw",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1RtSinpwJRMO6-wm-J0SfD3pb-Tc1mjyW",
+    "qa_score": null,
+    "duration_sec": 25.2,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
