@@ -226,8 +226,14 @@ def _norm_topic_key(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
 
 
-def get_blocked_topic_sets(base_dir: Path) -> tuple[list[str], set[str], set[str]]:
-    """Collect all previously published, produced, or permanently rejected titles & slugs."""
+def get_blocked_topic_sets(
+    base_dir: Path,
+    *,
+    include_backup_queue: bool = True,
+) -> tuple[list[str], set[str], set[str]]:
+    """Collect all previously published, produced, pending, or permanently rejected titles & slugs."""
+    import json
+
     titles: list[str] = []
     titles_lower: set[str] = set()
     slugs: set[str] = set()
@@ -242,13 +248,22 @@ def get_blocked_topic_sets(base_dir: Path) -> tuple[list[str], set[str], set[str
             slugs.add(s.strip().lower())
 
     memory = StudioMemory(base_dir)
-    for p in memory.list_past_topics(limit=120):
+    for p in memory.list_past_topics(limit=300):
         _add(p.get("title", ""), p.get("slug", ""))
+
+    try:
+        for row in memory.get_all_episode_analytics():
+            pub = str(row.get("published_at_wib") or "")
+            if pub.startswith("2026-03"):
+                continue
+            _add(str(row.get("title") or ""), "")
+    except Exception:
+        pass
 
     hist_p = base_dir / "data" / "published_history.json"
     if hist_p.exists():
         try:
-            for row in __import__("json").loads(hist_p.read_text(encoding="utf-8")):
+            for row in json.loads(hist_p.read_text(encoding="utf-8")):
                 if isinstance(row, dict):
                     _add(row.get("title", ""), row.get("episode_slug", ""))
         except Exception:
@@ -257,7 +272,7 @@ def get_blocked_topic_sets(base_dir: Path) -> tuple[list[str], set[str], set[str
     rej_p = base_dir / "data" / "rejected_topics.json"
     if rej_p.exists():
         try:
-            for row in __import__("json").loads(rej_p.read_text(encoding="utf-8")):
+            for row in json.loads(rej_p.read_text(encoding="utf-8")):
                 if isinstance(row, dict):
                     _add(row.get("title", ""), row.get("slug", ""))
                 elif isinstance(row, str):
@@ -265,16 +280,63 @@ def get_blocked_topic_sets(base_dir: Path) -> tuple[list[str], set[str], set[str
         except Exception:
             pass
 
-    bak_p = base_dir / "data" / "backup_queue.json"
-    if bak_p.exists():
+    pr_p = base_dir / "data" / "pending_review.json"
+    if pr_p.exists():
         try:
-            for row in __import__("json").loads(bak_p.read_text(encoding="utf-8")):
-                if isinstance(row, dict):
+            eps = (json.loads(pr_p.read_text(encoding="utf-8")) or {}).get("episodes") or {}
+            for row in eps.values():
+                if isinstance(row, dict) and row.get("status") in (
+                    "awaiting_review",
+                    "approved",
+                    "approved_by_ai",
+                    "rejected",
+                    "saved_as_backup",
+                ):
                     _add(row.get("topic_title", "") or row.get("title", ""), row.get("topic_slug", ""))
         except Exception:
             pass
 
+    if include_backup_queue:
+        bak_p = base_dir / "data" / "backup_queue.json"
+        if bak_p.exists():
+            try:
+                for row in json.loads(bak_p.read_text(encoding="utf-8")):
+                    if isinstance(row, dict):
+                        _add(row.get("topic_title", "") or row.get("title", ""), row.get("topic_slug", ""))
+            except Exception:
+                pass
+
     return titles, titles_lower, slugs
+
+
+def get_blocked_concept_texts(
+    base_dir: Path,
+    *,
+    include_backup_queue: bool = True,
+) -> list[str]:
+    """Return rich probe strings (titles + phenomena + humanized slugs) for concept-level dedup."""
+    titles, _, slugs = get_blocked_topic_sets(base_dir, include_backup_queue=include_backup_queue)
+    probes: list[str] = list(titles)
+    seen = {_norm_topic_key(t) for t in probes if t}
+
+    def _add_probe(txt: str) -> None:
+        clean = " ".join((txt or "").strip().split())
+        nk = _norm_topic_key(clean)
+        if clean and nk and nk not in seen:
+            probes.append(clean)
+            seen.add(nk)
+
+    try:
+        memory = StudioMemory(base_dir)
+        for p in memory.list_past_topics(limit=300):
+            _add_probe(str(p.get("phenomenon") or ""))
+    except Exception:
+        pass
+
+    for s in slugs:
+        _add_probe(s.replace("-", " ").replace("_", " "))
+
+    return probes
 
 
 def add_rejected_topic(base_dir: Path, title: str, slug: str = "", reason: str = "") -> None:
@@ -316,19 +378,20 @@ def build_agent1_input_brief(
 
     memory = StudioMemory(base_dir)
     blocked_titles, blocked_norm, blocked_slugs = get_blocked_topic_sets(base_dir)
+    blocked_probes = get_blocked_concept_texts(base_dir)
 
     raw_viral = fetch_viral_scitech_candidates(lookback_hours=lookback_hours, max_items=12)
     viral_filtered = [
         v for v in raw_viral
         if _norm_topic_key(v["title"]) not in blocked_norm
-        and not is_duplicate_topic(v["title"], blocked_titles)
+        and not is_duplicate_topic(f"{v['title']}. {v.get('summary', '')}", blocked_probes)
     ]
 
-    raw_fallback = memory.get_balanced_unused_ideas(count=15)
+    raw_fallback = memory.get_balanced_unused_ideas(count=20)
     fallback_ideas = [
         fb for fb in raw_fallback
         if _norm_topic_key(fb.get("title", "")) not in blocked_norm
-        and not is_duplicate_topic(fb.get("title", ""), blocked_titles)
+        and not is_duplicate_topic(f"{fb.get('title', '')}. {fb.get('phenomenon', '')}", blocked_probes)
     ][:5]
     discipline_balance = memory.discipline_counts()
 

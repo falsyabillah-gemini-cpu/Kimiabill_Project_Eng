@@ -45,7 +45,11 @@ from src.tools.qa_gate import lint_agent3_storyboard, run_gate0_checks
 from src.tools.remotion_renderer import is_remotion_available, render_remotion_hybrid_science_video
 from src.tools.social_publisher import publish_to_all_platforms
 from src.tools.thumbnail_maker import generate_cover_thumbnail
-from src.tools.trend_scout import build_agent1_input_brief, get_blocked_topic_sets
+from src.tools.trend_scout import (
+    build_agent1_input_brief,
+    get_blocked_concept_texts,
+    get_blocked_topic_sets,
+)
 from src.tools.topic_dedup import candidate_text, is_duplicate_topic
 from src.tools.tts_engine import generate_episode_voiceover
 
@@ -373,6 +377,7 @@ def run_agent_1_to_3(
     mechanism_catalog = format_mechanism_catalog_for_agent3()
     radar_dir = weekly_dir.get("tech_radar_weekend_directives", []) if is_radar else []
     slot_map_hint: list[str] = []
+    blocked_probes_all = get_blocked_concept_texts(BASE_DIR)
     try:
         day_abbr = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][datetime.now(WIB).weekday()]
         t_pub = os.environ.get("TARGET_PUBLISH_TIME_WIB", "").strip()
@@ -380,10 +385,12 @@ def run_agent_1_to_3(
         slot_time = t_pub if t_pub in slots else (slots[0] if datetime.now(WIB).hour < 12 else slots[1])
         for row in weekly_dir.get("next_week_topic_map") or []:
             if str(row.get("day_label", "")).lower().startswith(day_abbr.lower()) and str(row.get("slot_time_wib", "")) == slot_time:
-                slot_map_hint.append(
-                    f"AGENT 8 TOPIC ROADMAP FOR THIS SLOT ({day_abbr} {slot_time} WIB / {row.get('section', '')}): "
-                    f"Prioritize '{row.get('planned_topic')}' (pillar={row.get('discipline')}; rationale={row.get('rationale')})."
-                )
+                planned = str(row.get("planned_topic") or "")
+                if planned and not is_duplicate_topic(planned, blocked_probes_all):
+                    slot_map_hint.append(
+                        f"AGENT 8 TOPIC ROADMAP FOR THIS SLOT ({day_abbr} {slot_time} WIB / {row.get('section', '')}): "
+                        f"Prioritize '{planned}' (pillar={row.get('discipline')}; rationale={row.get('rationale')})."
+                    )
                 break
     except Exception:
         slot_map_hint = []
@@ -412,8 +419,9 @@ def run_agent_1_to_3(
         else ""
     )
 
-    blocked_titles, _, _ = get_blocked_topic_sets(BASE_DIR)
+    blocked_titles, _, blocked_slugs = get_blocked_topic_sets(BASE_DIR)
     merged_avoid = list(dict.fromkeys([*(avoid_titles or []), *blocked_titles]))
+    recent_probes = list(dict.fromkeys([*(avoid_titles or []), *blocked_probes_all]))
 
     # Agent 1: Ideation (5 everyday sci-tech ideas + 0-3s hook)
     a1_cfg = agents_cfg["agents"]["agent_1_ideation"]
@@ -426,9 +434,13 @@ def run_agent_1_to_3(
             "video candidates across our 5 pillars: gadgets, engineering, materials, energy, biotech.\n"
             f"{req_a1_note}{radar_instruction}"
             "Follow `trend_brief.global_viral_style_benchmarks` (Veritasium, Cleo Abram, Zack D. Films, Branch Education, MKBHD Shorts):\n"
+            "- PROVEN VIRAL ARCHETYPES (prioritize these over generic trivia):\n"
+            "  1) Counterintuitive Everyday Paradox ('Wait, if Teflon is non-stick, why does it stick to the pan?')\n"
+            "  2) Personal Stakes / Hidden Limit ('Why fast charging secretly stops at 80%')\n"
+            "  3) Surprising Mechanism Inside Daily Objects ('Why EV charging cables pump liquid coolant')\n"
             "- ZERO-SPOILER PUNCHY TITLE: Title MUST be **3 to 6 English words**, creating a sharp curiosity gap "
-            "(e.g., 'How Dead Phones Still Pay', 'Why Fast Charging Hits A Wall', 'Why Nothing Sticks To Teflon') — "
-            "NEVER spoil the answer inside the title or write dry textbook headlines!\n"
+            "(e.g., 'Why Airplane Windows Have Holes', 'Why Golf Balls Need Dimples', 'How Gecko Feet Stick Dry') — "
+            "NEVER spoil the answer inside the title and NEVER write dry textbook headlines ('Breakthroughs', 'Architecture', 'Future of...', 'Secret Behind...')!\n"
             "PRIORITY 1: When `viral_candidates` has fresh everyday-relatable tech/science news, adapt them (`source_mode: 'viral_trend'`).\n"
             "PRIORITY 2 (Fallback): Select and sharpen unused ideas from `idea_bank_fallback_candidates` (`source_mode: 'idea_bank'`).\n"
             "Every candidate must be visualizable with REAL, concrete, family-safe everyday/tech/lab footage (never full animation), "
@@ -442,7 +454,7 @@ def run_agent_1_to_3(
             "topic_hint": topic_hint,
             "requested_by": requested_by,
             "request_comment": request_source_comment,
-            "avoid_titles": merged_avoid[:80],
+            "avoid_titles": merged_avoid[:120],
             "weekly_growth_directives": owner_a1 + weekly_dir.get("agent_1_directives", []) + radar_dir + slot_map_hint,
         },
         response_model=Agent1Output,
@@ -463,10 +475,10 @@ def run_agent_1_to_3(
         model=a2_cfg.get("model", a2_cfg["recommended_prod_model"]),
         system_prompt=(
             f"You are Agent 2 (Global Shorts Hook & Editorial Auditor) for {brand_name}. Score all candidates strictly on:\n"
-            "(1) EVERYDAY RELATABILITY FOR GLOBAL AUDIENCES: Will someone scrolling Shorts in the US/UK/worldwide immediately recognize "
-            "this object or daily tech annoyance ('Wait, I use that every day—how DOES that work?')?\n"
-            "(2) ZERO-SPOILER 3-6 WORD TITLE & 0-3s CURIOSITY HOOK: Penalize titles that give away the mechanism! "
-            "Reward mystery titles and hooks that open with a bold bet, contrast, or everyday puzzle "
+            "(1) 1.5-SECOND SCROLL-STOP POWER & EVERYDAY RELATABILITY: Does this feature an object or frustration a US/UK/global "
+            "viewer touches daily PLUS a counterintuitive paradox or personal stakes ('Wait, why DOES that happen?!')? Penalize dry trivia!\n"
+            "(2) ZERO-SPOILER 3-6 WORD TITLE & 0-3s CURIOSITY HOOK: Penalize titles that give away the mechanism or sound like textbooks! "
+            "Reward mystery titles and hooks that open with a bold bet, contradiction, or everyday puzzle "
             "(ZERO slow greetings, ZERO 'Have you ever wondered...' clichés, ZERO dictionary definitions).\n"
             "(3) CONCRETE VISUAL CONTRAST & NO DUPLICATES: Reject any candidate that overlaps `avoid_titles`.\n"
             "Pick the #1 winner and give max 4 sharp improvement notes (rewriting title to <=6 spoiler-free English words if needed). "
@@ -474,7 +486,7 @@ def run_agent_1_to_3(
         ),
         user_payload={
             "candidates": [c.model_dump() for c in state.agent1.candidates],
-            "avoid_titles": merged_avoid[:80],
+            "avoid_titles": merged_avoid[:120],
             "requested_by": requested_by,
             "topic_hint": topic_hint,
             "weekly_growth_directives": owner_a2 + weekly_dir.get("agent_2_directives", []) + radar_dir,
@@ -492,9 +504,8 @@ def run_agent_1_to_3(
         state.agent1.candidates[0],
     )
     # Deterministic concept-level duplicate guard (LLMs miss reworded repeats of the same phenomenon).
-    recent_titles = blocked_titles[:120]
-    if is_duplicate_topic(candidate_text(winner), recent_titles):
-        fresh = [c for c in state.agent1.candidates if not is_duplicate_topic(candidate_text(c), recent_titles)]
+    if is_duplicate_topic(candidate_text(winner), recent_probes):
+        fresh = [c for c in state.agent1.candidates if not is_duplicate_topic(candidate_text(c), recent_probes)]
         if fresh:
             best = max(
                 fresh,
@@ -513,24 +524,24 @@ def run_agent_1_to_3(
     spoken_brand = get_brand_spoken_name()
     youtube_cta = get_youtube_cta()
     radar_a3_note = (
-        "WEEKEND 'TECH RADAR' EPISODE (~34-46s TOTAL): Do NOT open with 'Welcome to Tech Radar'! "
-        "Open scene_1 (0-3s) IMMEDIATELY with an everyday pain point or bold prediction, weave in the new breakthrough "
+        "WEEKEND 'TECH RADAR' EPISODE (~30-38s TOTAL): Do NOT open with 'Welcome to Tech Radar'! "
+        "Open scene_1 (0-2.5s) IMMEDIATELY with an everyday pain point or bold prediction, weave in the new breakthrough "
         "naturally in scene 2-3 (naming the university/lab/company & mechanism), and end cleanly right after the aha moment. "
         "In `references`, cite verifiable journal/institution sources. "
         if is_radar
-        else "WEEKDAY 'EVERYDAY TECH' EPISODE (~30-44s TOTAL): Keep every line grounded in real devices/homes/streets people touch daily, "
+        else "WEEKDAY 'EVERYDAY TECH' EPISODE (~28-36s TOTAL): Keep every line grounded in real devices/homes/streets people touch daily, "
         "and end crisply right after the 'aha!' payoff (zero slow outro). "
     )
     custom_dur = owner_ro.get("target_duration_sec")
     if isinstance(custom_dur, list) and len(custom_dur) == 2:
-        lo_d, hi_d = max(28, int(custom_dur[0])), min(46, int(custom_dur[1]))
-        lo_w, hi_w = int(lo_d * 2.85), int(hi_d * 2.95)
-        duration_rule = f"~{lo_d}-{hi_d}s spoken (~{lo_w}-{hi_w} English words across 5-6 tight scenes)"
+        lo_d, hi_d = max(26, int(custom_dur[0])), min(46, int(custom_dur[1]))
+        lo_w, hi_w = max(82, int(lo_d * 2.85)), int(hi_d * 2.95)
+        duration_rule = f"~{lo_d}-{hi_d}s spoken ({lo_w}-{hi_w} English words across 5-6 tight scenes; NEVER below 80 words)"
     else:
         duration_rule = (
-            "~34-46s spoken (~95-125 English words across 5-6 tight scenes, ~17-22 words per scene)"
+            "~30-38s spoken (90-112 English words across 5-6 tight scenes, ~17-21 words per scene; NEVER below 80 words)"
             if is_radar
-            else "~30-44s spoken (~88-118 English words across 5-6 tight scenes, ~16-21 words per scene)"
+            else "~28-36s spoken (86-106 English words across 5-6 tight scenes, ~17-20 words per scene; NEVER below 80 words)"
         )
     spoken_requester = requested_by.lstrip("@") if requested_by else ""
     req_a3_note = (
@@ -552,11 +563,11 @@ def run_agent_1_to_3(
         f"- In spoken `narration`, ALWAYS write '{spoken_brand}' (ZERO underscores, ZERO '@' symbols!). Never use 'Follow' on YouTube.\n"
         "- TITLE RULE: `title` MUST be 3 to 6 punchy English words WITHOUT spoiling the answer!\n"
         f"{req_a3_note}{radar_a3_note}"
-        "SHORTS RETENTION STRUCTURE (STRICT 30-46s TARGET):\n"
-        "- Scene 1 (0-3s Hook — ZERO GREETING, ZERO SPOILER): Start directly with a surprising contrast, everyday frustration, "
+        "SHORTS RETENTION STRUCTURE (STRICT 26-38s HIGH-RETENTION TARGET):\n"
+        "- Scene 1 (0-2.5s Pattern-Interrupt Hook — ZERO GREETING, ZERO SPOILER): Start directly with an impossible paradox, personal stakes, "
         "or a 1-second visual bet ('Wait—how does a dead phone still pay at checkout?'). NEVER start with 'Hey guys' or 'Have you ever wondered'.\n"
-        "- Middle scenes (Reveal -> Hidden Mechanism -> Twist): Crisp re-hook ('Here is the weird twist...') explaining the real mechanism.\n"
-        f"- Final scene (Payoff — ZERO DEAD-AIR OUTRO): End cleanly RIGHT after the aha moment! Never say 'Thank you for watching'. "
+        "- Middle scenes (Reveal -> Re-Hook -> Hidden Mechanism): Include a sharp mid-video re-hook around scene 3 ('Here is the weird twist—' / 'Except there is a catch:') so viewers never swipe away mid-explanation.\n"
+        f"- Final scene (Fast Payoff & Loop-Ready Ending — ZERO DEAD-AIR OUTRO): End cleanly RIGHT after the aha twist! Never say 'Thank you for watching'. "
         f"If adding a quick <=1.5s CTA, say '{youtube_cta}' + optional 1-word poll.\n"
         "VISUAL SHOT QUERY RULES (3-TIER WATERFALL):\n"
         "- Every scene's `visual_query` MUST be a concrete 2 to 4 word English phrase naming a real filmable physical object/action "
@@ -643,6 +654,13 @@ def run_agent_1_to_3(
 
         print(f"[pipeline] Storyboard QA gate pass {a3_pass + 1} flagged {len(all_errs)} issue(s): {all_errs}")
         if a3_pass == 0:
+            if any("script too short" in e for e in lint_errs):
+                total_w = sum(len((sc.narration or "").split()) for sc in cand_a3.scenes)
+                all_errs.insert(
+                    0,
+                    f"CRITICAL WORD COUNT FIX: Previous draft had only {total_w} spoken words! "
+                    f"You MUST write 88 to 108 total English spoken words across 5-6 scenes (~17-21 words per scene) so TTS reaches 28-36s.",
+                )
             fix_feedback = all_errs
             continue
         if lint_errs:
@@ -650,9 +668,11 @@ def run_agent_1_to_3(
         state.agent3 = cand_a3
 
     assert state.agent3 is not None
-    if is_duplicate_topic(state.agent3.topic_title, recent_titles):
+    a3_slug_norm = (state.agent3.episode_slug or "").strip().lower()
+    a3_probe = f"{state.agent3.title} {a3_slug_norm.replace('-', ' ').replace('_', ' ')}".strip()
+    if (a3_slug_norm and a3_slug_norm in blocked_slugs) or is_duplicate_topic(a3_probe, recent_probes):
         raise RuntimeError(
-            f"Agent 3 topic_title '{state.agent3.topic_title}' repeats a past concept; retry for fresh ideas."
+            f"Agent 3 title '{state.agent3.title}' (slug='{a3_slug_norm}') repeats a past concept; retry for fresh ideas."
         )
     if requested_by and not state.agent3.requested_by:
         state.agent3.requested_by = requested_by
@@ -1020,11 +1040,23 @@ def run_upload(
     memory = StudioMemory(BASE_DIR)
     last_score = state.agent5_history[-1].overall_score if state.agent5_history else None
     if state.agent3:
+        winner_cand = (
+            next((c for c in state.agent1.candidates if c.id == state.agent2.winner_id), None)
+            if state.agent1 and state.agent2
+            else None
+        )
+        winner_phenom = winner_cand.phenomenon if winner_cand else state.agent3.title
+        winner_disc = (
+            state.render_plan.discipline
+            if state.render_plan
+            else (winner_cand.discipline if winner_cand else "gadgets")
+        )
         memory.record_episode(
             episode_id=episode_id,
             slug=state.agent3.episode_slug,
             title=state.agent3.title,
-            phenomenon=state.agent3.title,
+            phenomenon=winner_phenom,
+            discipline=winner_disc,
             status="uploaded" if yt_privacy == "public" else "awaiting_review",
             final_score=last_score,
             gdrive_url=url,
@@ -1098,6 +1130,9 @@ def prepare_episode_thumbnail(episode_id: str) -> EpisodeState:
             pc.pinned_comment = pc.pinned_comment.replace("@bill_explains", brand_handle)
             if "follow " in pc.caption.lower() and "subscribe" not in pc.caption.lower():
                 pc.caption = f"{pc.caption.rstrip()}\n\n{get_youtube_cta()} ({brand_handle})"
+            low_tags = {t.lower().lstrip("#") for t in (pc.hashtags or [])}
+            if "shorts" not in low_tags:
+                pc.hashtags = ["#Shorts", *(pc.hashtags or [])][:8]
 
     thumb_path = paths["ep_dir"] / f"THUMBNAIL_{state.agent3.episode_slug}_9x16.jpg"
     if not pkg.thumbnail_path or not Path(pkg.thumbnail_path).exists():
