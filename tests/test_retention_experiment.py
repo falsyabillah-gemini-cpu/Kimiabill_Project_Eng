@@ -118,3 +118,17 @@ class TestRetentionExperimentAndHookRules(unittest.TestCase):
             self.assertEqual(calls, ["en-US-AndrewNeural", "en-US-AndrewNeural", "en-US-GuyNeural"])
             self.assertEqual(len(evs), 1)
             self.assertGreater(out_mp3.stat().st_size, 512)
+
+    def test_email_notifications_disabled_by_default(self) -> None:
+        import src.providers as prov
+
+        prov._HYDROGEN_ALERT_SENT = False
+        with (
+            patch.dict("os.environ", {"GDRIVE_WEBHOOK_URL": "https://example.com/hook", "NOTIFY_EMAIL_ALSO": "false"}, clear=False),
+            patch("src.tools.telegram_notify.telegram_enabled", return_value=True),
+            patch("src.tools.telegram_notify.send_telegram_message") as m_tg,
+            patch("src.providers.requests.post") as m_post,
+        ):
+            prov._notify_hydrogen_alert(402, "quota")
+            m_tg.assert_called_once()
+            m_post.assert_not_called()

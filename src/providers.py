@@ -87,11 +87,29 @@ _DISCOVERED_MODELS_CACHE: tuple[float, list[str]] | None = None
 
 
 def _notify_hydrogen_alert(status_code: int, detail: str) -> None:
-    """Send a one-time-per-run email alert ONLY if gemini-4-hydrogen requires billing/paid access (402/403)."""
+    """Send a one-time-per-run Telegram alert if gemini-4-hydrogen requires billing/paid access (402/403)."""
     global _HYDROGEN_ALERT_SENT
     if _HYDROGEN_ALERT_SENT:
         return
     _HYDROGEN_ALERT_SENT = True
+    msg = (
+        "⚠️ STATUS MODEL GEMINI 4 HYDROGEN\n\n"
+        f"Model 'gemini-4-hydrogen' mengembalikan HTTP {status_code} pada GEMINI_API_KEY Anda. "
+        "Sistem otomatis beralih ke Gemini Flash gratis tertinggi ('gemini-3.8-flash' -> fallback berjenjang).\n"
+        f"Detail teknis: {detail}"
+    )
+    try:
+        from src.tools.telegram_notify import send_telegram_message, telegram_enabled
+
+        if telegram_enabled():
+            send_telegram_message(msg)
+            print("[providers] Notifikasi status Gemini 4 Hydrogen terkirim ke Telegram")
+    except Exception as exc:
+        print(f"[providers] Gagal kirim notifikasi Telegram alert Hydrogen: {exc}")
+
+    if os.environ.get("NOTIFY_EMAIL_ALSO", "false").strip().lower() != "true":
+        return
+
     raw_url = os.environ.get("GDRIVE_WEBHOOK_URL", "").strip()
     if not raw_url:
         return
@@ -101,18 +119,6 @@ def _notify_hydrogen_alert(status_code: int, detail: str) -> None:
         webhook_url = _normalize_webhook_url(raw_url)
         token = os.environ.get("GDRIVE_WEBHOOK_TOKEN", "").strip()
         notify_to = os.environ.get("NOTIFY_EMAIL_TO", "researchfalsyabillah@gmail.com").strip()
-        msg = (
-            "PEMBERITAHUAN PENTING — STATUS MODEL GEMINI 4 HYDROGEN\n\n"
-            f"Model 'gemini-4-hydrogen' mengembalikan HTTP {status_code} pada GEMINI_API_KEY Anda.\n"
-            "Kemungkinan penyebab: Gemini 4 Hydrogen kini memerlukan billing / akses terbatas.\n\n"
-            "Tindakan Otomatis Sistem:\n"
-            "- Sistem OTOMATIS beralih ke model Gemini Flash gratis tertinggi ('gemini-3.8-flash' -> fallback berjenjang) "
-            "agar produksi video tetap berjalan normal.\n\n"
-            "Keputusan Selanjutnya untuk Anda:\n"
-            "1. Tidak perlu apa-apa — tetap pakai Gemini Flash tertinggi yang gratis, ATAU\n"
-            "2. Aktifkan billing di Google AI Studio jika ingin kembali memakai gemini-4-hydrogen.\n\n"
-            f"Detail teknis: {detail}"
-        )
         requests.post(
             webhook_url,
             json={
