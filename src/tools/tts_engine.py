@@ -289,24 +289,51 @@ async def _synth_one_scene_edge(
     voice: str,
     rate: str,
     pitch: str,
+    max_attempts: int = 5,
 ) -> list[tuple[float, float, str]]:
-    communicate = edge_tts.Communicate(
-        text=tts_text,
-        voice=voice,
-        rate=rate,
-        pitch=pitch,
-        boundary="WordBoundary",
-    )
-    word_events: list[tuple[float, float, str]] = []
-    with open(out_mp3, "wb") as fh:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                fh.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                start_s = chunk["offset"] / 10_000_000.0
-                dur_s = chunk["duration"] / 10_000_000.0
-                word_events.append((start_s, start_s + dur_s, chunk["text"]))
-    return word_events
+    """Synthesize a single scene with exponential backoff on Edge-TTS 1006 errors."""
+    voices_to_try = [voice]
+    for alt in ("en-US-GuyNeural", "en-US-BrianNeural"):
+        if alt != voice:
+            voices_to_try.append(alt)
+
+    last_exc: Exception | None = None
+    for v_idx, active_voice in enumerate(voices_to_try):
+        attempts_for_voice = max_attempts if v_idx == 0 else 2
+        for attempt in range(attempts_for_voice):
+            try:
+                communicate = edge_tts.Communicate(
+                    text=tts_text,
+                    voice=active_voice,
+                    rate=rate,
+                    pitch=pitch,
+                    boundary="WordBoundary",
+                )
+                word_events: list[tuple[float, float, str]] = []
+                with open(out_mp3, "wb") as fh:
+                    async for chunk in communicate.stream():
+                        if chunk["type"] == "audio":
+                            fh.write(chunk["data"])
+                        elif chunk["type"] == "WordBoundary":
+                            start_s = chunk["offset"] / 10_000_000.0
+                            dur_s = chunk["duration"] / 10_000_000.0
+                            word_events.append((start_s, start_s + dur_s, chunk["text"]))
+                if out_mp3.exists() and out_mp3.stat().st_size > 512:
+                    return word_events
+                raise RuntimeError(f"Empty Edge-TTS output file for {out_mp3.name}")
+            except Exception as exc:
+                last_exc = exc
+                if attempt < attempts_for_voice - 1:
+                    backoff = min(16.0, float(2 ** attempt))
+                    print(
+                        f"[tts] Edge-TTS ({active_voice}) attempt {attempt + 1}/{attempts_for_voice} failed ({exc}); "
+                        f"retrying in {backoff:.0f}s..."
+                    )
+                    await asyncio.sleep(backoff)
+        if v_idx < len(voices_to_try) - 1:
+            print(f"[tts] Edge-TTS ({active_voice}) unavailable after retries; failing over to '{voices_to_try[v_idx + 1]}'")
+
+    raise RuntimeError(f"Edge-TTS failed across voices after retries: {last_exc}")
 
 
 def _synthesize_all_scenes(

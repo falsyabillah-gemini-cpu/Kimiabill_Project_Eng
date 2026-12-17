@@ -88,9 +88,9 @@ export const KaraokeCaptions: React.FC<Props> = ({
     <div
       style={{
         position: "absolute",
-        left: 72,
-        right: 72,
-        bottom: 350,
+        left: 64,
+        right: 148,
+        bottom: 460,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -103,10 +103,10 @@ export const KaraokeCaptions: React.FC<Props> = ({
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
-          gap: "10px 20px",
+          gap: "10px 18px",
           background: "rgba(6, 11, 22, 0.56)",
           borderRadius: 22,
-          padding: "12px 26px",
+          padding: "12px 24px",
           boxShadow: "0 10px 28px rgba(0,0,0,0.45)",
         }}
       >

@@ -13,9 +13,85 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+from datetime import datetime
 from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
+
+import yaml
 
 from src.state import Agent3Output, Gate0CheckResult
+
+WIB = ZoneInfo("Asia/Jakarta")
+_BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+SLOW_OPENER_RE = re.compile(
+    r"^\s*(?:"
+    r"hey(?:\s+guys|\s+everyone|\s+there|\s+friends)?\b|"
+    r"hello(?:\s+guys|\s+everyone|\s+there|\s+friends)?\b|"
+    r"hi(?:\s+guys|\s+everyone|\s+there)?\b|"
+    r"welcome\s+(?:back|to)\b|"
+    r"good\s+(?:morning|afternoon|evening)\b|"
+    r"have\s+you\s+ever\s+wondered\b|"
+    r"did\s+you\s+know(?:\s+that)?\b|"
+    r"in\s+(?:today'?s|this)\s+video\b|"
+    r"today\s+(?:we(?:'re|\s+are)|i(?:'m|\s+am))\b|"
+    r"let(?:'s|\s+us)\s+(?:talk|explore|look)\s+(?:about|at)\b"
+    r")",
+    flags=re.IGNORECASE,
+)
+
+
+def get_shorts_duration_profile(
+    brand: dict[str, Any] | None = None,
+    now_wib: datetime | None = None,
+) -> dict[str, Any]:
+    """Return active Shorts duration/word-count targets (supports time-bounded 7-day retention experiment)."""
+    if brand is None:
+        cfg_p = _BASE_DIR / "config" / "brand.yaml"
+        brand = yaml.safe_load(cfg_p.read_text(encoding="utf-8")) if cfg_p.exists() else {}
+    video_cfg = (brand or {}).get("video", {}) or {}
+    base_dur = list(video_cfg.get("target_duration_sec") or [26, 38])
+    base_words = list(video_cfg.get("target_words_shorts") or [80, 108])
+    base_max = float(video_cfg.get("max_duration_sec_shorts") or 44.0)
+
+    exp = video_cfg.get("shorts_experiment") or {}
+    active = False
+    start_s = str(exp.get("start_date_wib") or "").strip()
+    end_s = str(exp.get("end_date_wib") or "").strip()
+    if exp.get("enabled") and start_s and end_s:
+        cur = now_wib or datetime.now(WIB)
+        today_s = cur.strftime("%Y-%m-%d")
+        active = start_s <= today_s <= end_s
+
+    if active:
+        t_dur = list(exp.get("target_duration_sec") or [18, 25])
+        t_words = list(exp.get("target_words_shorts") or [48, 68])
+        return {
+            "is_experiment_active": True,
+            "start_date_wib": start_s,
+            "end_date_wib": end_s,
+            "target_duration_sec": [int(t_dur[0]), int(t_dur[1])],
+            "target_words_shorts": [int(t_words[0]), int(t_words[1])],
+            "min_words_shorts": int(exp.get("min_words_shorts") or 40),
+            "max_words_shorts": int(exp.get("max_words_shorts") or 78),
+            "min_duration_sec": float(exp.get("min_duration_sec") or 16.0),
+            "max_duration_sec": float(exp.get("max_duration_sec") or 28.0),
+            "tts_min_safe_duration_sec": float(exp.get("tts_min_safe_duration_sec") or 17.5),
+        }
+
+    return {
+        "is_experiment_active": False,
+        "start_date_wib": None,
+        "end_date_wib": None,
+        "target_duration_sec": [int(base_dur[0]), int(base_dur[1])],
+        "target_words_shorts": [int(base_words[0]), int(base_words[1])],
+        "min_words_shorts": 70,
+        "max_words_shorts": 120,
+        "min_duration_sec": 20.0,
+        "max_duration_sec": base_max,
+        "tts_min_safe_duration_sec": 24.0,
+    }
 
 FORBIDDEN_INDONESIAN_TOKENS: tuple[str, ...] = (
     "SIMULASI",
@@ -83,9 +159,16 @@ ENGINE_DOMAIN_RULES: dict[str, str] = {
 }
 
 
-def lint_agent3_storyboard(agent3: Agent3Output) -> list[str]:
+def lint_agent3_storyboard(
+    agent3: Agent3Output,
+    *,
+    min_words: int | None = None,
+    max_words: int | None = None,
+) -> list[str]:
     """Return a list of deterministic lint errors; empty list means storyboard is clean."""
     errors: list[str] = []
+    prof = get_shorts_duration_profile()
+    eff_min_words = int(min_words) if min_words is not None else int(prof["min_words_shorts"])
 
     def _scan_text(field_name: str, text: str | None) -> None:
         raw = (text or "").strip()
@@ -112,6 +195,11 @@ def lint_agent3_storyboard(agent3: Agent3Output) -> list[str]:
     for idx, sc in enumerate(agent3.scenes):
         _scan_text(f"{sc.scene_id}.narration", sc.narration)
         _scan_text(f"{sc.scene_id}.overlay_badge", sc.overlay_badge)
+        if idx == 0 and SLOW_OPENER_RE.search(sc.narration or ""):
+            errors.append(
+                f"{sc.scene_id}.narration: forbidden slow greeting/cliche opener ('Hey guys'/'Have you ever wondered'/'Did you know'). "
+                "Open 0-3s directly with a concrete paradox, stake, or mystery!"
+            )
         if re.search(r"\bfollow\s+(?:@?bill|us|me|for\s+more)\b", sc.narration or "", flags=re.IGNORECASE):
             errors.append(f"{sc.scene_id}.narration: uses 'Follow' instead of YouTube 'Subscribe' CTA")
         if re.search(r"bill_explains", sc.narration or "", flags=re.IGNORECASE):
@@ -150,9 +238,15 @@ def lint_agent3_storyboard(agent3: Agent3Output) -> list[str]:
                 errors.append(f"{sc.scene_id}.narration: remove slow 'thank you for watching' dead-air outro")
 
     total_words = sum(len((sc.narration or "").split()) for sc in agent3.scenes)
-    if total_words < 70:
+    t_w = prof["target_words_shorts"]
+    t_d = prof["target_duration_sec"]
+    if total_words < eff_min_words:
         errors.append(
-            f"script too short ({total_words} words; must be 85-120 spoken English words across scenes so TTS hits >=25s cleanly)"
+            f"script too short ({total_words} words < {eff_min_words} min; target {t_w[0]}-{t_w[1]} spoken English words for {t_d[0]}-{t_d[1]}s)"
+        )
+    if max_words is not None and total_words > max_words:
+        errors.append(
+            f"script too long ({total_words} words > {max_words} max; tighten to {t_w[0]}-{t_w[1]} spoken English words for {t_d[0]}-{t_d[1]}s)"
         )
 
     return errors
@@ -162,11 +256,16 @@ def run_gate0_checks(
     video_path: str | Path,
     expected_width: int,
     expected_height: int,
-    min_duration_sec: float = 20.0,
-    max_duration_sec: float = 55.0,
+    min_duration_sec: float | None = None,
+    max_duration_sec: float | None = None,
 ) -> Gate0CheckResult:
     p = Path(video_path)
     issues: list[str] = []
+    prof = get_shorts_duration_profile()
+    if min_duration_sec is None:
+        min_duration_sec = float(prof["min_duration_sec"])
+    if max_duration_sec is None:
+        max_duration_sec = float(prof["max_duration_sec"])
 
     raw = subprocess.check_output(
         [

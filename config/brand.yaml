@@ -52,20 +52,49 @@ video:
   final_resolution: [1080, 1920]
   final_fps: 30
   target_duration_sec: [26, 38]
+  target_words_shorts: [80, 108]
+  max_duration_sec_shorts: 44
+  shorts_experiment:
+    enabled: true
+    start_date_wib: "2026-12-17"
+    end_date_wib: "2026-12-24"   # 7-day ~20s retention experiment; auto-reverts to [26, 38] after Dec 24 WIB
+    target_duration_sec: [18, 25]
+    target_words_shorts: [48, 68]
+    min_words_shorts: 40
+    max_words_shorts: 78
+    min_duration_sec: 16.0
+    max_duration_sec: 28.0
+    tts_min_safe_duration_sec: 17.5
+  hook_policy:
+    max_hook_sec: 3.0
+    max_hook_words: 15
+    require_zero_spoiler: true
+    forbid_slow_openers: true
+  soft_bridge_max_words: 8
+  soft_bridge_max_sec: 2.0
+  visual_cue_interval_sec: [3, 4]
   visual_policy:
     real_footage_only: true
+    real_footage_min_ratio: 0.85
+    dynamic_photo_ken_burns: true
+    no_corner_badges: true
     no_full_animation: true
     mechanistic_overlay: true
-    overlay_style: "comic_science_hybrid"
-    overlay_policy: "Full-bleed 9:16 3-tier visual waterfall (stock video / Ken Burns photo / 9:16 AI scene) + 30fps English-only mechanistic diagram cards"
+    anti_clutter_layout: true
+    max_primary_visuals_per_frame: 1
+    fullscreen_9_16: true
+    overlay_style: "clean_single_visual"
+    overlay_policy: "Full-screen 9:16 real footage >=85% with dynamic Ken Burns motion, zero top corner badges, max 1 visual card per frame inside safe zone"
   mascot:
-    enabled: true
+    enabled: false
     style: "option_b_duo"
     assets_dir: "assets/mascots"
     poses: ["curious", "explain", "celebrate"]
   safe_zone:
     top_margin_pct: 12
-    bottom_margin_pct: 22
+    bottom_margin_pct: 24
+    left_margin_pct: 7
+    right_margin_pct: 14
     side_margin_pct: 7
 
 voice:
