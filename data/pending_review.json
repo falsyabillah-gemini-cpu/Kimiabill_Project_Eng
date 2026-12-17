@@ -1120,6 +1120,34 @@
       "ai_audit_result": null,
       "created_at": "2026-12-17T20:36:53+07:00",
       "updated_at": "2026-12-17T20:36:59+07:00"
+    },
+    "ep_20261217_211804_r2t2": {
+      "episode_id": "ep_20261217_211804_r2t2",
+      "slot": "slot_0400",
+      "topic_title": "How Your Phone Counts Steps",
+      "topic_slug": "how-phone-counts-steps",
+      "pillar": "gadgets",
+      "section_tag": "EVERYDAY_TECH",
+      "source_url": "Analog Devices, 'Accelerometer Theory and Applications', 2024",
+      "youtube_video_id": "wObMJpQqnu4",
+      "youtube_url": "https://youtube.com/shorts/wObMJpQqnu4",
+      "drive_url": "https://drive.google.com/drive/folders/1TqBckR7_fyRD9GROWQ9e13gEx2m1jZB1",
+      "video_artifact_ref": "50071158066:studio-episode-50071158066",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261217_211804_r2t2/FINAL_how-phone-counts-steps_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261217_211804_r2t2/THUMBNAIL_how-phone-counts-steps_9x16.jpg",
+      "footage_tier_summary": "tier_1_video=2, tier_2_photo_ken_burns=2",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.2/10 (Vis 9.5, Sub 9.0, Aud 9.0)",
+      "pinned_comment": "Team WALKING or RUNNING? Comment below! What everyday tech should we decode next?",
+      "duration_sec": 21.5,
+      "target_publish_iso": "2026-12-18T04:00:00+07:00",
+      "telegram_message_id": 483,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-17T21:23:07+07:00",
+      "updated_at": "2026-12-17T21:23:18+07:00"
     }
   }
 }
