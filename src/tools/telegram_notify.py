@@ -418,10 +418,10 @@ def _extract_deterministic_overrides_and_notes(text: str) -> tuple[dict[str, Any
             overrides["subtitle_scale_delta"] = 0.006
             notes.append("Visual Engine: subtitle font size increased for readability")
 
-    m_dur = re.search(r"\b(3[0-9]|4[0-9]|5[0-9])\s*(detik|dtk|s|sec|seconds?)\b", low)
+    m_dur = re.search(r"\b(2[0-9]|3[0-9]|4[0-9]|5[0-9])\s*(detik|dtk|s|sec|seconds?)\b", low)
     if m_dur:
         sec = int(m_dur.group(1))
-        lo_s = max(28, sec - 5)
+        lo_s = max(16, sec - 3)
         hi_s = min(58, sec + 4)
         overrides["target_duration_sec"] = [lo_s, hi_s]
         directives.setdefault("agent_3", []).append(

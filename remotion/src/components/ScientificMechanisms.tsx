@@ -555,21 +555,21 @@ export const ScientificMechanismCard: React.FC<Props> = ({
     <div
       style={{
         position: "absolute",
-        left: 60,
-        right: 60,
-        top: isFull ? 320 : 295,
-        transform: `translateY(${interpolate(enter, [0, 1], [32, 0])}px) scale(${interpolate(enter, [0, 1], [0.93, 1])})`,
+        left: 52,
+        right: 148,
+        top: isFull ? 285 : 740,
+        transform: `translateY(${interpolate(enter, [0, 1], [28, 0])}px) scale(${interpolate(enter, [0, 1], [0.93, 1])})`,
         opacity: enter,
-        background: isFull ? "rgba(8, 15, 30, 0.86)" : "rgba(10, 18, 34, 0.80)",
+        background: isFull ? "rgba(8, 15, 30, 0.86)" : "rgba(10, 18, 34, 0.84)",
         backdropFilter: "blur(10px)",
         border: `2.5px solid ${theme.secondary}`,
         borderRadius: 28,
         boxShadow: `0 18px 46px rgba(0,0,0,0.48), 0 0 28px ${theme.glow}`,
-        padding: isFull ? "24px 26px 22px" : "16px 20px 14px",
+        padding: isFull ? "24px 26px 22px" : "14px 18px 12px",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 10,
+        gap: isFull ? 10 : 6,
       }}
     >
       {/* Header Row: Title + Condition Badge */}
@@ -586,11 +586,14 @@ export const ScientificMechanismCard: React.FC<Props> = ({
           style={{
             background: theme.primary,
             color: "#FFFFFF",
-            fontSize: 22,
+            fontSize: 21,
             fontWeight: 900,
+            lineHeight: 1.15,
             padding: "6px 16px",
             borderRadius: 999,
-            letterSpacing: 0.4,
+            letterSpacing: 0.3,
+            flexShrink: 1,
+            minWidth: 0,
           }}
         >
           {mechanism.title}
@@ -601,10 +604,12 @@ export const ScientificMechanismCard: React.FC<Props> = ({
               background: "rgba(255, 214, 51, 0.16)",
               border: "1.5px solid #FFD633",
               color: "#FFD633",
-              fontSize: 20,
+              fontSize: 19,
               fontWeight: 800,
               padding: "5px 14px",
               borderRadius: 999,
+              flexShrink: 0,
+              whiteSpace: "nowrap",
             }}
           >
             {mechanism.condition_badge}
@@ -615,7 +620,7 @@ export const ScientificMechanismCard: React.FC<Props> = ({
       {/* Main SVG Scientific Simulation */}
       <svg
         viewBox={`0 0 ${svgW} ${svgH}`}
-        style={{ width: "100%", height: isFull ? 440 : 245, overflow: "visible" }}
+        style={{ width: "100%", height: isFull ? 440 : 215, overflow: "visible" }}
       >
         {renderScientificDiagram()}
       </svg>
@@ -628,20 +633,18 @@ export const ScientificMechanismCard: React.FC<Props> = ({
           justifyContent: "space-between",
           alignItems: "center",
           borderTop: "1px solid rgba(255,255,255,0.14)",
-          paddingTop: 10,
+          paddingTop: 8,
           gap: 12,
         }}
       >
         <div
           style={{
             color: "#E2E8F0",
-            fontSize: 20,
+            fontSize: 19,
             fontWeight: 700,
             flex: 1,
             minWidth: 0,
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
+            lineHeight: 1.2,
           }}
         >
           {mechanism.caption || mechanism.mechanism_note || `${actorA}${actorB ? ` × ${actorB}` : ""}`}
@@ -649,9 +652,12 @@ export const ScientificMechanismCard: React.FC<Props> = ({
         <div
           style={{
             color: "#7DFFBD",
-            fontSize: 21,
+            fontSize: 19,
             fontWeight: 900,
-            whiteSpace: "nowrap",
+            lineHeight: 1.2,
+            textAlign: "right",
+            maxWidth: "46%",
+            flexShrink: 0,
           }}
         >
           → {outcome}
