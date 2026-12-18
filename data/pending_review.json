@@ -1199,7 +1199,7 @@
       "duration_sec": 24.7,
       "target_publish_iso": "2026-12-18T21:00:00+07:00",
       "telegram_message_id": 489,
-      "reminder_sent": false,
+      "reminder_sent": true,
       "status": "awaiting_review",
       "ai_audit_result": null,
       "created_at": "2026-12-18T20:33:27+07:00",
