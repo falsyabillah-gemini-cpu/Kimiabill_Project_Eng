@@ -1176,6 +1176,34 @@
       },
       "created_at": "2026-12-17T21:23:07+07:00",
       "updated_at": "2026-12-17T23:13:26+07:00"
+    },
+    "ep_20261218_202421": {
+      "episode_id": "ep_20261218_202421",
+      "slot": "slot_2100",
+      "topic_title": "Why Onions Make You Cry",
+      "topic_slug": "why-onions-make-you-cry",
+      "pillar": "biotech",
+      "section_tag": "EVERYDAY_TECH",
+      "source_url": "Imai et al., Nature 2002, 419, 685",
+      "youtube_video_id": "CFx_LGjb_H8",
+      "youtube_url": "https://youtube.com/shorts/CFx_LGjb_H8",
+      "drive_url": "https://drive.google.com/drive/folders/1oAdMlO2goBq4w_hlJRbj-XZPQzeEKq8M",
+      "video_artifact_ref": "50304291729:studio-episode-50304291729",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261218_202421/FINAL_why-onions-make-you-cry_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261218_202421/THUMBNAIL_why-onions-make-you-cry_9x16.jpg",
+      "footage_tier_summary": "tier_1_video=4, tier_2_photo_ken_burns=1",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.5/10 (Vis 9.5, Sub 9.5, Aud 9.5)",
+      "pinned_comment": "Team RAW or COOKED onions? Comment RAW or COOKED! 👇 What everyday tech should we decode next?",
+      "duration_sec": 24.7,
+      "target_publish_iso": "2026-12-18T21:00:00+07:00",
+      "telegram_message_id": 489,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-18T20:33:27+07:00",
+      "updated_at": "2026-12-18T20:33:32+07:00"
     }
   }
 }
