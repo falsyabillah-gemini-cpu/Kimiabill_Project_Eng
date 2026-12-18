@@ -1200,10 +1200,24 @@
       "target_publish_iso": "2026-12-18T21:00:00+07:00",
       "telegram_message_id": 489,
       "reminder_sent": true,
-      "status": "awaiting_review",
-      "ai_audit_result": null,
+      "status": "superseded",
+      "ai_audit_result": {
+        "decision": "REVISE",
+        "overall_score": 7.5,
+        "fatal_flaws": [],
+        "checks": {
+          "hook_visual_match": "PASS",
+          "tts_pronunciation_and_flow": "PASS",
+          "english_only_and_handle": "PASS",
+          "science_fact_accuracy": "PASS",
+          "animation_diversity_and_clean_text": "PASS",
+          "zero_static_outro": "PASS"
+        },
+        "revision_instruction": "",
+        "audit_mode": "gemini_file_api"
+      },
       "created_at": "2026-12-18T20:33:27+07:00",
-      "updated_at": "2026-12-18T20:33:32+07:00"
+      "updated_at": "2026-12-18T21:28:31+07:00"
     },
     "ep_20261218_210846_r2t1": {
       "episode_id": "ep_20261218_210846_r2t1",
@@ -1232,6 +1246,34 @@
       "ai_audit_result": null,
       "created_at": "2026-12-18T21:19:25+07:00",
       "updated_at": "2026-12-18T21:19:29+07:00"
+    },
+    "ep_20261218_212834": {
+      "episode_id": "ep_20261218_212834",
+      "slot": "slot_2100",
+      "topic_title": "Your Tongue Fails This Test",
+      "topic_slug": "chili-pepper-tongue-lie",
+      "pillar": "biotech",
+      "section_tag": "EVERYDAY_TECH",
+      "source_url": "Nature: Structure of the TRPV1 Receptor (2013), https://doi.org/10.1038/nature12823",
+      "youtube_video_id": "NEbyIdJr2tY",
+      "youtube_url": "https://youtube.com/shorts/NEbyIdJr2tY",
+      "drive_url": "https://drive.google.com/drive/folders/13woITsZO9EUQcpkbIK56pvjc6wX7xDXN",
+      "video_artifact_ref": "50315301778:studio-episode-50315301778",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261218_212834/FINAL_chili-pepper-tongue-lie_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261218_212834/THUMBNAIL_chili-pepper-tongue-lie_9x16.jpg",
+      "footage_tier_summary": "tier_1_video=2, tier_2_photo_ken_burns=2",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 1,
+      "qa_summary": "Score 9.2/10 (Vis 9.5, Sub 9.0, Aud 9.0)",
+      "pinned_comment": "Are you Team SPICY or Team MILD? Comment your choice below! 👇 What everyday tech should we decode next?",
+      "duration_sec": 23.9,
+      "target_publish_iso": "2026-12-18T21:00:00+07:00",
+      "telegram_message_id": 504,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-18T21:33:24+07:00",
+      "updated_at": "2026-12-18T21:33:29+07:00"
     }
   }
 }
