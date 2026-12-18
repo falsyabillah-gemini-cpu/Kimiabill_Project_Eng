@@ -670,5 +670,25 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261218_210846_r2t1",
+    "published_at_wib": "2026-12-18T23:13:39+07:00",
+    "title": "Metal That Remembers Its Shape",
+    "discipline": "materials",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/iLb0AzhtHJs",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/123JOTxX9U38GzN6xaNMezVBrj1YRABgN",
+    "qa_score": 9.5,
+    "duration_sec": 23.5,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
   }
 ]
