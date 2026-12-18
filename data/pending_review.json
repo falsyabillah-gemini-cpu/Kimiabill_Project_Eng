@@ -1204,6 +1204,34 @@
       "ai_audit_result": null,
       "created_at": "2026-12-18T20:33:27+07:00",
       "updated_at": "2026-12-18T20:33:32+07:00"
+    },
+    "ep_20261218_210846_r2t1": {
+      "episode_id": "ep_20261218_210846_r2t1",
+      "slot": "slot_0400",
+      "topic_title": "Metal That Remembers Its Shape",
+      "topic_slug": "metal-shape-memory-explained",
+      "pillar": "materials",
+      "section_tag": "EVERYDAY_TECH",
+      "source_url": "Journal of Applied Physics, 1970, 'Phase Transformation in TiNi Alloys'",
+      "youtube_video_id": "iLb0AzhtHJs",
+      "youtube_url": "https://youtube.com/shorts/iLb0AzhtHJs",
+      "drive_url": "https://drive.google.com/drive/folders/123JOTxX9U38GzN6xaNMezVBrj1YRABgN",
+      "video_artifact_ref": "50310318568:studio-episode-50310318568",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261218_210846_r2t1/FINAL_metal-shape-memory-explained_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261218_210846_r2t1/THUMBNAIL_metal-shape-memory-explained_9x16.jpg",
+      "footage_tier_summary": "tier_2_photo_ken_burns=3, tier_1_video=2",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.5/10 (Vis 10.0, Sub 9.0, Aud 9.5)",
+      "pinned_comment": "Cool or Creepy? Comment COOL or CREEPY! 👇 What everyday tech should we decode next?",
+      "duration_sec": 23.5,
+      "target_publish_iso": "2026-12-19T04:00:00+07:00",
+      "telegram_message_id": 500,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-18T21:19:25+07:00",
+      "updated_at": "2026-12-18T21:19:29+07:00"
     }
   }
 }
