@@ -652,5 +652,23 @@
       "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261218_212834",
+    "published_at_wib": "2026-12-18T22:34:47+07:00",
+    "title": "Your Tongue Fails This Test",
+    "discipline": "biotech",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/NEbyIdJr2tY",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/13woITsZO9EUQcpkbIK56pvjc6wX7xDXN",
+    "qa_score": null,
+    "duration_sec": 23.9,
+    "hook_line": "",
+    "revisions_used": 1,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]

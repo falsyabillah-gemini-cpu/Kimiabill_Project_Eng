@@ -1270,10 +1270,10 @@
       "target_publish_iso": "2026-12-18T21:00:00+07:00",
       "telegram_message_id": 504,
       "reminder_sent": false,
-      "status": "awaiting_review",
+      "status": "approved",
       "ai_audit_result": null,
       "created_at": "2026-12-18T21:33:24+07:00",
-      "updated_at": "2026-12-18T21:33:29+07:00"
+      "updated_at": "2026-12-18T22:34:47+07:00"
     }
   }
 }
