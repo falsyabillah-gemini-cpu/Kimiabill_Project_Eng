@@ -1288,6 +1288,34 @@
       "ai_audit_result": null,
       "created_at": "2026-12-18T21:33:24+07:00",
       "updated_at": "2026-12-18T22:34:47+07:00"
+    },
+    "ep_20261219_201506": {
+      "episode_id": "ep_20261219_201506",
+      "slot": "slot_2100",
+      "topic_title": "Why Your Walls Hide Water",
+      "topic_slug": "why-your-walls-hide-water",
+      "pillar": "materials",
+      "section_tag": "TECH_RADAR",
+      "source_url": "ASTM C36 Standard Specification for Gypsum Wallboard",
+      "youtube_video_id": "YHj4GeoOyEw",
+      "youtube_url": "https://youtube.com/shorts/YHj4GeoOyEw",
+      "drive_url": "https://drive.google.com/drive/folders/1PQa1dYSbNw9KQEX30DkKow_tp3t-PxHQ",
+      "video_artifact_ref": "50491774879:studio-episode-50491774879",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261219_201506/FINAL_why-your-walls-hide-water_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261219_201506/THUMBNAIL_why-your-walls-hide-water_9x16.jpg",
+      "footage_tier_summary": "tier_2_photo_ken_burns=2, tier_1_video=3",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.5/10 (Vis 9.5, Sub 10.0, Aud 9.0)",
+      "pinned_comment": "Team WALL or BRICK? Comment below! 👇 What everyday tech should we decode next?",
+      "duration_sec": 26.0,
+      "target_publish_iso": "2026-12-19T21:00:00+07:00",
+      "telegram_message_id": 513,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-19T20:21:23+07:00",
+      "updated_at": "2026-12-19T20:21:27+07:00"
     }
   }
 }
