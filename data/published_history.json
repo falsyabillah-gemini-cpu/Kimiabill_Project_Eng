@@ -690,5 +690,25 @@
       "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261219_201506",
+    "published_at_wib": "2026-12-19T21:17:14+07:00",
+    "title": "Why Your Walls Hide Water",
+    "discipline": "materials",
+    "section": "TECH_RADAR",
+    "youtube_url": "https://youtube.com/shorts/YHj4GeoOyEw",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1PQa1dYSbNw9KQEX30DkKow_tp3t-PxHQ",
+    "qa_score": 9.8,
+    "duration_sec": 26.0,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
   }
 ]
