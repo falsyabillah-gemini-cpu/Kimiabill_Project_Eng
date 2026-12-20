@@ -730,5 +730,23 @@
       "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261220_202053",
+    "published_at_wib": "2026-12-20T21:31:34+07:00",
+    "title": "The Paint Colder Than Ice",
+    "discipline": "materials",
+    "section": "TECH_RADAR",
+    "youtube_url": "https://youtube.com/shorts/gyg7ymNPCe4",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1tEfAh5lFaW7ho7iMhyVLtbAbbstNDlW5",
+    "qa_score": 9.2,
+    "duration_sec": 27.4,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
