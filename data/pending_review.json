@@ -1400,6 +1400,34 @@
       "ai_audit_result": null,
       "created_at": "2026-12-20T20:26:42+07:00",
       "updated_at": "2026-12-20T20:26:47+07:00"
+    },
+    "ep_20261220_210045_r1t2": {
+      "episode_id": "ep_20261220_210045_r1t2",
+      "slot": "slot_0400",
+      "topic_title": "The Mint Frostbite Trick",
+      "topic_slug": "mint-frostbite-trick",
+      "pillar": "biotech",
+      "section_tag": "TECH_RADAR",
+      "source_url": "McKemy, D. D., et al. (2002). Identification of a cold receptor that activates in response to menthol and cooling. Nature, 416(6876), 52-58.",
+      "youtube_video_id": "eGb20Uuxzbg",
+      "youtube_url": "https://youtube.com/shorts/eGb20Uuxzbg",
+      "drive_url": "https://drive.google.com/drive/folders/1qKUUINZm1d5gBLJQOB2eKaq4t5IlIL-R",
+      "video_artifact_ref": "50634380948:studio-episode-50634380948",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261220_210045_r1t2/FINAL_mint-frostbite-trick_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261220_210045_r1t2/THUMBNAIL_mint-frostbite-trick_9x16.jpg",
+      "footage_tier_summary": "tier_1_video=6",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.5/10 (Vis 9.8, Sub 9.5, Aud 9.2)",
+      "pinned_comment": "Team Mint or Team Ice? Comment MINT or ICE! 👇 What everyday tech should we decode next?",
+      "duration_sec": 25.5,
+      "target_publish_iso": "2026-12-21T04:00:00+07:00",
+      "telegram_message_id": 527,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-20T21:05:53+07:00",
+      "updated_at": "2026-12-20T21:05:57+07:00"
     }
   }
 }
