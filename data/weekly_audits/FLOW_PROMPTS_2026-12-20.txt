@@ -1,0 +1,65 @@
+PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-12-20)
+====================================================================
+
+1) LINK MENUJU GOOGLE AI FLOW
+   https://labs.google/fx/tools/flow
+
+2) LOKASI MENARUH VIDEO OUTPUT DI GOOGLE DRIVE
+   Folder : Kimiabill_Studio / Flow_Clip_Bank
+   Link   : https://drive.google.com/drive/folders/1fevpiP_ZWgKE8PVpaBvVzlJH472d2twV
+   Penting: Upload hasil MP4 (format vertikal 9:16, durasi 6-8 detik) ke folder ini
+   dengan nama file sesuai daftar di bawah agar Agent 6 otomatis mengenali & memakainya
+   lebih dulu sebelum mencari stok gratis Wikimedia/NASA/Pixabay.
+
+3) LETAK FILE PROMPT MINGGUAN
+   - Langsung di badan email ini (lihat bagian #5 di bawah)
+   - Google Drive : Kimiabill_Studio / Flow_Clip_Bank / PROMPT_GOOGLE_FLOW_TERBARU.txt (https://drive.google.com/file/d/1HXjLt02O-jsTCsnbtJ2waAqUFyLEuy-p/view?usp=drivesdk)
+   - GitHub Repo  : data/FLOW_PROMPTS_LATEST.txt & data/weekly_audits/FLOW_PROMPTS_2026-12-20.txt
+
+4) CEK SISA KREDIT & PERENCANAAN PENGGUNAAN
+   Agent tidak dapat membaca sisa kredit Google Flow secara otomatis karena tidak ada API saldo akun Google One/Flow.
+Cek saldo langsung di pojok kanan atas profil Google Flow: https://labs.google/fx/tools/flow
+Opsional: isi angka sisa kredit di GitHub Repo Variable `FLOW_CREDITS_REMAINING` agar jumlah prompt minggu depan otomatis menyesuaikan.
+   Perkiraan kebutuhan 5 klip di bawah:
+   - Mode hemat (Veo 3.1 Lite 720p, 10 cr/klip)     : ~50 kredit total
+   - Mode detail (Omni Flash 1.2 720p, 18-24 cr/klip): ~100 kredit total
+   Catatan: Google Flow juga memberi 50 kredit harian (tidak diakumulasi/no rollover).
+
+5) DAFTAR PROMPT SIAP SALIN KE GOOGLE AI FLOW (PILIHAN SAJA, TIDAK SEMUANYA)
+--------------------------------------------------------------------
+[1] Mon 04:00 WIB | Topik: Why Lightning Zigzags In Midair
+    Simpan di Drive sebagai : lightning_plasma_channel.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Visualizes invisible stepped leader ionized plasma branching in slow motion.
+    PROMPT (Copy-Paste)     :
+    Extreme macro cinematic 9:16 vertical shot of electric blue plasma arcs branching and ionizing through dark atmospheric air, ultra-detailed high contrast electrical discharge, photorealistic, no text, no watermark.
+
+[2] Tue 04:00 WIB | Topik: How Glow Sticks Shine Without Heat
+    Simpan di Drive sebagai : chemiluminescence_glow_macro.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Macro close-up of chemical reaction emitting cold neon photon light.
+    PROMPT (Copy-Paste)     :
+    Macro 9:16 vertical shot of fluorescent neon green liquid swirling inside a transparent glass tube, glowing brightly in a dark room with chemical luminescence, high contrast fluid dynamics, photorealistic, no text, no watermark.
+
+[3] Wed 04:00 WIB | Topik: How Tiny Chips Chill Without Fans
+    Simpan di Drive sebagai : peltier_thermal_transfer.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Visualizes microscopic heat pumping across ceramic semiconductor plates.
+    PROMPT (Copy-Paste)     :
+    Cinematic macro 9:16 vertical shot of a tiny semiconductor thermoelectric chip glowing with thermal heat gradients shifting from red to icy blue, microscopic engineering precision, photorealistic, no text, no watermark.
+
+[4] Thu 04:00 WIB | Topik: Why Toaster Coils Glow Orange
+    Simpan di Drive sebagai : nichrome_wire_glow.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Captures intense Joule heating and blackbody radiation on metal wire.
+    PROMPT (Copy-Paste)     :
+    Extreme close-up macro 9:16 vertical shot of coiled metal wire heating up from dark grey to brilliant glowing orange-red, emitting heat distortion waves in the air, photorealistic, no text, no watermark.
+
+[5] Sat 04:00 WIB | Topik: Next-Gen Quantum Dot Solar Windows
+    Simpan di Drive sebagai : quantum_dot_window.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Illustrates cutting-edge nanoparticle light harvesting on transparent glass.
+    PROMPT (Copy-Paste)     :
+    Futuristic 9:16 vertical macro shot of transparent glass panel glowing with vibrant luminescent quantum dots absorbing sunlight and emitting red light along the edges, tech clean room setting, photorealistic, no text, no watermark.
+
+-- Kimiabill Studio Automated Planner

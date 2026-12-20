@@ -1,0 +1,163 @@
+{
+  "next_week_topic_map": [
+    {
+      "day_label": "Mon",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "Why Lightning Zigzags In Midair",
+      "rationale": "High performing energy discipline request candidate"
+    },
+    {
+      "day_label": "Mon",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "engineering",
+      "planned_topic": "How Noise Barriers Silence Highways",
+      "rationale": "Fill engineering pillar gap with urban mechanics"
+    },
+    {
+      "day_label": "Tue",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "biotech",
+      "planned_topic": "How Glow Sticks Shine Without Heat",
+      "rationale": "Top performing biotech cold chemiluminescence breakdown"
+    },
+    {
+      "day_label": "Tue",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "gadgets",
+      "planned_topic": "How Shazam Hears Songs In Crowds",
+      "rationale": "Address gadget steady performance with audio hashing"
+    },
+    {
+      "day_label": "Wed",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "How Tiny Chips Chill Without Fans",
+      "rationale": "Peltier thermoelectric cooling physics in compact tech"
+    },
+    {
+      "day_label": "Wed",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "Why Wireless Coils Heat Up Coins",
+      "rationale": "Inductive magnetic field eddy current phenomenon"
+    },
+    {
+      "day_label": "Thu",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "Why Toaster Coils Glow Orange",
+      "rationale": "Nichrome resistance heating and blackbody radiation"
+    },
+    {
+      "day_label": "Thu",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "Inside Superhydrophobic Lotus Leaf Nano Layers",
+      "rationale": "Top-tier materials discipline everyday utility"
+    },
+    {
+      "day_label": "Fri",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "engineering",
+      "planned_topic": "How Suspension Bridges Handle Heavy Trucks",
+      "rationale": "Structural engineering stress distribution breakdown"
+    },
+    {
+      "day_label": "Fri",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "gadgets",
+      "planned_topic": "How Optical Fingerprint Scanners Read Skin",
+      "rationale": "Under-display gadget sensor micro-optics"
+    },
+    {
+      "day_label": "Sat",
+      "slot_time_wib": "04:00",
+      "section": "TECH_RADAR",
+      "discipline": "materials",
+      "planned_topic": "Next-Gen Quantum Dot Solar Windows",
+      "rationale": "Weekend Tech Radar directives on quantum dots"
+    },
+    {
+      "day_label": "Sat",
+      "slot_time_wib": "21:00",
+      "section": "TECH_RADAR",
+      "discipline": "energy",
+      "planned_topic": "Passive Radiative Cooling Roof Materials",
+      "rationale": "Weekend Tech Radar directives on thermal materials"
+    },
+    {
+      "day_label": "Sun",
+      "slot_time_wib": "04:00",
+      "section": "TECH_RADAR",
+      "discipline": "materials",
+      "planned_topic": "Bio-Inspired Dry Adhesive Gecko Pads",
+      "rationale": "Weekend Tech Radar directives on dry adhesives"
+    },
+    {
+      "day_label": "Sun",
+      "slot_time_wib": "21:00",
+      "section": "TECH_RADAR",
+      "discipline": "energy",
+      "planned_topic": "Compact High-Temperature Superconductor Grids",
+      "rationale": "Weekend Tech Radar directives on superconductors"
+    }
+  ],
+  "flow_clip_prompts": [
+    {
+      "slot_label": "Mon 04:00 WIB",
+      "topic_title": "Why Lightning Zigzags In Midair",
+      "suggested_filename": "lightning_plasma_channel.mp4",
+      "why_flow_needed": "Visualizes invisible stepped leader ionized plasma branching in slow motion.",
+      "flow_prompt_en": "Extreme macro cinematic 9:16 vertical shot of electric blue plasma arcs branching and ionizing through dark atmospheric air, ultra-detailed high contrast electrical discharge, photorealistic, no text, no watermark.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Tue 04:00 WIB",
+      "topic_title": "How Glow Sticks Shine Without Heat",
+      "suggested_filename": "chemiluminescence_glow_macro.mp4",
+      "why_flow_needed": "Macro close-up of chemical reaction emitting cold neon photon light.",
+      "flow_prompt_en": "Macro 9:16 vertical shot of fluorescent neon green liquid swirling inside a transparent glass tube, glowing brightly in a dark room with chemical luminescence, high contrast fluid dynamics, photorealistic, no text, no watermark.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Wed 04:00 WIB",
+      "topic_title": "How Tiny Chips Chill Without Fans",
+      "suggested_filename": "peltier_thermal_transfer.mp4",
+      "why_flow_needed": "Visualizes microscopic heat pumping across ceramic semiconductor plates.",
+      "flow_prompt_en": "Cinematic macro 9:16 vertical shot of a tiny semiconductor thermoelectric chip glowing with thermal heat gradients shifting from red to icy blue, microscopic engineering precision, photorealistic, no text, no watermark.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Thu 04:00 WIB",
+      "topic_title": "Why Toaster Coils Glow Orange",
+      "suggested_filename": "nichrome_wire_glow.mp4",
+      "why_flow_needed": "Captures intense Joule heating and blackbody radiation on metal wire.",
+      "flow_prompt_en": "Extreme close-up macro 9:16 vertical shot of coiled metal wire heating up from dark grey to brilliant glowing orange-red, emitting heat distortion waves in the air, photorealistic, no text, no watermark.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Sat 04:00 WIB",
+      "topic_title": "Next-Gen Quantum Dot Solar Windows",
+      "suggested_filename": "quantum_dot_window.mp4",
+      "why_flow_needed": "Illustrates cutting-edge nanoparticle light harvesting on transparent glass.",
+      "flow_prompt_en": "Futuristic 9:16 vertical macro shot of transparent glass panel glowing with vibrant luminescent quantum dots absorbing sunlight and emitting red light along the edges, tech clean room setting, photorealistic, no text, no watermark.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    }
+  ]
+}

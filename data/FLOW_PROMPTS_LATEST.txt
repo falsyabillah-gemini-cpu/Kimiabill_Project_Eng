@@ -1,4 +1,4 @@
-PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-12-13)
+PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-12-20)
 ====================================================================
 
 1) LINK MENUJU GOOGLE AI FLOW
@@ -13,8 +13,8 @@ PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-12-13)
 
 3) LETAK FILE PROMPT MINGGUAN
    - Langsung di badan email ini (lihat bagian #5 di bawah)
-   - Google Drive : Kimiabill_Studio / Flow_Clip_Bank / PROMPT_GOOGLE_FLOW_TERBARU.txt (https://drive.google.com/file/d/1WjCqeMJpRBSoCJgBUrMI_DPoZ2eyvold/view?usp=drivesdk)
-   - GitHub Repo  : data/FLOW_PROMPTS_LATEST.txt & data/weekly_audits/FLOW_PROMPTS_2026-12-13.txt
+   - Google Drive : Kimiabill_Studio / Flow_Clip_Bank / PROMPT_GOOGLE_FLOW_TERBARU.txt (https://drive.google.com/file/d/1HXjLt02O-jsTCsnbtJ2waAqUFyLEuy-p/view?usp=drivesdk)
+   - GitHub Repo  : data/FLOW_PROMPTS_LATEST.txt & data/weekly_audits/FLOW_PROMPTS_2026-12-20.txt
 
 4) CEK SISA KREDIT & PERENCANAAN PENGGUNAAN
    Agent tidak dapat membaca sisa kredit Google Flow secara otomatis karena tidak ada API saldo akun Google One/Flow.
@@ -27,39 +27,39 @@ Opsional: isi angka sisa kredit di GitHub Repo Variable `FLOW_CREDITS_REMAINING`
 
 5) DAFTAR PROMPT SIAP SALIN KE GOOGLE AI FLOW (PILIHAN SAJA, TIDAK SEMUANYA)
 --------------------------------------------------------------------
-[1] Mon 04:00 WIB (EVERYDAY_TECH) | Topik: Why Non-Stick Surfaces Repel Eggs
-    Simpan di Drive sebagai : fluoropolymer_surface_repel.mp4
+[1] Mon 04:00 WIB | Topik: Why Lightning Zigzags In Midair
+    Simpan di Drive sebagai : lightning_plasma_channel.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Macro view of water droplet sliding on microscopic fluoropolymer chains.
+    Kenapa pakai Flow       : Visualizes invisible stepped leader ionized plasma branching in slow motion.
     PROMPT (Copy-Paste)     :
-    Extreme macro view, 9:16 vertical, hyper-realistic 8k render of water droplets beading and sliding instantly off a microscopic non-stick polymer coating surface, extreme depth of field, studio cinematic lighting, zero text or watermarks.
+    Extreme macro cinematic 9:16 vertical shot of electric blue plasma arcs branching and ionizing through dark atmospheric air, ultra-detailed high contrast electrical discharge, photorealistic, no text, no watermark.
 
-[2] Tue 21:00 WIB (EVERYDAY_TECH) | Topik: Why High Voltage Lines Hum
-    Simpan di Drive sebagai : corona_discharge_humid_air.mp4
+[2] Tue 04:00 WIB | Topik: How Glow Sticks Shine Without Heat
+    Simpan di Drive sebagai : chemiluminescence_glow_macro.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Visualizing violet ion glow around high-voltage cables in damp air.
+    Kenapa pakai Flow       : Macro close-up of chemical reaction emitting cold neon photon light.
     PROMPT (Copy-Paste)     :
-    Cinematic macro night shot, 9:16 vertical, high-voltage power line humming in a heavy rainstorm with faint purple corona discharge ionizing water droplets in the air, glowing electrical arcs, realistic physics, 4k resolution, no text.
+    Macro 9:16 vertical shot of fluorescent neon green liquid swirling inside a transparent glass tube, glowing brightly in a dark room with chemical luminescence, high contrast fluid dynamics, photorealistic, no text, no watermark.
 
-[3] Thu 04:00 WIB (EVERYDAY_TECH) | Topik: Why Dark OLED Pixels Save Power
-    Simpan di Drive sebagai : oled_subpixel_grid_matrix.mp4
+[3] Wed 04:00 WIB | Topik: How Tiny Chips Chill Without Fans
+    Simpan di Drive sebagai : peltier_thermal_transfer.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Microscopic close-up of organic LED pixels switching completely off.
+    Kenapa pakai Flow       : Visualizes microscopic heat pumping across ceramic semiconductor plates.
     PROMPT (Copy-Paste)     :
-    Extreme close-up macro, 9:16 vertical, microscopic grid of RGB OLED subpixels on a smartphone screen, individual red and green pixels glowing intensely while adjacent black pixels are completely dark and inactive, clean tech aesthetic, 8k.
+    Cinematic macro 9:16 vertical shot of a tiny semiconductor thermoelectric chip glowing with thermal heat gradients shifting from red to icy blue, microscopic engineering precision, photorealistic, no text, no watermark.
 
-[4] Sat 04:00 WIB (TECH_RADAR) | Topik: Solid State Battery Safety Breakthroughs
-    Simpan di Drive sebagai : solid_state_electrolyte_layer.mp4
+[4] Thu 04:00 WIB | Topik: Why Toaster Coils Glow Orange
+    Simpan di Drive sebagai : nichrome_wire_glow.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Visualizing solid ceramic electrolyte interface without dendrite short-circuits.
+    Kenapa pakai Flow       : Captures intense Joule heating and blackbody radiation on metal wire.
     PROMPT (Copy-Paste)     :
-    Futuristic laboratory macro visualization, 9:16 vertical, clean solid-state battery architecture showing lithium ions safely passing through a solid ceramic electrolyte crystal lattice, glowing particle simulation, sleek tech lighting, 8k.
+    Extreme close-up macro 9:16 vertical shot of coiled metal wire heating up from dark grey to brilliant glowing orange-red, emitting heat distortion waves in the air, photorealistic, no text, no watermark.
 
-[5] Sun 21:00 WIB (TECH_RADAR) | Topik: Silicon Photonics Chip Architecture
-    Simpan di Drive sebagai : silicon_photonics_optical_chip.mp4
+[5] Sat 04:00 WIB | Topik: Next-Gen Quantum Dot Solar Windows
+    Simpan di Drive sebagai : quantum_dot_window.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Showing laser light routing through microscopic silicon optical waveguides.
+    Kenapa pakai Flow       : Illustrates cutting-edge nanoparticle light harvesting on transparent glass.
     PROMPT (Copy-Paste)     :
-    High-tech microscopic view, 9:16 vertical, silicon photonics computer chip with bright neon laser light pulses traveling through microscopic nanoscale optical waveguides etched into silicon, futuristic data processing visual, 8k resolution.
+    Futuristic 9:16 vertical macro shot of transparent glass panel glowing with vibrant luminescent quantum dots absorbing sunlight and emitting red light along the edges, tech clean room setting, photorealistic, no text, no watermark.
 
 -- Kimiabill Studio Automated Planner

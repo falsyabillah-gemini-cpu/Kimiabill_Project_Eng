@@ -1,0 +1,32 @@
+{
+  "audited_at_wib": "2026-12-20T22:10:22+07:00",
+  "week_ending": "2026-12-20",
+  "overall_status": "KRITIS",
+  "compile_ok": true,
+  "episodes_checked": 9,
+  "gh_runs_checked": 19,
+  "findings": [
+    {
+      "severity": "HIGH",
+      "area": "Cron Schedule / <=15m SLA",
+      "title": "9 upload(s) exceeded the 15-minute SLA after 21:00 / 04:00 WIB",
+      "detail": "ep_20261215_092707 (+339m -> 09:39 WIB); ep_20261215_220649_r1t3 (+110m -> 22:50 WIB); ep_20261217_202836 (+34m -> 21:34 WIB); ep_20261217_211804_r2t2 (+133m -> 23:13 WIB); ep_20261218_212834 (+94m -> 22:34 WIB)",
+      "fix_hint": "Review GitHub Actions cron offset or Proxy & QA rendering speed."
+    },
+    {
+      "severity": "TINGGI",
+      "area": "Providers / Routing Model",
+      "title": "Mayoritas agent (5/9 episode) turun ke model ringan `flash-lite`",
+      "detail": "Model utama/menengah sering kena 503/limit/timeout sebelum mencapai Agent 3/5.",
+      "fix_hint": "Cek status kuota Gemini API Key & urutan fallback model di src/providers.py / config/agents.yaml."
+    },
+    {
+      "severity": "KRITIS",
+      "area": "GitHub Actions Workflow",
+      "title": "5 workflow run mingguan gagal/dibatalkan",
+      "detail": "#50327981150 (failure), #49815033955 (failure), #49807709009 (failure), #49317223048 (failure), #49308836415 (failure)",
+      "fix_hint": "Baca log run gagal di GitHub Actions dan bereskan akar error-nya."
+    }
+  ],
+  "markdown_block": "## Audit Pondasi Sistem & Workflow Mingguan (Antigravity System Check — Status: KRITIS)\n- **Cakupan Pemeriksaan:** Compile Python `src/` (OK), 9 episode minggu ini di arsip, SLA keterlambatan <=15 menit, stabilitas model & fallback, serta 19 run GitHub Actions terakhir.\n- **[HIGH] Cron Schedule / <=15m SLA — 9 upload(s) exceeded the 15-minute SLA after 21:00 / 04:00 WIB:** ep_20261215_092707 (+339m -> 09:39 WIB); ep_20261215_220649_r1t3 (+110m -> 22:50 WIB); ep_20261217_202836 (+34m -> 21:34 WIB); ep_20261217_211804_r2t2 (+133m -> 23:13 WIB); ep_20261218_212834 (+94m -> 22:34 WIB) *(Saran: Review GitHub Actions cron offset or Proxy & QA rendering speed.)*\n- **[TINGGI] Providers / Routing Model — Mayoritas agent (5/9 episode) turun ke model ringan `flash-lite`:** Model utama/menengah sering kena 503/limit/timeout sebelum mencapai Agent 3/5. *(Saran: Cek status kuota Gemini API Key & urutan fallback model di src/providers.py / config/agents.yaml.)*\n- **[KRITIS] GitHub Actions Workflow — 5 workflow run mingguan gagal/dibatalkan:** #50327981150 (failure), #49815033955 (failure), #49807709009 (failure), #49317223048 (failure), #49308836415 (failure) *(Saran: Baca log run gagal di GitHub Actions dan bereskan akar error-nya.)*\n\n👉 **Butuh Konfirmasi:** Balas **`bereskan`** di chat Antigravity kalau kamu ingin temuan di atas langsung saya perbaiki sekarang."
+}

@@ -1,0 +1,134 @@
+{
+  "week_ending": "2026-12-20",
+  "summary": "During the week ending December 20, 2026, Bill_Explains maintained a consistent daily publishing cadence across everyday science and applied technology topics. Channel total views reached 14,326 across 36 published videos with 5 subscribers. Progress toward YPP Shorts monetization stands at approximately 0.47% of the 3 million views threshold (90-day window) and 0.5% of the 500-subscriber tier-1 baseline. International Tier-1 viewership remains strong, with non-ID views accounting for 80.21% of total analytics share, led by Canada, Great Britain, the Netherlands, the United States, and Australia. Top-performing content continues to be anchored in materials, engineering, and energy disciplines, while legacy off-topic uploads generated zero views, reinforcing the absolute necessity of maintaining strict thematic focus.",
+  "top_performing_patterns": [
+    "Everyday materials and engineering breakdowns ('How Teflon Sticks To Pans', 'Metal With A Memory?') outperform standard news topics by 3-5x in views and engagement.",
+    "Hook lines anchored in tangible physical household items with high visual contrast drive superior viewer retention and initial CTR.",
+    "Consistent publishing schedule across EVERYDAY_TECH and TECH_RADAR sections maintains steady algorithmic discovery momentum."
+  ],
+  "bottlenecks_and_weaknesses": [
+    "Legacy non-science uploads generate zero views and dilute overall channel thematic authority.",
+    "Low comment interaction and community engagement on technical posts limit algorithmic amplification.",
+    "Occasional Gemini API fallback latency required careful telemetry monitoring during peak studio operations."
+  ],
+  "topic_performance_highlights": [
+    "Materials discipline led the channel with 'How Teflon Sticks To Pans' achieving 1,369 views and 15 likes due to high everyday utility.",
+    "Energy and engineering disciplines demonstrated high efficiency with 'Metal With A Memory?' and 'Your Tongue Fails This Test' capturing over 1,200 views each.",
+    "Legacy non-science uploads recorded 0 views, confirming the necessity of a strict everyday science and applied technology focus."
+  ],
+  "next_week_topic_map": [],
+  "flow_clip_prompts": [
+    {
+      "slot_label": "Mon 04:00 WIB (EVERYDAY_TECH)",
+      "topic_title": "Why Non-Stick Surfaces Repel Eggs",
+      "suggested_filename": "fluoropolymer_surface_repel.mp4",
+      "why_flow_needed": "Macro view of water droplet sliding on microscopic fluoropolymer chains.",
+      "flow_prompt_en": "Extreme macro view, 9:16 vertical, hyper-realistic 8k render of water droplets beading and sliding instantly off a microscopic non-stick polymer coating surface, extreme depth of field, studio cinematic lighting, zero text or watermarks.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Tue 21:00 WIB (EVERYDAY_TECH)",
+      "topic_title": "Why High Voltage Lines Hum",
+      "suggested_filename": "corona_discharge_humid_air.mp4",
+      "why_flow_needed": "Visualizing violet ion glow around high-voltage cables in damp air.",
+      "flow_prompt_en": "Cinematic macro night shot, 9:16 vertical, high-voltage power line humming in a heavy rainstorm with faint purple corona discharge ionizing water droplets in the air, glowing electrical arcs, realistic physics, 4k resolution, no text.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Thu 04:00 WIB (EVERYDAY_TECH)",
+      "topic_title": "Why Dark OLED Pixels Save Power",
+      "suggested_filename": "oled_subpixel_grid_matrix.mp4",
+      "why_flow_needed": "Microscopic close-up of organic LED pixels switching completely off.",
+      "flow_prompt_en": "Extreme close-up macro, 9:16 vertical, microscopic grid of RGB OLED subpixels on a smartphone screen, individual red and green pixels glowing intensely while adjacent black pixels are completely dark and inactive, clean tech aesthetic, 8k.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    }
+  ],
+  "agent_1_directives": [
+    "Focus 100% of ideation on everyday science, engineering, materials, gadgets, and biotech.",
+    "Avoid political or economic commentary topics that yield zero scientific discovery value."
+  ],
+  "agent_2_directives": [
+    "Ensure all hook lines are 3-6 words, zero-spoiler, and anchored in tangible physical objects.",
+    "Refine question hooks to increase immediate viewer curiosity."
+  ],
+  "agent_3_directives": [
+    "Maintain crisp 26-38s high-retention pacing (86-112 spoken words) with pattern-interrupt hooks and loop-ready endings.",
+    "Select distinct Sci-Tech engines from mechanism_bank_catalog across consecutive scenes."
+  ],
+  "agent_4_animator_directives": [
+    "Expand mechanistic visualization beyond magnetic induction by utilizing optical emission and phase thermal presets.",
+    "Ensure all actor labels and result callouts remain concise and legible on mobile screens."
+  ],
+  "agent_5_directives": [
+    "Reject off-topic B-roll immediately during QA v1 and verify clean subtitle alignment.",
+    "Check audio levels and pacing to ensure high retention percentages."
+  ],
+  "agent_6_directives": [
+    "Prioritize macro laboratory footage and mechanistic circuit overlays over generic stock video.",
+    "Maintain clean naming conventions for auto-matched MP4 files."
+  ],
+  "mechanism_audit_summary": "Mechanistic animations were successfully introduced in key episodes, but reliance on default templates indicates a need for broader utilization of the 12 built-in engines, particularly optical_emission and phase_thermal.",
+  "mechanism_mismatches": [
+    "Episode ep_20261205_211907 reused optical emission without varying scene parameters; diversifying into membrane_transport earlier would improve visual accuracy."
+  ],
+  "new_mechanism_presets": [
+    {
+      "preset_id": "phase_change_heat_pipe",
+      "label_title": "VAPOR PHASE HEAT PIPE",
+      "engine_kind": "phase_thermal",
+      "accent_color": "orange",
+      "trigger_keywords": [
+        "vapor",
+        "chamber",
+        "cooling",
+        "heat pipe",
+        "laptop",
+        "thermal"
+      ],
+      "default_actor_a": "Hot CPU Base",
+      "default_actor_b": "Boiling Fluid",
+      "default_result": "Rapid Heat Dissipation",
+      "rationale": "Visualizes thermal phase change inside modern smartphone and laptop cooling systems."
+    },
+    {
+      "preset_id": "piezoelectric_spark_grid",
+      "label_title": "PIEZOELECTRIC CRYSTAL STRESS",
+      "engine_kind": "crystal_lattice",
+      "accent_color": "purple",
+      "trigger_keywords": [
+        "piezo",
+        "igniter",
+        "spark",
+        "crystal",
+        "pressure",
+        "lighter"
+      ],
+      "default_actor_a": "Mechanical Force",
+      "default_actor_b": "Quartz Crystal",
+      "default_result": "High-Voltage Spark!",
+      "rationale": "Demonstrates mechanical stress generating electrical charges in everyday consumer items."
+    }
+  ],
+  "workflow_efficiency_summary": "Production velocity remained stable across published videos this week. Revisions averaged below 0.2 per episode, and topic retry counts remained minimal. Gemini API rate limits were successfully mitigated using automated fallback models.",
+  "token_and_cost_optimizations": [
+    "Stagger cron execution offsets from sibling channels to prevent Gemini API rate limiting (429 errors).",
+    "Cache successful storyboard templates to reduce token consumption during Agent 3 script generation."
+  ],
+  "next_week_experiments": [
+    "Test 1.5-second ultra-fast physical drop hooks versus question-based hooks on weekday slots.",
+    "Experiment with interactive viewer comment CTAs ('Team A vs Team B') to boost engagement."
+  ],
+  "recommended_weekend_hours_wib": [
+    "04:00",
+    "21:00"
+  ],
+  "tech_radar_weekend_directives": [
+    "Next-gen quantum dots, photonic sensors & passive radiative cooling materials",
+    "Bio-inspired dry adhesives, grid thermal storage & compact superconductor tech"
+  ],
+  "audience_requests": [],
+  "audience_geo_insights": "International viewership accounts for 80.21% of total non-ID views, led by Canada (972 views), Great Britain (849 views), Netherlands (567 views), the United States (438 views), and Australia (364 views). This confirms that English-language everyday science content successfully resonates with Western Tier-1 geo markets."
+}
