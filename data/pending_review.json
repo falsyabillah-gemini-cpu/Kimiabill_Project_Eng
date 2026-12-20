@@ -1372,6 +1372,34 @@
       },
       "created_at": "2026-12-19T20:54:33+07:00",
       "updated_at": "2026-12-19T23:00:25+07:00"
+    },
+    "ep_20261220_202053": {
+      "episode_id": "ep_20261220_202053",
+      "slot": "slot_2100",
+      "topic_title": "The Paint Colder Than Ice",
+      "topic_slug": "paint_colder_than_ice",
+      "pillar": "materials",
+      "section_tag": "TECH_RADAR",
+      "source_url": "J. Kou et al., ACS Photonics 2017, 4, 3, 626–630",
+      "youtube_video_id": "gyg7ymNPCe4",
+      "youtube_url": "https://youtube.com/shorts/gyg7ymNPCe4",
+      "drive_url": "https://drive.google.com/drive/folders/1tEfAh5lFaW7ho7iMhyVLtbAbbstNDlW5",
+      "video_artifact_ref": "50630380612:studio-episode-50630380612",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261220_202053/FINAL_paint_colder_than_ice_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261220_202053/THUMBNAIL_paint_colder_than_ice_9x16.jpg",
+      "footage_tier_summary": "tier_2_photo_ken_burns=2, tier_1_video=3",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 0,
+      "qa_summary": "Score 9.5/10 (Vis 9.5, Sub 9.8, Aud 9.5)",
+      "pinned_comment": "Team WHITE or DARK roof? Comment WHITE or DARK! 👇 What everyday tech should we decode next?",
+      "duration_sec": 27.4,
+      "target_publish_iso": "2026-12-20T21:00:00+07:00",
+      "telegram_message_id": 523,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-20T20:26:42+07:00",
+      "updated_at": "2026-12-20T20:26:47+07:00"
     }
   }
 }
