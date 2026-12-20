@@ -6,26 +6,40 @@
       "mode": "rerender",
       "target_episode_id": "",
       "text": "Change topic"
+    },
+    {
+      "created_at_wib": "2026-12-20 23:10 WIB",
+      "mode": "rerender",
+      "target_episode_id": "",
+      "text": "Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'."
     }
   ],
   "agent_directives": {
     "agent_1": [
+      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ],
     "agent_2": [
+      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ],
     "agent_3": [
+      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ],
     "agent_5": [
+      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ],
-    "agent_6": [],
+    "agent_6": [
+      "[OWNER DIRECTIVE]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'."
+    ],
     "agent_7": [
+      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ],
     "agent_8": [
+      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ]
   },
