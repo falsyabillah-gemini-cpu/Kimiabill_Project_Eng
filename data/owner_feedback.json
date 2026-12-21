@@ -12,33 +12,46 @@
       "mode": "rerender",
       "target_episode_id": "",
       "text": "Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'."
+    },
+    {
+      "created_at_wib": "2026-12-21 23:18 WIB",
+      "mode": "rerender",
+      "target_episode_id": "",
+      "text": "Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video."
     }
   ],
   "agent_directives": {
     "agent_1": [
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
       "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ],
     "agent_2": [
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
       "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ],
     "agent_3": [
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
       "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ],
     "agent_5": [
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
       "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ],
     "agent_6": [
-      "[OWNER DIRECTIVE]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'."
+      "[OWNER DIRECTIVE]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
+      "[OWNER DIRECTIVE]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video."
     ],
     "agent_7": [
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
       "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ],
     "agent_8": [
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
       "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER FEEDBACK • 2026-11-29 20:45 WIB]: Change topic"
     ]
