@@ -41,7 +41,11 @@ from src.state import (
 from src.tools.asset_scout import scout_assets_for_scenes
 from src.tools.gdrive_sync import upload_episode_to_gdrive
 from src.tools.mechanistic_animator import render_hybrid_science_video
-from src.tools.qa_gate import lint_agent3_storyboard, run_gate0_checks
+from src.tools.qa_gate import (
+    get_shorts_duration_profile,
+    lint_agent3_storyboard,
+    run_gate0_checks,
+)
 from src.tools.remotion_renderer import is_remotion_available, render_remotion_hybrid_science_video
 from src.tools.social_publisher import publish_to_all_platforms
 from src.tools.thumbnail_maker import generate_cover_thumbnail
@@ -441,6 +445,9 @@ def run_agent_1_to_3(
             "- ZERO-SPOILER PUNCHY TITLE: Title MUST be **3 to 6 English words**, creating a sharp curiosity gap "
             "(e.g., 'Why Airplane Windows Have Holes', 'Why Golf Balls Need Dimples', 'How Gecko Feet Stick Dry') — "
             "NEVER spoil the answer inside the title and NEVER write dry textbook headlines ('Breakthroughs', 'Architecture', 'Future of...', 'Secret Behind...')!\n"
+            "- PERMANENT 0-3s RETENTION HOOK RULE: `hook_3s` MUST be <= 12-15 English words using 1 of 4 patterns: "
+            "(a) Counter-intuitive paradox, (b) Immediate physical stake/warning, (c) Relatable daily frustration, or (d) Shocking quantified fact. "
+            "NEVER start `hook_3s` with greetings ('Hey guys', 'Hello'), textbook trivia ('Have you ever wondered', 'Did you know'), or spoil the answer!\n"
             "PRIORITY 1: When `viral_candidates` has fresh everyday-relatable tech/science news, adapt them (`source_mode: 'viral_trend'`).\n"
             "PRIORITY 2 (Fallback): Select and sharpen unused ideas from `idea_bank_fallback_candidates` (`source_mode: 'idea_bank'`).\n"
             "Every candidate must be visualizable with REAL, concrete, family-safe everyday/tech/lab footage (never full animation), "
@@ -474,14 +481,13 @@ def run_agent_1_to_3(
         provider=a2_cfg["provider"],
         model=a2_cfg.get("model", a2_cfg["recommended_prod_model"]),
         system_prompt=(
-            f"You are Agent 2 (Global Shorts Hook & Editorial Auditor) for {brand_name}. Score all candidates strictly on:\n"
+            f"You are Agent 2 (Global Shorts Hook & Retention Auditor) for {brand_name}. Score all candidates strictly on:\n"
             "(1) 1.5-SECOND SCROLL-STOP POWER & EVERYDAY RELATABILITY: Does this feature an object or frustration a US/UK/global "
             "viewer touches daily PLUS a counterintuitive paradox or personal stakes ('Wait, why DOES that happen?!')? Penalize dry trivia!\n"
-            "(2) ZERO-SPOILER 3-6 WORD TITLE & 0-3s CURIOSITY HOOK: Penalize titles that give away the mechanism or sound like textbooks! "
-            "Reward mystery titles and hooks that open with a bold bet, contradiction, or everyday puzzle "
-            "(ZERO slow greetings, ZERO 'Have you ever wondered...' clichés, ZERO dictionary definitions).\n"
+            "(2) HIGH-RETENTION 0-3s HOOK & ZERO-SPOILER 3-6 WORD TITLE: Demand an immediate counterintuitive conflict, physical stake, or sharp paradox in <= 12-15 spoken words (viewed before second 3!) — "
+            "strictly PENALIZE slow greetings ('Hey guys'/'Have you ever wondered'/'Did you know'), textbook definitions, spoilers in the hook, or dry headlines.\n"
             "(3) CONCRETE VISUAL CONTRAST & NO DUPLICATES: Reject any candidate that overlaps `avoid_titles`.\n"
-            "Pick the #1 winner and give max 4 sharp improvement notes (rewriting title to <=6 spoiler-free English words if needed). "
+            "Pick the #1 winner and give max 4 sharp improvement notes (including the exact 0-3s anti-swipe hook line, Frame-1 visual trigger, & tight seamless loop). "
             f"{req_a2_note}"
         ),
         user_payload={
@@ -523,38 +529,69 @@ def run_agent_1_to_3(
 
     spoken_brand = get_brand_spoken_name()
     youtube_cta = get_youtube_cta()
+    dur_prof = get_shorts_duration_profile(brand)
+    custom_dur = owner_ro.get("target_duration_sec")
+    has_custom_dur = isinstance(custom_dur, list) and len(custom_dur) == 2
+    if has_custom_dur:
+        lo_d = max(16, int(custom_dur[0]))
+        hi_d = min(46, int(custom_dur[1]))
+        lo_w = max(42, int(round(lo_d * 2.75)))
+        hi_w = min(118, int(round(hi_d * 2.85)))
+        min_w_gate = max(38, lo_w - 8)
+        max_w_gate = min(122, hi_w + 10)
+    else:
+        lo_d, hi_d = dur_prof["target_duration_sec"]
+        lo_w, hi_w = dur_prof["target_words_shorts"]
+        min_w_gate = int(dur_prof["min_words_shorts"])
+        max_w_gate = int(dur_prof["max_words_shorts"])
+
+    is_short_exp = (not has_custom_dur) and bool(dur_prof["is_experiment_active"])
     radar_a3_note = (
-        "WEEKEND 'TECH RADAR' EPISODE (~30-38s TOTAL): Do NOT open with 'Welcome to Tech Radar'! "
-        "Open scene_1 (0-2.5s) IMMEDIATELY with an everyday pain point or bold prediction, weave in the new breakthrough "
+        f"WEEKEND 'TECH RADAR' EPISODE (STILL STRICT {lo_d}-{hi_d}s TOTAL): Do NOT open with 'Welcome to Tech Radar'! "
+        "Open scene_1 (0-3s) IMMEDIATELY with an everyday pain point or bold prediction, weave in the new breakthrough "
         "naturally in scene 2-3 (naming the university/lab/company & mechanism), and end cleanly right after the aha moment. "
         "In `references`, cite verifiable journal/institution sources. "
         if is_radar
-        else "WEEKDAY 'EVERYDAY TECH' EPISODE (~28-36s TOTAL): Keep every line grounded in real devices/homes/streets people touch daily, "
+        else f"WEEKDAY 'EVERYDAY TECH' EPISODE (STRICT {lo_d}-{hi_d}s TOTAL): Keep every line grounded in real devices/homes/streets people touch daily, "
         "and end crisply right after the 'aha!' payoff (zero slow outro). "
     )
-    custom_dur = owner_ro.get("target_duration_sec")
-    if isinstance(custom_dur, list) and len(custom_dur) == 2:
-        lo_d, hi_d = max(26, int(custom_dur[0])), min(46, int(custom_dur[1]))
-        lo_w, hi_w = max(82, int(lo_d * 2.85)), int(hi_d * 2.95)
-        duration_rule = f"~{lo_d}-{hi_d}s spoken ({lo_w}-{hi_w} English words across 5-6 tight scenes; NEVER below 80 words)"
+
+    if is_short_exp or (hi_d <= 26):
+        duration_rule = (
+            f"STRICTLY {lo_d}-{hi_d}s total spoken (~20s RETENTION EXPERIMENT: TARGET {lo_w}-{hi_w} English words total across 4 tight scenes, "
+            f"~12-17 words per scene — COUNT WORDS BEFORE OUTPUT: MINIMUM >= {min_w_gate} words, NEVER > {max_w_gate} words!)"
+        )
+        flow_rules = (
+            "- **[0-3s] Anti-Swipe Concrete Hook (scene_1)**: MAX 8-13 words! Start directly with a physical paradox, personal stakes, "
+            "or visual bet ('Wait—why do torn QR codes still scan perfectly?'). ZERO greeting, ZERO spoiler, ZERO 'Have you ever wondered'/'Did you know'. Frame 1 MUST show a concrete filmable object.\n"
+            "- **[3-15s] Flash Mechanism + 1 Sharp Analogy (scenes 2-3)**: Super punchy pacing (~12-17 words/scene), explain 1 core mechanism completely with 1 concrete everyday analogy.\n"
+            "- **[15-22s] Complete Payoff + Seamless Loop (scene_4)**: Resolve 100% of the mystery (ZERO cliffhanger!) and craft the closing line to flow smoothly back into scene_1's opening hook for >100% rewatch loop! "
+            f"Optional <=1.5s CTA only if needed: '{youtube_cta}'."
+        )
     else:
         duration_rule = (
-            "~30-38s spoken (90-112 English words across 5-6 tight scenes, ~17-21 words per scene; NEVER below 80 words)"
-            if is_radar
-            else "~28-36s spoken (86-106 English words across 5-6 tight scenes, ~17-20 words per scene; NEVER below 80 words)"
+            f"STRICTLY {lo_d}-{hi_d}s total spoken (TARGET {lo_w}-{hi_w} English words total across 4-5 tight scenes, "
+            f"~16-21 words per scene — COUNT WORDS BEFORE OUTPUT: MINIMUM >= {min_w_gate} words, NEVER > {max_w_gate} words!)"
         )
+        flow_rules = (
+            "- **[0-3s] Anti-Swipe Concrete Hook (scene_1)**: MAX 10-15 words! Start directly with an impossible paradox, personal stakes, "
+            "or a 1-second visual bet ('Wait—how does a dead phone still pay at checkout?'). NEVER start with 'Hey guys', 'Have you ever wondered', or 'Did you know'.\n"
+            "- **[3-26s] Reveal -> Re-Hook -> Mechanism (scenes 2-4)**: Include a sharp mid-video re-hook ('Here is the weird twist—' / 'Except there is a catch:') with 1 concrete analogy.\n"
+            f"- **[26-36s] Fast Payoff & Loop-Ready Ending (final scene)**: End cleanly RIGHT after the aha twist! Never say 'Thank you for watching'. "
+            f"If adding a quick <=1.5s CTA, say '{youtube_cta}'."
+        )
+
     spoken_requester = requested_by.lstrip("@") if requested_by else ""
     req_a3_note = (
         f"VIEWER REQUEST FROM '{requested_by}' (comment: '{request_source_comment or topic_hint}'): "
-        f"In scene_1, give a quick shoutout right beside the hook ('Answering {spoken_requester}'s question!'), "
-        f"and in the closing line thank {spoken_requester} briefly! "
+        f"Mention {spoken_requester} ONLY in the FINAL scene as a quick thank-you! NEVER greet and NEVER mention the requester in scene_1: scene_1 MUST remain a pure curiosity/paradox hook! "
         if requested_by
         else ""
     )
 
     a3_system_prompt = (
-        f"You are Agent 3 (English Script, Shot-List & Mechanistic Storyboard Reviser) for {spoken_brand}. "
-        f"Write a crisp, high-retention conversational American English script ({duration_rule}) "
+        f"You are Agent 3 (High-Retention American English Sci-Tech Script & Storyboard Reviser) for {spoken_brand}. "
+        f"Write a crisp, high-retention script ({duration_rule}) "
         "applying Agent 2's notes and `weekly_growth_directives`.\n"
         "STRICT ENGLISH-ONLY RULE: 100% American English across EVERY field (narration, title, overlay_badge, mechanism labels). "
         "ZERO Indonesian words (never use SIMULASI, MEKANISME, EFEK, HASIL, SOLUSI, MOLEKUL, GAYA, REAKSI, IKATAN, TAHAP). "
@@ -562,19 +599,15 @@ def run_agent_1_to_3(
         "SPEECH & BRAND CTA HYGIENE:\n"
         f"- In spoken `narration`, ALWAYS write '{spoken_brand}' (ZERO underscores, ZERO '@' symbols!). Never use 'Follow' on YouTube.\n"
         "- TITLE RULE: `title` MUST be 3 to 6 punchy English words WITHOUT spoiling the answer!\n"
+        "- ANTI-CLIFFHANGER RULE: Fully resolve 1 concrete science mechanism inside this Short so viewers feel satisfied & hit Like.\n"
         f"{req_a3_note}{radar_a3_note}"
-        "SHORTS RETENTION STRUCTURE (STRICT 26-38s HIGH-RETENTION TARGET):\n"
-        "- Scene 1 (0-2.5s Pattern-Interrupt Hook — ZERO GREETING, ZERO SPOILER): Start directly with an impossible paradox, personal stakes, "
-        "or a 1-second visual bet ('Wait—how does a dead phone still pay at checkout?'). NEVER start with 'Hey guys' or 'Have you ever wondered'.\n"
-        "- Middle scenes (Reveal -> Re-Hook -> Hidden Mechanism): Include a sharp mid-video re-hook around scene 3 ('Here is the weird twist—' / 'Except there is a catch:') so viewers never swipe away mid-explanation.\n"
-        f"- Final scene (Fast Payoff & Loop-Ready Ending — ZERO DEAD-AIR OUTRO): End cleanly RIGHT after the aha twist! Never say 'Thank you for watching'. "
-        f"If adding a quick <=1.5s CTA, say '{youtube_cta}' + optional 1-word poll.\n"
-        "VISUAL SHOT QUERY RULES (3-TIER WATERFALL):\n"
+        f"SHORTS RETENTION STRUCTURE:\n{flow_rules}\n"
+        "VISUAL SHOT QUERY RULES (REAL FOOTAGE >= 85%):\n"
         "- Every scene's `visual_query` MUST be a concrete 2 to 4 word English phrase naming a real filmable physical object/action "
         "(e.g. 'nonstick frying pan egg', 'contactless card tap phone', 'smartwatch green optical sensor'). Never abstract concepts!\n"
         "- Provide 2-3 equally concrete `fallback_queries` and populate `negative_keywords` (`['logo', 'text', 'watermark', 'presentation', 'lecture', 'intro', 'slide']`).\n"
-        "MECHANISTIC DIAGRAM & SCIENTIFIC ACCURACY RULES:\n"
-        "- For ALL middle explanation scenes (scenes 2 through second-to-last), ALWAYS provide BOTH `overlay_badge` AND `mechanism`.\n"
+        "MECHANISTIC DIAGRAM & ANTI-CLUTTER SAFE-ZONE RULES:\n"
+        "- For ALL middle explanation scenes (scenes 2 through second-to-last), ALWAYS provide BOTH `overlay_badge` AND `mechanism`. Leave scene_1 `mechanism` null so the clean 0-3s Hook banner stands alone.\n"
         "- Choose `mechanism.kind` strictly matching the domain (NO consecutive duplicate engines: scene[i].kind != scene[i-1].kind!):\n"
         "  Specialized Engines: 'magnetic_induction', 'circuit_signal', 'optical_emission', 'phase_thermal', 'phase_transition', "
         "'membrane_transport', 'osmosis_membrane', 'crystal_lattice', 'electron_transfer', 'redox_reaction', 'polymer_crosslink', "
@@ -586,8 +619,8 @@ def run_agent_1_to_3(
         "- Populate `mechanism.condition_badge` ONLY with real verified physical/chemical/mathematical parameters when directly relevant "
         "(e.g. '100°C -> 180°C', 'pH 2.0', 'ΔV = 1600×', 'C(23,2) = 253', '104.5° H-O-H') — NEVER invent fake numbers or units! "
         "Add a concise `mechanism.mechanism_note` (<= 56 chars) summarizing the governing scientific law.\n"
-        "- Set `allow_remotion_visual: true` ONLY on up to 2 middle scenes (never scene_1 hook, never final CTA, never all scenes) "
-        "when a microscopic/sub-atomic/abstract process cannot be filmed by a real camera; keep real-world camera footage everywhere else.\n"
+        "- Set `allow_remotion_visual: true` on AT MOST 1 middle scene (never scene_1 hook, never final scene, never all scenes) "
+        "ONLY when a microscopic/sub-atomic process cannot be filmed by a real camera; keep >=85% real-world camera footage everywhere else.\n"
         "- Always set copyright-free `sfx_cue` (whoosh/pop/riser/spark/ding/chime) and populate `references` with 1-3 real verifiable engineering/science sources (for description only)."
     )
 
@@ -598,7 +631,7 @@ def run_agent_1_to_3(
         issues: list[str] = Field(default_factory=list, description="Exact scientific contradictions, acronym typos, or engine mismatches")
 
     fix_feedback: list[str] = []
-    for a3_pass in range(2):
+    for a3_pass in range(3):
         user_payload_a3 = {
             "winner_idea": winner.model_dump(),
             "audit_notes": state.agent2.improvement_notes,
@@ -621,10 +654,15 @@ def run_agent_1_to_3(
             handoff_path=paths["handoffs"] / "agent3_script.json",
         )
 
-        # Gate 1: Deterministic English-only + placeholder + duplicate-engine linter (0 tokens)
-        lint_errs = lint_agent3_storyboard(cand_a3)
+        # Gate 1: Deterministic English-only + placeholder + 0-3s hook + word-count linter (0 tokens)
+        lint_errs = lint_agent3_storyboard(cand_a3, min_words=min_w_gate, max_words=max_w_gate)
+        hook_words = len((cand_a3.scenes[0].narration or "").split()) if cand_a3.scenes else 0
+        if hook_words > 16:
+            lint_errs.append(
+                f"scene_1 hook too long ({hook_words} words > 16 max for 0-3s anti-swipe). Trim scene_1 to 8-14 punchy words!"
+            )
 
-        # Gate 2: Lightweight Pre-Render Science & Acronym Fact-Check LLM Pass (only when lint clean or final pass)
+        # Gate 2: Lightweight Pre-Render Science & Acronym Fact-Check LLM Pass
         fc_errs: list[str] = []
         if not lint_errs:
             try:
@@ -653,13 +691,13 @@ def run_agent_1_to_3(
             break
 
         print(f"[pipeline] Storyboard QA gate pass {a3_pass + 1} flagged {len(all_errs)} issue(s): {all_errs}")
-        if a3_pass == 0:
-            if any("script too short" in e for e in lint_errs):
-                total_w = sum(len((sc.narration or "").split()) for sc in cand_a3.scenes)
+        if a3_pass < 2:
+            total_w = sum(len((sc.narration or "").split()) for sc in cand_a3.scenes)
+            if any("script too short" in e for e in lint_errs) or any("script too long" in e for e in lint_errs):
                 all_errs.insert(
                     0,
-                    f"CRITICAL WORD COUNT FIX: Previous draft had only {total_w} spoken words! "
-                    f"You MUST write 88 to 108 total English spoken words across 5-6 scenes (~17-21 words per scene) so TTS reaches 28-36s.",
+                    f"CRITICAL WORD COUNT FIX: Previous draft had {total_w} spoken words! "
+                    f"You MUST write strictly {lo_w} to {hi_w} total English spoken words (min {min_w_gate}, max {max_w_gate}) for {lo_d}-{hi_d}s runtime.",
                 )
             fix_feedback = all_errs
             continue
@@ -849,11 +887,26 @@ def run_agent_5_video_qa(
     version: int = 1,
 ) -> tuple[EpisodeState, Agent5AuditOutput]:
     """Strict multimodal Video QA Audit inspecting the rendered contact sheet + Gate 0 report."""
+    from src.tools.telegram_notify import get_owner_runtime_overrides
+
     brand, agents_cfg = load_configs()
     paths = episode_paths(episode_id)
     state = load_or_init_state(episode_id)
     if state.agent3 is None or state.render_plan is None or state.gate0 is None:
         raise RuntimeError("Render proxy and Gate 0 before running Agent 5 QA.")
+
+    dur_prof = get_shorts_duration_profile(brand)
+    owner_ro = get_owner_runtime_overrides()
+    custom_dur = owner_ro.get("target_duration_sec")
+    if isinstance(custom_dur, list) and len(custom_dur) == 2:
+        lo_d = max(16, int(custom_dur[0]))
+        hi_d = min(46, int(custom_dur[1]))
+        min_d_a5 = float(max(15, lo_d - 2))
+        max_d_a5 = float(min(50, hi_d + 4))
+    else:
+        lo_d, hi_d = dur_prof["target_duration_sec"]
+        min_d_a5 = float(dur_prof["min_duration_sec"])
+        max_d_a5 = float(dur_prof["max_duration_sec"])
 
     min_qa = float(brand.get("guardrails", {}).get("min_qa_score", 7.5))
     a5_cfg = agents_cfg["agents"]["agent_5_video_qa"]
@@ -865,23 +918,21 @@ def run_agent_5_video_qa(
         system_prompt=(
             f"You are Agent 5 (Strict Multimodal Video QA Auditor) for {brand_name} ({get_brand_handle()}). "
             "Inspect the attached contact sheet image carefully alongside Gate 0 technical checks and script. "
-            "House Visual Style Note: We use a Selective Hybrid Remotion 9:16 engine — most scenes show full-screen real B-roll footage "
-            "with frosted mechanistic overlay cards + gold/white word-by-word karaoke captions, while up to 2 middle microscopic/abstract scenes "
-            "(or fallback scenes) intentionally render on a dark animated lab-grid scientific simulation canvas. Do NOT flag intentional dark "
-            "scientific simulation diagrams as missing B-roll.\n"
+            "House Visual Style Note: We use a Clean Creator-First Selective Hybrid Remotion 9:16 engine — >=85% real full-screen B-roll "
+            "with bold yellow-accent hook typography on scene_1, zero top corner AI badges, max 1 primary visual element per frame, "
+            "and safe-zone gold/white word-by-word karaoke captions, while at most 1 middle microscopic/abstract scene (or tier3 fallback) "
+            "renders on a dark animated lab-grid simulation canvas. Do NOT flag intentional dark scientific simulation diagrams or missing corner badges.\n"
             "Be objective and strict — check EVERY item:\n"
             "0. SAFETY FIRST: Any nudity, suggestive, violent or inappropriate frame for a family-friendly tech/science "
             "channel = automatic fail with revision_target 'asset_scout' and that scene in affected_scenes.\n"
-            "1. Full-screen 9:16 framing & clarity: Real video, photo-Ken-Burns, or dark lab-grid scientific simulation fills the 9:16 vertical frame cleanly "
-            "without tiny boxed footage over static blur, watermarks, green-screen artifacts, or off-topic visuals.\n"
+            "1. Full-screen 9:16 framing, 0-3s Hook & clarity: Scene_1 MUST open with a ruthless <=15-word paradox/stake/mystery "
+            "(ZERO slow greetings/'Have you ever wondered'/'Did you know' or spoilers). Visuals fill 9:16 cleanly without tiny boxed footage, watermarks, green-screen artifacts, or off-topic clips.\n"
             "2. Mechanistic overlays & English-only check: Animated SVG mechanism cards are sharp with ZERO clipped text, ZERO Indonesian "
-            "tokens (SIMULASI, EFEK, HASIL, MOLEKUL, REAKSI, IKATAN, GAYA), ZERO placeholder strings (Molecule B), and handle displays @Bill_explains12. "
-            "(Note: standard English labels like OUTCOME:, RESULT:, EFFECT:, and SIMULATION are completely valid English — do NOT flag them.)\n"
-            "3. Duo mascots: Tech-geek mascots sit cleanly in the safe corner without blocking subtitles or central diagrams.\n"
-            "4. Subtitle readability: Word-by-word karaoke captions (white with gold #FFD633 active highlight) are crisp, centered, uncrowded, and inside the vertical Shorts safe zone.\n"
-            "5. Final CTA ending: Confirm the LAST frame keeps active visual/mascot energy with a compact Subscribe pill and ZERO static 'THANK YOU FOR WATCHING' or 'SOURCES & REFERENCES' card.\n"
-            "6. Gate 0 audio/video health: Must pass technical checks.\n"
-            "7. Hook & Retention Pacing: Confirm scene_1 delivers an immediate scroll-stopping curiosity hook.\n"
+            "tokens (SIMULASI, EFEK, HASIL, MOLEKUL, REAKSI, IKATAN, GAYA), and ZERO placeholder strings (Molecule B). "
+            "(Standard English labels like OUTCOME:, RESULT:, EFFECT:, and SIMULATION are valid English.)\n"
+            "3. Clean Anti-Clutter Safe Zone: Confirm captions (white with gold #FFD633 active highlight) and cards stay cleanly left of the right UI icon rail and above the bottom YouTube title overlay.\n"
+            "4. Final Closing Loop: Confirm the LAST frame stays visually active with a compact Subscribe pill and ZERO static 'THANK YOU FOR WATCHING' or 'SOURCES & REFERENCES' card.\n"
+            f"5. Shorts Pacing ({min_d_a5:.0f}-{max_d_a5:.0f}s valid; ideal {lo_d}-{hi_d}s) & Gate 0 Health: Any video within [{min_d_a5:.0f}s, {max_d_a5:.0f}s] PASSES duration cleanly — do NOT reject a crisp {lo_d}-{hi_d}s video for brevity!\n"
             f"Set `passed: true` ONLY if Gate 0 passed AND overall_score >= {min_qa} AND no major visual/language defects exist. "
             "If failing, specify exact `revision_target` ('asset_scout', 'editor', or 'both'), `affected_scenes`, and up to 4 sharp `patch_instructions`."
         ),
@@ -1079,13 +1130,13 @@ def prepare_episode_thumbnail(episode_id: str) -> EpisodeState:
         req_a7_note = (
             f"IMPORTANT — VIEWER REQUEST SHOUTOUT: This episode fulfills a comment request from '{state.requested_by}' "
             f"(comment: '{state.request_source_comment or ''}'). Mention '{state.requested_by}' clearly inside BOTH `caption` AND `pinned_comment` "
-            f"thanking them, then ask a super easy 1-word binary poll tied to this topic!"
+            f"thanking them casually, then ask 1 super easy personal-experience or binary question tied to this topic so viewers want to reply!"
             if state.requested_by
             else (
-                "COMMENT-BOOSTER PINNED COMMENT RULE: NEVER write generic 'Did you know this?'. "
-                "Both `caption` (closing line) AND `pinned_comment` MUST pose ONE playful, specific 1-word debate or poll "
-                "tied directly to THIS video's everyday tech topic (e.g. 'Team Dark Mode or Light Mode? Comment DARK or LIGHT! 👇'), "
-                "followed briefly by: 'What everyday tech should we decode next?' Keep `pinned_comment` under 200 chars."
+                "ORGANIC CONVERSATION PINNED COMMENT RULE: Write ONE casual, human-sounding English question (<= 110 chars) asking viewers' real personal experience "
+                "or light relatable debate ('Ever noticed this happening to you?' / 'Team A or Team B?') directly tied to THIS video. "
+                "DO NOT append robotic ad tails like 'What everyday tech should we decode next?' or 'Subscribe & share!'. "
+                "FORBIDDEN WORD: NEVER use 'follow' anywhere in YouTube title, caption, or pinned_comment."
             )
         )
         from src.tools.telegram_notify import get_agent_specific_owner_directives

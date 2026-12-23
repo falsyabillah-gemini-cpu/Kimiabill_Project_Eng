@@ -114,19 +114,34 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
   const isLast = sceneIdx === totalScenes - 1;
   const isRemotionFull = segment.visual_mode === "remotion_full_science" || !segment.footage_url;
 
-  // Smooth Ken-Burns scale on real footage (micro motion keeps Shorts retention crisp)
+  // Dynamic Ken-Burns scale + directional pan so real clips & photo stills always feel alive
   const motionScale =
     segment.motion === "slow_zoom_out"
-      ? interpolate(frame, [0, Math.max(1, durationInFrames)], [1.1, 1.0])
+      ? interpolate(frame, [0, Math.max(1, durationInFrames)], [1.16, 1.02])
       : segment.motion === "static"
-        ? 1.02
-        : interpolate(frame, [0, Math.max(1, durationInFrames)], [1.0, 1.09]);
+        ? interpolate(frame, [0, Math.max(1, durationInFrames)], [1.04, 1.11])
+        : interpolate(frame, [0, Math.max(1, durationInFrames)], [1.02, 1.15]);
 
-  // Quick 8-frame fade entrance for pattern interrupt transitions
+  const panX =
+    sceneIdx % 3 === 1
+      ? interpolate(frame, [0, Math.max(1, durationInFrames)], [-18, 18])
+      : sceneIdx % 3 === 2
+        ? interpolate(frame, [0, Math.max(1, durationInFrames)], [18, -18])
+        : 0;
+  const panY =
+    sceneIdx % 2 === 0
+      ? interpolate(frame, [0, Math.max(1, durationInFrames)], [10, -10])
+      : interpolate(frame, [0, Math.max(1, durationInFrames)], [-8, 8]);
+
+  // Crisp 5-frame cut/snap pattern-interrupt transition between scenes
   const wipeProgress =
     sceneIdx > 0
-      ? interpolate(frame, [0, 8], [0, 1], { extrapolateRight: "clamp" })
+      ? interpolate(frame, [0, 5], [0, 1], { extrapolateRight: "clamp" })
       : 1;
+  const cutSnapScale =
+    sceneIdx > 0
+      ? interpolate(frame, [0, 6], [1.05, 1.0], { extrapolateRight: "clamp" })
+      : 1.0;
 
   const startFromFrames = Math.max(0, Math.round((segment.footage_start_offset || 0) * fps));
 
@@ -135,6 +150,7 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
       style={{
         overflow: "hidden",
         opacity: wipeProgress,
+        transform: `scale(${cutSnapScale})`,
       }}
     >
       {/* Layer 1: Either Real Footage OR Full Remotion Scientific Simulation Backdrop */}
@@ -150,7 +166,7 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              transform: `scale(${motionScale})`,
+              transform: `scale(${motionScale}) translate(${panX}px, ${panY}px)`,
             }}
           />
           {/* Top & Bottom subtle readability vignettes */}
@@ -165,7 +181,7 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
         </AbsoluteFill>
       )}
 
-      {/* Layer 2: Top Brand + Stage Pill */}
+      {/* Layer 2: Clean TopHud (null by default for creator-first look) */}
       <TopHud
         sectionTag={sectionTag}
         discipline={discipline}
@@ -175,8 +191,8 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
         requestedBy={requestedBy}
       />
 
-      {/* Layer 3: Scene 1 Hook Banner OR Mechanistic Scientific Animation */}
-      {isFirst && (
+      {/* Layer 3: Max 1 primary visual element per frame (either 0-3s Hook banner OR Middle-Scene Mechanism card) */}
+      {isFirst && !segment.mechanism && (
         <HookTitleBanner
           title={title}
           sectionTag={sectionTag}
@@ -185,37 +201,37 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
         />
       )}
 
-      {segment.mechanism ? (
+      {!isFirst && !isLast && segment.mechanism ? (
         <ScientificMechanismCard
           mechanism={segment.mechanism}
           discipline={discipline}
           variant={isRemotionFull ? "full_canvas" : "overlay"}
         />
-      ) : segment.overlay_badge ? (
+      ) : !isFirst && !isLast && isRemotionFull && segment.overlay_badge ? (
         <ScientificMechanismCard
           mechanism={{
             kind: "minimal_formula_badge",
-            title: isRemotionFull ? "SCIENCE SIMULATION" : "SCIENCE NOTE",
+            title: "SCIENCE CONCEPT",
             actor_a: segment.overlay_badge,
             actor_b: "",
             result: segment.overlay_badge,
             caption: "",
           }}
           discipline={discipline}
-          variant={isRemotionFull ? "full_canvas" : "overlay"}
+          variant="full_canvas"
         />
       ) : null}
 
-      {/* Layer 4: Mascots (if enabled) */}
-      {useMascot && (
+      {/* Layer 4: Mascots ONLY if explicitly enabled AND frame has no mechanism/hook card */}
+      {useMascot && !isFirst && !segment.mechanism && (
         <MascotPairOverlay
-          poseType={isFirst ? "curious" : isLast ? "celebrate" : "explain"}
-          side={isFirst || isLast ? "both" : sceneIdx % 2 === 1 ? "left" : "right"}
+          poseType={isLast ? "celebrate" : "explain"}
+          side={sceneIdx % 2 === 1 ? "left" : "right"}
           mascotUrls={mascotUrls}
         />
       )}
 
-      {/* Layer 5: Seamless Loop Closing Pill on final ~1.45s */}
+      {/* Layer 5: Minimal subtle Closing Pill on final ~1.35s */}
       {isLast && (
         <ClosingSubscribePill
           durationSec={segment.duration_sec}

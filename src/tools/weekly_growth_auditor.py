@@ -1049,7 +1049,7 @@ def _deliver_audit_to_drive_and_email(
     email_body = ("\n\n".join(header_links) + "\n\n" if header_links else "") + report_md
 
     tg_sent = False
-    notify_email_also = os.environ.get("NOTIFY_EMAIL_ALSO", "true").strip().lower() == "true"
+    notify_email_also = os.environ.get("NOTIFY_EMAIL_ALSO", "false").strip().lower() == "true"
     try:
         from src.tools.telegram_notify import (
             send_telegram_document,
@@ -1079,8 +1079,8 @@ def _deliver_audit_to_drive_and_email(
     except Exception as exc:
         print(f"[telegram] Warning sending weekly audit to Telegram: {exc}")
 
-    if tg_sent and not notify_email_also:
-        print("[agent8] Email skipped as full report was delivered via Telegram.")
+    if not notify_email_also:
+        print("[agent8] Email notification disabled (Telegram-only mode).")
         return
 
     subject = f"[{brand_name}] Weekly Visual Audit PDF ({audit.week_ending})"
@@ -1693,7 +1693,7 @@ def send_flow_prompts_and_guide_email(
         subject = f"[{brand_name}] Google AI Flow Prompts & Drive Folder ({today})"
 
         tg_sent = False
-        notify_email_also = os.environ.get("NOTIFY_EMAIL_ALSO", "true").strip().lower() == "true"
+        notify_email_also = os.environ.get("NOTIFY_EMAIL_ALSO", "false").strip().lower() == "true"
         try:
             from src.tools.telegram_notify import (
                 send_telegram_document,
@@ -1709,7 +1709,7 @@ def send_flow_prompts_and_guide_email(
         except Exception as exc:
             print(f"[telegram] Peringatan kirim prompt Flow ke Telegram: {exc}")
 
-        if not (tg_sent and not notify_email_also):
+        if notify_email_also:
             try:
                 r1 = requests.post(
                     webhook_url,

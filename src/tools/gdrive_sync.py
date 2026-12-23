@@ -580,7 +580,7 @@ def _upload_via_webhook(
     ] if sheet_id else []
 
     tg_sent = False
-    notify_email_also = os.environ.get("NOTIFY_EMAIL_ALSO", "true").strip().lower() == "true"
+    notify_email_also = os.environ.get("NOTIFY_EMAIL_ALSO", "false").strip().lower() == "true"
     interactive_gate = os.environ.get("ENABLE_INTERACTIVE_AUDIT_GATE", "true").strip().lower() == "true"
     brand_upper = get_brand_name().upper()
     if not interactive_gate:
@@ -605,14 +605,18 @@ def _upload_via_webhook(
                     tg_sent = send_telegram_message(tg_caption)
                 print(f"[telegram] Preview video & episode status sent to Telegram (ok={tg_sent})")
         except Exception as tg_exc:
-            print(f"[telegram] Warning: Telegram delivery failed (email fallback): {tg_exc}")
+            print(f"[telegram] Warning: Telegram delivery failed: {tg_exc}")
     else:
         tg_sent = True  # Delivered by interactive 4-button Telegram Audit card after upload
 
-    skip_email = bool(tg_sent and not notify_email_also)
+    skip_email = not notify_email_also
     notif_status = "Telegram to owner" if skip_email else (f"Telegram + Email to {notify_to}" if tg_sent else f"Email to {notify_to}")
     if sheet_row:
         sheet_row[-2] = notif_status
+
+    if skip_email and not sheet_id:
+        print("[gdrive] Email notification disabled (Telegram-only mode).")
+        return folder_url
 
     sections = []
     if sheet_url:
@@ -650,7 +654,7 @@ def _upload_via_webhook(
             timeout=60,
         )
         if skip_email:
-            print("[gdrive] Google Sheet Tracker updated (email skipped as already delivered via Telegram)")
+            print("[gdrive] Google Sheet Tracker updated (email skipped — Telegram-only mode)")
         else:
             print(f"[gdrive] Email notification{' & Sheet Tracker update' if sheet_id else ''} sent to {notify_to}")
     except Exception as exc:
