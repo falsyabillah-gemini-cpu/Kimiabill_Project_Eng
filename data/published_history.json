@@ -748,5 +748,23 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261224_023906_r1t3",
+    "published_at_wib": "2026-12-24T02:49:46+07:00",
+    "title": "Your Fingers Wrinkle For This",
+    "discipline": "biotech",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/n7uLvvavXwE",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/14_RRcMVtXmN8B5aEmBbZ4Oxis1qg-NWs",
+    "qa_score": null,
+    "duration_sec": 24.8,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
