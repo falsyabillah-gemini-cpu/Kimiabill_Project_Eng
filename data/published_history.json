@@ -766,5 +766,25 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261225_024600_r1t2",
+    "published_at_wib": "2026-12-26T02:33:53+07:00",
+    "title": "Why Car Glass Won't Shatter",
+    "discipline": "materials",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/rgaY4iykEVk",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1jEJ1JJozJ4G0w2UlgPFqH2vKZ4GA4Cjg",
+    "qa_score": 9.2,
+    "duration_sec": 21.9,
+    "hook_line": "",
+    "revisions_used": 1,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
   }
 ]
