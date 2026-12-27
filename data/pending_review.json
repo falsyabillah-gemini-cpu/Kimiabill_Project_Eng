@@ -24,10 +24,24 @@
       "target_publish_iso": "2026-12-28T21:00:00+07:00",
       "telegram_message_id": 691,
       "reminder_sent": true,
-      "status": "awaiting_review",
-      "ai_audit_result": null,
+      "status": "approved_by_ai",
+      "ai_audit_result": {
+        "decision": "APPROVE",
+        "overall_score": 9.5,
+        "fatal_flaws": [],
+        "checks": {
+          "hook_visual_match": "PASS",
+          "tts_pronunciation_and_flow": "PASS",
+          "english_only_and_handle": "PASS",
+          "science_fact_accuracy": "PASS",
+          "animation_diversity_and_clean_text": "PASS",
+          "zero_static_outro": "PASS"
+        },
+        "revision_instruction": "",
+        "audit_mode": "keyframe_fallback"
+      },
       "created_at": "2026-12-28T01:19:08+07:00",
-      "updated_at": "2026-12-28T01:32:54+07:00"
+      "updated_at": "2026-12-28T01:45:42+07:00"
     },
     "ep_20261227_013539": {
       "episode_id": "ep_20261227_013539",
@@ -52,10 +66,26 @@
       "target_publish_iso": "2026-12-27T21:00:00+07:00",
       "telegram_message_id": 684,
       "reminder_sent": true,
-      "status": "awaiting_review",
-      "ai_audit_result": null,
+      "status": "held_by_ai",
+      "ai_audit_result": {
+        "decision": "HOLD",
+        "overall_score": 3.8,
+        "fatal_flaws": [
+          "Severe topic mismatch: slot_2100 expected 'The Crystal That Swallows Water', but the video covers capacitive touchscreen ghost touches ('The Ghost in Your Phone')."
+        ],
+        "checks": {
+          "hook_visual_match": "FAIL",
+          "tts_pronunciation_and_flow": "PASS",
+          "english_only_and_handle": "PASS",
+          "science_fact_accuracy": "PASS",
+          "animation_diversity_and_clean_text": "PASS",
+          "zero_static_outro": "PASS"
+        },
+        "revision_instruction": "Replace with the correct video asset for 'The Crystal That Swallows Water' or reassign slot metadata.",
+        "audit_mode": "gemini_file_api"
+      },
       "created_at": "2026-12-27T01:44:09+07:00",
-      "updated_at": "2026-12-28T01:32:53+07:00"
+      "updated_at": "2026-12-28T01:43:29+07:00"
     },
     "ep_20261227_012806_r1t3": {
       "episode_id": "ep_20261227_012806_r1t3",
@@ -80,10 +110,24 @@
       "target_publish_iso": "2026-12-26T21:00:00+07:00",
       "telegram_message_id": 680,
       "reminder_sent": true,
-      "status": "awaiting_review",
-      "ai_audit_result": null,
+      "status": "approved_by_ai",
+      "ai_audit_result": {
+        "decision": "APPROVE",
+        "overall_score": 9.5,
+        "fatal_flaws": [],
+        "checks": {
+          "hook_visual_match": "PASS",
+          "tts_pronunciation_and_flow": "PASS",
+          "english_only_and_handle": "PASS",
+          "science_fact_accuracy": "PASS",
+          "animation_diversity_and_clean_text": "PASS",
+          "zero_static_outro": "PASS"
+        },
+        "revision_instruction": "",
+        "audit_mode": "keyframe_fallback"
+      },
       "created_at": "2026-12-27T01:33:48+07:00",
-      "updated_at": "2026-12-28T01:32:52+07:00"
+      "updated_at": "2026-12-28T01:42:05+07:00"
     },
     "ep_20261227_010516": {
       "episode_id": "ep_20261227_010516",

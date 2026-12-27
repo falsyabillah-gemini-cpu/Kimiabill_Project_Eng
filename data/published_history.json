@@ -806,5 +806,45 @@
       "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261227_012806_r1t3",
+    "published_at_wib": "2026-12-28T01:42:05+07:00",
+    "title": "The Ghost in Your Phone",
+    "discipline": "gadgets",
+    "section": "TECH_RADAR",
+    "youtube_url": "https://youtube.com/shorts/xmn5vyYsZdc",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1J1THT5fannLPSrbGrU8ocn93ND5J2nKZ",
+    "qa_score": 9.5,
+    "duration_sec": 28.9,
+    "hook_line": "",
+    "revisions_used": 2,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261228_011051",
+    "published_at_wib": "2026-12-28T01:45:42+07:00",
+    "title": "How Infrared Thermometers Read Heat",
+    "discipline": "biotech",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/mhHeacWIr-Q",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1xS8Wtrwx-o37icu8apgbrJTzOlZR2gZL",
+    "qa_score": 9.5,
+    "duration_sec": 22.9,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash-lite (2x)"
+    },
+    "mechanisms_used": []
   }
 ]
