@@ -1,0 +1,65 @@
+PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-12-27)
+====================================================================
+
+1) LINK MENUJU GOOGLE AI FLOW
+   https://labs.google/fx/tools/flow
+
+2) LOKASI MENARUH VIDEO OUTPUT DI GOOGLE DRIVE
+   Folder : Kimiabill_Studio / Flow_Clip_Bank
+   Link   : https://drive.google.com/drive/folders/1fevpiP_ZWgKE8PVpaBvVzlJH472d2twV
+   Penting: Upload hasil MP4 (format vertikal 9:16, durasi 6-8 detik) ke folder ini
+   dengan nama file sesuai daftar di bawah agar Agent 6 otomatis mengenali & memakainya
+   lebih dulu sebelum mencari stok gratis Wikimedia/NASA/Pixabay.
+
+3) LETAK FILE PROMPT MINGGUAN
+   - Langsung di badan email ini (lihat bagian #5 di bawah)
+   - Google Drive : Kimiabill_Studio / Flow_Clip_Bank / PROMPT_GOOGLE_FLOW_TERBARU.txt (https://drive.google.com/file/d/1pzdVjAvtKiT6XgJmz63DtILlc0F1L9CO/view?usp=drivesdk)
+   - GitHub Repo  : data/FLOW_PROMPTS_LATEST.txt & data/weekly_audits/FLOW_PROMPTS_2026-12-27.txt
+
+4) CEK SISA KREDIT & PERENCANAAN PENGGUNAAN
+   Agent tidak dapat membaca sisa kredit Google Flow secara otomatis karena tidak ada API saldo akun Google One/Flow.
+Cek saldo langsung di pojok kanan atas profil Google Flow: https://labs.google/fx/tools/flow
+Opsional: isi angka sisa kredit di GitHub Repo Variable `FLOW_CREDITS_REMAINING` agar jumlah prompt minggu depan otomatis menyesuaikan.
+   Perkiraan kebutuhan 5 klip di bawah:
+   - Mode hemat (Veo 3.1 Lite 720p, 10 cr/klip)     : ~50 kredit total
+   - Mode detail (Omni Flash 1.2 720p, 18-24 cr/klip): ~100 kredit total
+   Catatan: Google Flow juga memberi 50 kredit harian (tidak diakumulasi/no rollover).
+
+5) DAFTAR PROMPT SIAP SALIN KE GOOGLE AI FLOW (PILIHAN SAJA, TIDAK SEMUANYA)
+--------------------------------------------------------------------
+[1] Mon 04:00 WIB | Topik: How Thermal Scanners Read Fever
+    Simpan di Drive sebagai : thermal_scanner_sensor_macro.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Visualizes invisible infrared radiation mapping onto skin surface.
+    PROMPT (Copy-Paste)     :
+    Extreme macro close-up of a high-tech thermographic sensor array detecting heat gradients on human skin, glowing neon red and orange thermal maps, cinematic lighting, 9:16 vertical, photorealistic.
+
+[2] Wed 04:00 WIB | Topik: How Wireless Chargers Transfer Power
+    Simpan di Drive sebagai : wireless_induction_coil_glow.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Shows magnetic field lines transferring energy through plastic.
+    PROMPT (Copy-Paste)     :
+    Close-up macro shot of copper induction coils glowing with blue electromagnetic energy pulses transferring wirelessly to a smartphone interior, dark moody background, 9:16 vertical, hyper-detailed.
+
+[3] Fri 04:00 WIB | Topik: Why Aerogel Insulates Extreme Heat
+    Simpan di Drive sebagai : aerogel_extreme_heat_block.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Demonstrates the extreme thermal barrier properties of aerogel.
+    PROMPT (Copy-Paste)     :
+    A glowing orange hot piece of charcoal resting directly on a translucent blue block of aerogel while a human finger touches the opposite side safely, studio macro lighting, 9:16 vertical, cinematic.
+
+[4] Sat 04:00 WIB | Topik: Next-Gen Quantum Dot Displays
+    Simpan di Drive sebagai : quantum_dot_photon_emission.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Illustrates nanoscale semiconductor nanocrystals emitting pure light colors.
+    PROMPT (Copy-Paste)     :
+    Macro visualization of microscopic quantum dot nanocrystals glowing with hyper-vibrant red, green, and blue light under UV excitation, futuristic nano-engineering lab aesthetic, 9:16 vertical, crisp detail.
+
+[5] Sun 04:00 WIB | Topik: Bio-Inspired Dry Adhesives
+    Simpan di Drive sebagai : gecko_setae_micro_grip.mp4
+    Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
+    Kenapa pakai Flow       : Zooms into nanoscale microscopic hairs gripping a smooth surface.
+    PROMPT (Copy-Paste)     :
+    Extreme macro zoom of millions of microscopic synthetic setae fingers conforming tightly to smooth glass ridges, flexible nano-material physics, 9:16 vertical, photorealistic laboratory macro.
+
+-- Kimiabill Studio Automated Planner

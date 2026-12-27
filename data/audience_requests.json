@@ -11,5 +11,18 @@
     "created_week": "2026-11-29",
     "fulfilled_episode_id": "ep_20261208_204809",
     "fulfilled_youtube_url": "https://youtube.com/shorts/fbQuOoXX8Ug"
+  },
+  {
+    "request_id": "req_002",
+    "requester_name": "@TAMspeare",
+    "source_comment": "It does detect heat when soemthing is hot and ig feel hot with your hands to then uta hot",
+    "source_video_id": "NEbyIdJr2tY",
+    "source_comment_id": "UgySXrs08knEgIjjZsV4AaABAg",
+    "topic_title": "How Infrared Thermometers Measure Body Heat Without Contact",
+    "discipline": "biotech",
+    "status": "pending",
+    "created_week": "2026-12-27",
+    "fulfilled_episode_id": null,
+    "fulfilled_youtube_url": null
   }
 ]

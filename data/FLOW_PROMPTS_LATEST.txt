@@ -1,4 +1,4 @@
-PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-12-20)
+PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-12-27)
 ====================================================================
 
 1) LINK MENUJU GOOGLE AI FLOW
@@ -13,8 +13,8 @@ PANDUAN & DAFTAR PROMPT GOOGLE AI FLOW — KIMIABILL STUDIO (2026-12-20)
 
 3) LETAK FILE PROMPT MINGGUAN
    - Langsung di badan email ini (lihat bagian #5 di bawah)
-   - Google Drive : Kimiabill_Studio / Flow_Clip_Bank / PROMPT_GOOGLE_FLOW_TERBARU.txt (https://drive.google.com/file/d/1HXjLt02O-jsTCsnbtJ2waAqUFyLEuy-p/view?usp=drivesdk)
-   - GitHub Repo  : data/FLOW_PROMPTS_LATEST.txt & data/weekly_audits/FLOW_PROMPTS_2026-12-20.txt
+   - Google Drive : Kimiabill_Studio / Flow_Clip_Bank / PROMPT_GOOGLE_FLOW_TERBARU.txt (https://drive.google.com/file/d/1pzdVjAvtKiT6XgJmz63DtILlc0F1L9CO/view?usp=drivesdk)
+   - GitHub Repo  : data/FLOW_PROMPTS_LATEST.txt & data/weekly_audits/FLOW_PROMPTS_2026-12-27.txt
 
 4) CEK SISA KREDIT & PERENCANAAN PENGGUNAAN
    Agent tidak dapat membaca sisa kredit Google Flow secara otomatis karena tidak ada API saldo akun Google One/Flow.
@@ -27,39 +27,39 @@ Opsional: isi angka sisa kredit di GitHub Repo Variable `FLOW_CREDITS_REMAINING`
 
 5) DAFTAR PROMPT SIAP SALIN KE GOOGLE AI FLOW (PILIHAN SAJA, TIDAK SEMUANYA)
 --------------------------------------------------------------------
-[1] Mon 04:00 WIB | Topik: Why Lightning Zigzags In Midair
-    Simpan di Drive sebagai : lightning_plasma_channel.mp4
+[1] Mon 04:00 WIB | Topik: How Thermal Scanners Read Fever
+    Simpan di Drive sebagai : thermal_scanner_sensor_macro.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Visualizes invisible stepped leader ionized plasma branching in slow motion.
+    Kenapa pakai Flow       : Visualizes invisible infrared radiation mapping onto skin surface.
     PROMPT (Copy-Paste)     :
-    Extreme macro cinematic 9:16 vertical shot of electric blue plasma arcs branching and ionizing through dark atmospheric air, ultra-detailed high contrast electrical discharge, photorealistic, no text, no watermark.
+    Extreme macro close-up of a high-tech thermographic sensor array detecting heat gradients on human skin, glowing neon red and orange thermal maps, cinematic lighting, 9:16 vertical, photorealistic.
 
-[2] Tue 04:00 WIB | Topik: How Glow Sticks Shine Without Heat
-    Simpan di Drive sebagai : chemiluminescence_glow_macro.mp4
+[2] Wed 04:00 WIB | Topik: How Wireless Chargers Transfer Power
+    Simpan di Drive sebagai : wireless_induction_coil_glow.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Macro close-up of chemical reaction emitting cold neon photon light.
+    Kenapa pakai Flow       : Shows magnetic field lines transferring energy through plastic.
     PROMPT (Copy-Paste)     :
-    Macro 9:16 vertical shot of fluorescent neon green liquid swirling inside a transparent glass tube, glowing brightly in a dark room with chemical luminescence, high contrast fluid dynamics, photorealistic, no text, no watermark.
+    Close-up macro shot of copper induction coils glowing with blue electromagnetic energy pulses transferring wirelessly to a smartphone interior, dark moody background, 9:16 vertical, hyper-detailed.
 
-[3] Wed 04:00 WIB | Topik: How Tiny Chips Chill Without Fans
-    Simpan di Drive sebagai : peltier_thermal_transfer.mp4
+[3] Fri 04:00 WIB | Topik: Why Aerogel Insulates Extreme Heat
+    Simpan di Drive sebagai : aerogel_extreme_heat_block.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Visualizes microscopic heat pumping across ceramic semiconductor plates.
+    Kenapa pakai Flow       : Demonstrates the extreme thermal barrier properties of aerogel.
     PROMPT (Copy-Paste)     :
-    Cinematic macro 9:16 vertical shot of a tiny semiconductor thermoelectric chip glowing with thermal heat gradients shifting from red to icy blue, microscopic engineering precision, photorealistic, no text, no watermark.
+    A glowing orange hot piece of charcoal resting directly on a translucent blue block of aerogel while a human finger touches the opposite side safely, studio macro lighting, 9:16 vertical, cinematic.
 
-[4] Thu 04:00 WIB | Topik: Why Toaster Coils Glow Orange
-    Simpan di Drive sebagai : nichrome_wire_glow.mp4
+[4] Sat 04:00 WIB | Topik: Next-Gen Quantum Dot Displays
+    Simpan di Drive sebagai : quantum_dot_photon_emission.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Captures intense Joule heating and blackbody radiation on metal wire.
+    Kenapa pakai Flow       : Illustrates nanoscale semiconductor nanocrystals emitting pure light colors.
     PROMPT (Copy-Paste)     :
-    Extreme close-up macro 9:16 vertical shot of coiled metal wire heating up from dark grey to brilliant glowing orange-red, emitting heat distortion waves in the air, photorealistic, no text, no watermark.
+    Macro visualization of microscopic quantum dot nanocrystals glowing with hyper-vibrant red, green, and blue light under UV excitation, futuristic nano-engineering lab aesthetic, 9:16 vertical, crisp detail.
 
-[5] Sat 04:00 WIB | Topik: Next-Gen Quantum Dot Solar Windows
-    Simpan di Drive sebagai : quantum_dot_window.mp4
+[5] Sun 04:00 WIB | Topik: Bio-Inspired Dry Adhesives
+    Simpan di Drive sebagai : gecko_setae_micro_grip.mp4
     Model & estimasi kredit : Omni Flash 1.2 (720p, ~18-24 cr) (~20 cr)
-    Kenapa pakai Flow       : Illustrates cutting-edge nanoparticle light harvesting on transparent glass.
+    Kenapa pakai Flow       : Zooms into nanoscale microscopic hairs gripping a smooth surface.
     PROMPT (Copy-Paste)     :
-    Futuristic 9:16 vertical macro shot of transparent glass panel glowing with vibrant luminescent quantum dots absorbing sunlight and emitting red light along the edges, tech clean room setting, photorealistic, no text, no watermark.
+    Extreme macro zoom of millions of microscopic synthetic setae fingers conforming tightly to smooth glass ridges, flexible nano-material physics, 9:16 vertical, photorealistic laboratory macro.
 
 -- Kimiabill Studio Automated Planner

@@ -1,0 +1,163 @@
+{
+  "next_week_topic_map": [
+    {
+      "day_label": "Mon",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "biotech",
+      "planned_topic": "How Thermal Scanners Read Fever",
+      "rationale": "Fulfills audience request for contactless body heat measurement."
+    },
+    {
+      "day_label": "Mon",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "gadgets",
+      "planned_topic": "Why Stylus Tips Never Scratch",
+      "rationale": "Addresses low-performing gadget discipline with tactile daily utility."
+    },
+    {
+      "day_label": "Tue",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "engineering",
+      "planned_topic": "How Elevator Brakes Lock Instantly",
+      "rationale": "Double down on top-performing engineering pillar."
+    },
+    {
+      "day_label": "Tue",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "Why Hydrophobic Sprays Repel Mud",
+      "rationale": "Capitalizes on high-performing materials discipline."
+    },
+    {
+      "day_label": "Wed",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "How Wireless Chargers Transfer Power",
+      "rationale": "Maintains momentum in efficient energy discipline."
+    },
+    {
+      "day_label": "Wed",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "biotech",
+      "planned_topic": "How Contact Lenses Correct Vision",
+      "rationale": "Fills everyday biotech pillar with high visual contrast."
+    },
+    {
+      "day_label": "Thu",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "gadgets",
+      "planned_topic": "Why Fingerprint Scanners Read Depth",
+      "rationale": "Engages everyday tech audience with common phone sensors."
+    },
+    {
+      "day_label": "Thu",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "engineering",
+      "planned_topic": "Why Bridge Cables Hold Tons",
+      "rationale": "Strong engineering topic with tangible structural impact."
+    },
+    {
+      "day_label": "Fri",
+      "slot_time_wib": "04:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "Why Aerogel Insulates Extreme Heat",
+      "rationale": "High-performing materials discipline showcase."
+    },
+    {
+      "day_label": "Fri",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "energy",
+      "planned_topic": "How Induction Cooktops Heat Metal",
+      "rationale": "Relatable kitchen energy mechanism."
+    },
+    {
+      "day_label": "Sat",
+      "slot_time_wib": "04:00",
+      "section": "TECH_RADAR",
+      "discipline": "materials",
+      "planned_topic": "Next-Gen Quantum Dot Displays",
+      "rationale": "Aligned with tech radar quantum dot directives."
+    },
+    {
+      "day_label": "Sat",
+      "slot_time_wib": "21:00",
+      "section": "TECH_RADAR",
+      "discipline": "energy",
+      "planned_topic": "Passive Radiative Cooling Surfaces",
+      "rationale": "Aligned with tech radar passive cooling directives."
+    },
+    {
+      "day_label": "Sun",
+      "slot_time_wib": "04:00",
+      "section": "TECH_RADAR",
+      "discipline": "materials",
+      "planned_topic": "Bio-Inspired Dry Adhesives",
+      "rationale": "Aligned with tech radar bio-inspired adhesion directives."
+    },
+    {
+      "day_label": "Sun",
+      "slot_time_wib": "21:00",
+      "section": "TECH_RADAR",
+      "discipline": "energy",
+      "planned_topic": "Compact High-Temperature Superconductors",
+      "rationale": "Aligned with tech radar superconductor tech directives."
+    }
+  ],
+  "flow_clip_prompts": [
+    {
+      "slot_label": "Mon 04:00 WIB",
+      "topic_title": "How Thermal Scanners Read Fever",
+      "suggested_filename": "thermal_scanner_sensor_macro.mp4",
+      "why_flow_needed": "Visualizes invisible infrared radiation mapping onto skin surface.",
+      "flow_prompt_en": "Extreme macro close-up of a high-tech thermographic sensor array detecting heat gradients on human skin, glowing neon red and orange thermal maps, cinematic lighting, 9:16 vertical, photorealistic.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Wed 04:00 WIB",
+      "topic_title": "How Wireless Chargers Transfer Power",
+      "suggested_filename": "wireless_induction_coil_glow.mp4",
+      "why_flow_needed": "Shows magnetic field lines transferring energy through plastic.",
+      "flow_prompt_en": "Close-up macro shot of copper induction coils glowing with blue electromagnetic energy pulses transferring wirelessly to a smartphone interior, dark moody background, 9:16 vertical, hyper-detailed.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Fri 04:00 WIB",
+      "topic_title": "Why Aerogel Insulates Extreme Heat",
+      "suggested_filename": "aerogel_extreme_heat_block.mp4",
+      "why_flow_needed": "Demonstrates the extreme thermal barrier properties of aerogel.",
+      "flow_prompt_en": "A glowing orange hot piece of charcoal resting directly on a translucent blue block of aerogel while a human finger touches the opposite side safely, studio macro lighting, 9:16 vertical, cinematic.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Sat 04:00 WIB",
+      "topic_title": "Next-Gen Quantum Dot Displays",
+      "suggested_filename": "quantum_dot_photon_emission.mp4",
+      "why_flow_needed": "Illustrates nanoscale semiconductor nanocrystals emitting pure light colors.",
+      "flow_prompt_en": "Macro visualization of microscopic quantum dot nanocrystals glowing with hyper-vibrant red, green, and blue light under UV excitation, futuristic nano-engineering lab aesthetic, 9:16 vertical, crisp detail.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Sun 04:00 WIB",
+      "topic_title": "Bio-Inspired Dry Adhesives",
+      "suggested_filename": "gecko_setae_micro_grip.mp4",
+      "why_flow_needed": "Zooms into nanoscale microscopic hairs gripping a smooth surface.",
+      "flow_prompt_en": "Extreme macro zoom of millions of microscopic synthetic setae fingers conforming tightly to smooth glass ridges, flexible nano-material physics, 9:16 vertical, photorealistic laboratory macro.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "week_ending": "2026-12-20",
-  "summary": "During the week ending December 20, 2026, Bill_Explains maintained a consistent daily publishing cadence across everyday science and applied technology topics. Channel total views reached 14,326 across 36 published videos with 5 subscribers. Progress toward YPP Shorts monetization stands at approximately 0.47% of the 3 million views threshold (90-day window) and 0.5% of the 500-subscriber tier-1 baseline. International Tier-1 viewership remains strong, with non-ID views accounting for 80.21% of total analytics share, led by Canada, Great Britain, the Netherlands, the United States, and Australia. Top-performing content continues to be anchored in materials, engineering, and energy disciplines, while legacy off-topic uploads generated zero views, reinforcing the absolute necessity of maintaining strict thematic focus.",
+  "week_ending": "2026-12-27",
+  "summary": "During the week ending December 27, 2026, Bill_Explains maintained a consistent daily publishing cadence across everyday science and applied technology topics. Total channel views reached 16,191 across 39 published videos with 7 subscribers. Progress toward YPP Shorts monetization stands at approximately 0.54% of the 3 million views threshold (90-day window) and 0.7% of the 500-subscriber tier-1 baseline. International Tier-1 viewership remains strong, with non-ID views accounting for 82.08% of total analytics share, led by Great Britain, Canada, the Netherlands, and Australia. Top-performing content continues to be anchored in materials, engineering, and energy disciplines.",
   "top_performing_patterns": [
-    "Everyday materials and engineering breakdowns ('How Teflon Sticks To Pans', 'Metal With A Memory?') outperform standard news topics by 3-5x in views and engagement.",
+    "Everyday materials and engineering breakdowns ('Metal With A Memory?', 'Why Windshields Never Explode') outperform standard news topics by 3-5x in views and engagement.",
     "Hook lines anchored in tangible physical household items with high visual contrast drive superior viewer retention and initial CTR.",
     "Consistent publishing schedule across EVERYDAY_TECH and TECH_RADAR sections maintains steady algorithmic discovery momentum."
   ],
@@ -12,167 +12,127 @@
     "Occasional Gemini API fallback latency required careful telemetry monitoring during peak studio operations."
   ],
   "topic_performance_highlights": [
-    "Materials discipline led the channel with 'How Teflon Sticks To Pans' achieving 1,369 views and 15 likes due to high everyday utility.",
-    "Energy and engineering disciplines demonstrated high efficiency with 'Metal With A Memory?' and 'Your Tongue Fails This Test' capturing over 1,200 views each.",
-    "Legacy non-science uploads recorded 0 views, confirming the necessity of a strict everyday science and applied technology focus."
+    "Materials discipline led the channel with 'Metal With A Memory?' achieving 1,306 views and 5 likes due to high everyday utility and intriguing physical behavior.",
+    "Energy and engineering disciplines demonstrated high efficiency with 'How Trains Turn Without Steering' and 'Your Phone Knows Everything' capturing over 450 views each.",
+    "Legacy non-science uploads recorded 0 views, confirming the absolute necessity of a strict everyday science and applied technology focus."
   ],
   "next_week_topic_map": [
     {
       "day_label": "Mon",
       "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "energy",
-      "planned_topic": "Why Lightning Zigzags In Midair",
-      "rationale": "High performing energy discipline request candidate"
+      "discipline": "biotech",
+      "planned_topic": "How Thermal Scanners Read Fever",
+      "rationale": "Fulfills audience request for contactless body heat measurement."
     },
     {
       "day_label": "Mon",
       "slot_time_wib": "21:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "engineering",
-      "planned_topic": "How Noise Barriers Silence Highways",
-      "rationale": "Fill engineering pillar gap with urban mechanics"
+      "discipline": "gadgets",
+      "planned_topic": "Why Stylus Tips Never Scratch",
+      "rationale": "Addresses low-performing gadget discipline with tactile daily utility."
     },
     {
       "day_label": "Tue",
-      "slot_time_wib": "04:00",
+      "slot_time_wib": "21:00",
+      "section": "EVERYDAY_TECH",
+      "discipline": "materials",
+      "planned_topic": "Why Hydrophobic Sprays Repel Mud",
+      "rationale": "Capitalizes on high-performing materials discipline."
+    },
+    {
+      "day_label": "Wed",
+      "slot_time_wib": "21:00",
       "section": "EVERYDAY_TECH",
       "discipline": "biotech",
-      "planned_topic": "How Glow Sticks Shine Without Heat",
-      "rationale": "Top performing biotech cold chemiluminescence breakdown"
+      "planned_topic": "How Contact Lenses Correct Vision",
+      "rationale": "Fills everyday biotech pillar with high visual contrast."
     },
     {
-      "day_label": "Tue",
-      "slot_time_wib": "21:00",
+      "day_label": "Thu",
+      "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
       "discipline": "gadgets",
-      "planned_topic": "How Shazam Hears Songs In Crowds",
-      "rationale": "Address gadget steady performance with audio hashing"
-    },
-    {
-      "day_label": "Wed",
-      "slot_time_wib": "04:00",
-      "section": "EVERYDAY_TECH",
-      "discipline": "energy",
-      "planned_topic": "How Tiny Chips Chill Without Fans",
-      "rationale": "Peltier thermoelectric cooling physics in compact tech"
-    },
-    {
-      "day_label": "Wed",
-      "slot_time_wib": "21:00",
-      "section": "EVERYDAY_TECH",
-      "discipline": "energy",
-      "planned_topic": "Why Wireless Coils Heat Up Coins",
-      "rationale": "Inductive magnetic field eddy current phenomenon"
-    },
-    {
-      "day_label": "Thu",
-      "slot_time_wib": "04:00",
-      "section": "EVERYDAY_TECH",
-      "discipline": "energy",
-      "planned_topic": "Why Toaster Coils Glow Orange",
-      "rationale": "Nichrome resistance heating and blackbody radiation"
+      "planned_topic": "Why Fingerprint Scanners Read Depth",
+      "rationale": "Engages everyday tech audience with common phone sensors."
     },
     {
       "day_label": "Thu",
       "slot_time_wib": "21:00",
-      "section": "EVERYDAY_TECH",
-      "discipline": "materials",
-      "planned_topic": "Inside Superhydrophobic Lotus Leaf Nano Layers",
-      "rationale": "Top-tier materials discipline everyday utility"
-    },
-    {
-      "day_label": "Fri",
-      "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
       "discipline": "engineering",
-      "planned_topic": "How Suspension Bridges Handle Heavy Trucks",
-      "rationale": "Structural engineering stress distribution breakdown"
+      "planned_topic": "Why Bridge Cables Hold Tons",
+      "rationale": "Strong engineering topic with tangible structural impact."
     },
     {
       "day_label": "Fri",
-      "slot_time_wib": "21:00",
+      "slot_time_wib": "04:00",
       "section": "EVERYDAY_TECH",
-      "discipline": "gadgets",
-      "planned_topic": "How Optical Fingerprint Scanners Read Skin",
-      "rationale": "Under-display gadget sensor micro-optics"
+      "discipline": "materials",
+      "planned_topic": "Why Aerogel Insulates Extreme Heat",
+      "rationale": "High-performing materials discipline showcase."
     },
     {
       "day_label": "Sat",
       "slot_time_wib": "04:00",
       "section": "TECH_RADAR",
       "discipline": "materials",
-      "planned_topic": "Next-Gen Quantum Dot Solar Windows",
-      "rationale": "Weekend Tech Radar directives on quantum dots"
-    },
-    {
-      "day_label": "Sat",
-      "slot_time_wib": "21:00",
-      "section": "TECH_RADAR",
-      "discipline": "energy",
-      "planned_topic": "Passive Radiative Cooling Roof Materials",
-      "rationale": "Weekend Tech Radar directives on thermal materials"
+      "planned_topic": "Next-Gen Quantum Dot Displays",
+      "rationale": "Aligned with tech radar quantum dot directives."
     },
     {
       "day_label": "Sun",
       "slot_time_wib": "04:00",
       "section": "TECH_RADAR",
       "discipline": "materials",
-      "planned_topic": "Bio-Inspired Dry Adhesive Gecko Pads",
-      "rationale": "Weekend Tech Radar directives on dry adhesives"
-    },
-    {
-      "day_label": "Sun",
-      "slot_time_wib": "21:00",
-      "section": "TECH_RADAR",
-      "discipline": "energy",
-      "planned_topic": "Compact High-Temperature Superconductor Grids",
-      "rationale": "Weekend Tech Radar directives on superconductors"
+      "planned_topic": "Bio-Inspired Dry Adhesives",
+      "rationale": "Aligned with tech radar bio-inspired adhesion directives."
     }
   ],
   "flow_clip_prompts": [
     {
       "slot_label": "Mon 04:00 WIB",
-      "topic_title": "Why Lightning Zigzags In Midair",
-      "suggested_filename": "lightning_plasma_channel.mp4",
-      "why_flow_needed": "Visualizes invisible stepped leader ionized plasma branching in slow motion.",
-      "flow_prompt_en": "Extreme macro cinematic 9:16 vertical shot of electric blue plasma arcs branching and ionizing through dark atmospheric air, ultra-detailed high contrast electrical discharge, photorealistic, no text, no watermark.",
-      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
-      "estimated_credits": 20
-    },
-    {
-      "slot_label": "Tue 04:00 WIB",
-      "topic_title": "How Glow Sticks Shine Without Heat",
-      "suggested_filename": "chemiluminescence_glow_macro.mp4",
-      "why_flow_needed": "Macro close-up of chemical reaction emitting cold neon photon light.",
-      "flow_prompt_en": "Macro 9:16 vertical shot of fluorescent neon green liquid swirling inside a transparent glass tube, glowing brightly in a dark room with chemical luminescence, high contrast fluid dynamics, photorealistic, no text, no watermark.",
+      "topic_title": "How Thermal Scanners Read Fever",
+      "suggested_filename": "thermal_scanner_sensor_macro.mp4",
+      "why_flow_needed": "Visualizes invisible infrared radiation mapping onto skin surface.",
+      "flow_prompt_en": "Extreme macro close-up of a high-tech thermographic sensor array detecting heat gradients on human skin, glowing neon red and orange thermal maps, cinematic lighting, 9:16 vertical, photorealistic.",
       "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
       "estimated_credits": 20
     },
     {
       "slot_label": "Wed 04:00 WIB",
-      "topic_title": "How Tiny Chips Chill Without Fans",
-      "suggested_filename": "peltier_thermal_transfer.mp4",
-      "why_flow_needed": "Visualizes microscopic heat pumping across ceramic semiconductor plates.",
-      "flow_prompt_en": "Cinematic macro 9:16 vertical shot of a tiny semiconductor thermoelectric chip glowing with thermal heat gradients shifting from red to icy blue, microscopic engineering precision, photorealistic, no text, no watermark.",
+      "topic_title": "How Wireless Chargers Transfer Power",
+      "suggested_filename": "wireless_induction_coil_glow.mp4",
+      "why_flow_needed": "Shows magnetic field lines transferring energy through plastic.",
+      "flow_prompt_en": "Close-up macro shot of copper induction coils glowing with blue electromagnetic energy pulses transferring wirelessly to a smartphone interior, dark moody background, 9:16 vertical, hyper-detailed.",
       "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
       "estimated_credits": 20
     },
     {
-      "slot_label": "Thu 04:00 WIB",
-      "topic_title": "Why Toaster Coils Glow Orange",
-      "suggested_filename": "nichrome_wire_glow.mp4",
-      "why_flow_needed": "Captures intense Joule heating and blackbody radiation on metal wire.",
-      "flow_prompt_en": "Extreme close-up macro 9:16 vertical shot of coiled metal wire heating up from dark grey to brilliant glowing orange-red, emitting heat distortion waves in the air, photorealistic, no text, no watermark.",
+      "slot_label": "Fri 04:00 WIB",
+      "topic_title": "Why Aerogel Insulates Extreme Heat",
+      "suggested_filename": "aerogel_extreme_heat_block.mp4",
+      "why_flow_needed": "Demonstrates the extreme thermal barrier properties of aerogel.",
+      "flow_prompt_en": "A glowing orange hot piece of charcoal resting directly on a translucent blue block of aerogel while a human finger touches the opposite side safely, studio macro lighting, 9:16 vertical, cinematic.",
       "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
       "estimated_credits": 20
     },
     {
       "slot_label": "Sat 04:00 WIB",
-      "topic_title": "Next-Gen Quantum Dot Solar Windows",
-      "suggested_filename": "quantum_dot_window.mp4",
-      "why_flow_needed": "Illustrates cutting-edge nanoparticle light harvesting on transparent glass.",
-      "flow_prompt_en": "Futuristic 9:16 vertical macro shot of transparent glass panel glowing with vibrant luminescent quantum dots absorbing sunlight and emitting red light along the edges, tech clean room setting, photorealistic, no text, no watermark.",
+      "topic_title": "Next-Gen Quantum Dot Displays",
+      "suggested_filename": "quantum_dot_photon_emission.mp4",
+      "why_flow_needed": "Illustrates nanoscale semiconductor nanocrystals emitting pure light colors.",
+      "flow_prompt_en": "Macro visualization of microscopic quantum dot nanocrystals glowing with hyper-vibrant red, green, and blue light under UV excitation, futuristic nano-engineering lab aesthetic, 9:16 vertical, crisp detail.",
+      "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
+      "estimated_credits": 20
+    },
+    {
+      "slot_label": "Sun 04:00 WIB",
+      "topic_title": "Bio-Inspired Dry Adhesives",
+      "suggested_filename": "gecko_setae_micro_grip.mp4",
+      "why_flow_needed": "Zooms into nanoscale microscopic hairs gripping a smooth surface.",
+      "flow_prompt_en": "Extreme macro zoom of millions of microscopic synthetic setae fingers conforming tightly to smooth glass ridges, flexible nano-material physics, 9:16 vertical, photorealistic laboratory macro.",
       "recommended_model": "Omni Flash 1.2 (720p, ~18-24 cr)",
       "estimated_credits": 20
     }
@@ -190,8 +150,9 @@
     "Select distinct Sci-Tech engines from mechanism_bank_catalog across consecutive scenes."
   ],
   "agent_4_animator_directives": [
-    "Expand mechanistic visualization beyond magnetic induction by utilizing optical emission and phase thermal presets.",
-    "Ensure all actor labels and result callouts remain concise and legible on mobile screens."
+    "Increase pill badge width and adjust font sizing in diagram overlays to prevent text truncation such as 'Peak...' or 'Troug...'.",
+    "Ensure all actor labels and result callouts remain concise, legible, and completely contained within diagram elements.",
+    "Remove diagonal color stripe artifacts across frames to guarantee clean, unobstructed visual presentation."
   ],
   "agent_5_directives": [
     "Reject off-topic B-roll immediately during QA v1 and verify clean subtitle alignment.",
@@ -260,6 +221,20 @@
     "Next-gen quantum dots, photonic sensors & passive radiative cooling materials",
     "Bio-inspired dry adhesives, grid thermal storage & compact superconductor tech"
   ],
-  "audience_requests": [],
-  "audience_geo_insights": "International viewership accounts for 80.21% of total non-ID views, led by Canada (972 views), Great Britain (849 views), Netherlands (567 views), the United States (438 views), and Australia (364 views). This confirms that English-language everyday science content successfully resonates with Western Tier-1 geo markets."
+  "audience_requests": [
+    {
+      "request_id": "req_002",
+      "requester_name": "@TAMspeare",
+      "source_comment": "It does detect heat when soemthing is hot and ig feel hot with your hands to then uta hot",
+      "source_video_id": "NEbyIdJr2tY",
+      "source_comment_id": "UgySXrs08knEgIjjZsV4AaABAg",
+      "topic_title": "How Infrared Thermometers Measure Body Heat Without Contact",
+      "discipline": "biotech",
+      "status": "pending",
+      "created_week": "2026-12-27",
+      "fulfilled_episode_id": null,
+      "fulfilled_youtube_url": null
+    }
+  ],
+  "audience_geo_insights": "International viewership accounts for 82.08% of total non-ID views, led by Great Britain (1,512 views), Canada (1,098 views), Netherlands (686 views), Australia (395 views), and the United States (277 views). This confirms that English-language everyday science content successfully resonates with Western Tier-1 geo markets."
 }

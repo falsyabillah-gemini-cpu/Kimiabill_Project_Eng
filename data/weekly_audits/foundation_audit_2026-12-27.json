@@ -1,0 +1,18 @@
+{
+  "audited_at_wib": "2026-12-27T21:59:27+07:00",
+  "week_ending": "2026-12-27",
+  "overall_status": "KRITIS",
+  "compile_ok": true,
+  "episodes_checked": 3,
+  "gh_runs_checked": 13,
+  "findings": [
+    {
+      "severity": "KRITIS",
+      "area": "GitHub Actions Workflow",
+      "title": "6 workflow run mingguan gagal/dibatalkan",
+      "detail": "#51653368530 (failure), #51415785672 (failure), #51078528745 (failure), #51069865885 (failure), #50819272177 (failure)",
+      "fix_hint": "Baca log run gagal di GitHub Actions dan bereskan akar error-nya."
+    }
+  ],
+  "markdown_block": "## Audit Pondasi Sistem & Workflow Mingguan (Antigravity System Check — Status: KRITIS)\n- **Cakupan Pemeriksaan:** Compile Python `src/` (OK), 3 episode minggu ini di arsip, SLA keterlambatan <=15 menit, stabilitas model & fallback, serta 13 run GitHub Actions terakhir.\n- **[KRITIS] GitHub Actions Workflow — 6 workflow run mingguan gagal/dibatalkan:** #51653368530 (failure), #51415785672 (failure), #51078528745 (failure), #51069865885 (failure), #50819272177 (failure) *(Saran: Baca log run gagal di GitHub Actions dan bereskan akar error-nya.)*\n\n👉 **Butuh Konfirmasi:** Balas **`bereskan`** di chat Antigravity kalau kamu ingin temuan di atas langsung saya perbaiki sekarang."
+}
