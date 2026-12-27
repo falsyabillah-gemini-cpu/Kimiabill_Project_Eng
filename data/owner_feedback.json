@@ -36,57 +36,64 @@
       "mode": "rerender",
       "target_episode_id": "",
       "text": "In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'."
+    },
+    {
+      "created_at_wib": "2026-12-28 03:03 WIB",
+      "mode": "rerender",
+      "target_episode_id": "",
+      "text": "Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully."
     }
   ],
   "agent_directives": {
     "agent_1": [
+      "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
       "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
       "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'."
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video."
     ],
     "agent_2": [
+      "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
       "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
       "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'."
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video."
     ],
     "agent_3": [
+      "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
       "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
       "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'."
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video."
     ],
     "agent_5": [
+      "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
       "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
       "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'."
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video."
     ],
     "agent_6": [
       "[OWNER DIRECTIVE]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
       "[OWNER DIRECTIVE]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
       "[OWNER DIRECTIVE]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video.",
       "[OWNER DIRECTIVE]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
-      "[OWNER DIRECTIVE]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'."
+      "[OWNER DIRECTIVE]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
+      "[OWNER DIRECTIVE]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully."
     ],
     "agent_7": [
+      "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
       "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
       "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'."
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video."
     ],
     "agent_8": [
+      "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
       "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
       "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video.",
-      "[OWNER FEEDBACK • 2026-12-20 23:10 WIB]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'."
+      "[OWNER FEEDBACK • 2026-12-21 23:18 WIB]: Remove the diagonal blue/yellow/red color stripe artifacts cutting across frames 4 and 6 to ensure clean, unobstructed visuals throughout the video."
     ]
   },
   "runtime_overrides": {
