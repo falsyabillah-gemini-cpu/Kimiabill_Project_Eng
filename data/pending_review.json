@@ -23,11 +23,11 @@
       "duration_sec": 22.7,
       "target_publish_iso": "2026-12-28T04:00:00+07:00",
       "telegram_message_id": 701,
-      "reminder_sent": false,
+      "reminder_sent": true,
       "status": "awaiting_review",
       "ai_audit_result": null,
       "created_at": "2026-12-28T01:44:16+07:00",
-      "updated_at": "2026-12-28T01:44:20+07:00"
+      "updated_at": "2026-12-28T02:17:37+07:00"
     },
     "ep_20261228_011051": {
       "episode_id": "ep_20261228_011051",
