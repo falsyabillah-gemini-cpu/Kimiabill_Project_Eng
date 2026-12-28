@@ -57,7 +57,7 @@ video:
   shorts_experiment:
     enabled: true
     start_date_wib: "2026-12-17"
-    end_date_wib: "2026-12-24"   # 7-day ~20s retention experiment; auto-reverts to [26, 38] after Dec 24 WIB
+    end_date_wib: "2027-01-10"   # Extended ~20s retention sweet spot (18-25s / 48-68w); auto-reverts to [26, 38] after Jan 10 WIB
     target_duration_sec: [18, 25]
     target_words_shorts: [48, 68]
     min_words_shorts: 40

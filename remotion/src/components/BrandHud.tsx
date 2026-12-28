@@ -36,14 +36,14 @@ export const HookTitleBanner: React.FC<{
         position: "absolute",
         left: 64,
         right: 148,
-        top: 760,
+        top: 150,
         opacity: enter * fadeOut,
-        transform: `translateY(${interpolate(enter, [0, 1], [18, 0])}px)`,
-        background: "rgba(9, 14, 26, 0.80)",
+        transform: `translateY(${interpolate(enter, [0, 1], [-14, 0])}px)`,
+        background: "rgba(9, 14, 26, 0.84)",
         borderLeft: "8px solid #FFD633",
-        borderRadius: 14,
-        padding: "16px 22px",
-        boxShadow: "0 12px 28px rgba(0, 0, 0, 0.52)",
+        borderRadius: 16,
+        padding: "16px 24px",
+        boxShadow: "0 12px 28px rgba(0, 0, 0, 0.56)",
         textAlign: "left",
         pointerEvents: "none",
       }}
@@ -51,10 +51,10 @@ export const HookTitleBanner: React.FC<{
       <div
         style={{
           color: "#FFFFFF",
-          fontSize: 38,
+          fontSize: 40,
           fontWeight: 900,
-          lineHeight: 1.18,
-          letterSpacing: -0.3,
+          lineHeight: 1.15,
+          letterSpacing: -0.4,
         }}
       >
         {title}
@@ -70,31 +70,32 @@ export const ClosingSubscribePill: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  // Appears only in final ~1.35s safely above subtitles (bottom >= 585, clear of right icon rail)
-  if (t < Math.max(0.5, durationSec - 1.35)) return null;
+  // Compact badge in top safe area during final ~1.2s so subject & loop stay uncluttered
+  if (t < Math.max(0.5, durationSec - 1.2)) return null;
   const pop = spring({
-    frame: Math.max(0, Math.round((t - Math.max(0.5, durationSec - 1.35)) * fps)),
+    frame: Math.max(0, Math.round((t - Math.max(0.5, durationSec - 1.2)) * fps)),
     fps,
-    config: { damping: 12, stiffness: 190 },
+    config: { damping: 13, stiffness: 200 },
   });
 
   return (
     <div
       style={{
         position: "absolute",
-        bottom: 585,
-        left: 110,
-        right: 165,
-        transform: `scale(${0.90 + 0.10 * pop})`,
-        background: "rgba(238, 66, 92, 0.94)",
-        border: "3px solid #FFFFFF",
-        borderRadius: 14,
-        padding: "10px 18px",
+        top: 165,
+        left: 160,
+        right: 185,
+        transform: `scale(${0.92 + 0.08 * pop})`,
+        background: "rgba(238, 66, 92, 0.90)",
+        border: "2.5px solid rgba(255,255,255,0.92)",
+        borderRadius: 999,
+        padding: "9px 18px",
         textAlign: "center",
         color: "#FFFFFF",
-        fontSize: 22,
+        fontSize: 20,
         fontWeight: 900,
-        boxShadow: "0 12px 26px rgba(0,0,0,0.48)",
+        letterSpacing: 0.3,
+        boxShadow: "0 10px 24px rgba(0,0,0,0.44)",
         pointerEvents: "none",
       }}
     >
