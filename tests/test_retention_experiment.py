@@ -23,10 +23,10 @@ class TestRetentionExperimentAndHookRules(unittest.TestCase):
         self.assertEqual(prof_in["min_duration_sec"], 16.0)
         self.assertEqual(prof_in["max_duration_sec"], 28.0)
 
-        prof_end = get_shorts_duration_profile(now_wib=datetime(2026, 12, 24, 23, 50, tzinfo=WIB))
+        prof_end = get_shorts_duration_profile(now_wib=datetime(2027, 1, 10, 23, 50, tzinfo=WIB))
         self.assertTrue(prof_end["is_experiment_active"])
 
-        prof_after = get_shorts_duration_profile(now_wib=datetime(2026, 12, 25, 0, 5, tzinfo=WIB))
+        prof_after = get_shorts_duration_profile(now_wib=datetime(2027, 1, 11, 0, 5, tzinfo=WIB))
         self.assertFalse(prof_after["is_experiment_active"])
         self.assertEqual(prof_after["target_duration_sec"], [26, 38])
         self.assertEqual(prof_after["min_duration_sec"], 20.0)

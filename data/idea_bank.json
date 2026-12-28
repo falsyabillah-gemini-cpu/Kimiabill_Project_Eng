@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "description": "Balanced 30-idea fallback bank for Everyday Sci-Tech Shorts across 5 applied pillars (6 per pillar)",
+  "description": "Balanced fallback bank for Everyday Sci-Tech Shorts (74 ideas across 5 applied pillars)",
   "ideas": [
     {
       "id": "gad_01",
@@ -19,7 +19,7 @@
       "discipline": "gadgets",
       "title": "Why Black Pixels Save OLED Battery",
       "phenomenon": "Self-emissive OLED organic diodes turning off individual black pixels vs backlit LCD",
-      "hook_3s": "Dark mode isn't just for your eyes — on this screen, black actually turns pixels off!",
+      "hook_3s": "Dark mode isn't just for your eyes \u2014 on this screen, black actually turns pixels off!",
       "real_footage_keywords": [
         "smartphone screen macro",
         "dark mode phone night",
@@ -31,7 +31,7 @@
       "discipline": "gadgets",
       "title": "How Earbuds Erase Airplane Roar",
       "phenomenon": "Active noise cancellation using destructive wave interference (180-degree phase flip)",
-      "hook_3s": "These tiny earbuds don't block noise — they fight sound by creating anti-sound!",
+      "hook_3s": "These tiny earbuds don't block noise \u2014 they fight sound by creating anti-sound!",
       "real_footage_keywords": [
         "wireless earbuds closeup",
         "airplane window passenger",
@@ -43,7 +43,7 @@
       "discipline": "gadgets",
       "title": "Why Fast Charging Slows at 80%",
       "phenomenon": "Constant-current to constant-voltage Li-ion charging curve preventing lithium plating",
-      "hook_3s": "Your phone rockets from 0 to 80% in minutes, then crawls to 100 — here's why!",
+      "hook_3s": "Your phone rockets from 0 to 80% in minutes, then crawls to 100 \u2014 here's why!",
       "real_footage_keywords": [
         "phone charging cable",
         "battery charging screen",
@@ -55,7 +55,7 @@
       "discipline": "gadgets",
       "title": "Why Phone Cameras Look So Sharp",
       "phenomenon": "Computational photography stacking multi-frame bursts and lens stabilization",
-      "hook_3s": "A lens smaller than a fingernail shouldn't beat a DSLR — until your phone cheats!",
+      "hook_3s": "A lens smaller than a fingernail shouldn't beat a DSLR \u2014 until your phone cheats!",
       "real_footage_keywords": [
         "smartphone camera lens",
         "taking photo night city",
@@ -67,7 +67,7 @@
       "discipline": "gadgets",
       "title": "How Touchscreens Ignore Your Gloves",
       "phenomenon": "Projected capacitive grid sensing changes in the human body's electric field",
-      "hook_3s": "Pressing harder won't wake a touchscreen — your phone only listens to electricity!",
+      "hook_3s": "Pressing harder won't wake a touchscreen \u2014 your phone only listens to electricity!",
       "real_footage_keywords": [
         "finger scrolling smartphone",
         "touchscreen glass closeup",
@@ -127,7 +127,7 @@
       "discipline": "engineering",
       "title": "How Noise-Free Fridges Make Cold",
       "phenomenon": "Vapor-compression cycle expanding refrigerant through an expansion valve to absorb heat",
-      "hook_3s": "Your fridge doesn't actually make cold — it steals heat and dumps it behind your kitchen!",
+      "hook_3s": "Your fridge doesn't actually make cold \u2014 it steals heat and dumps it behind your kitchen!",
       "real_footage_keywords": [
         "opening refrigerator door",
         "cold ice frost freezer",
@@ -139,7 +139,7 @@
       "discipline": "engineering",
       "title": "Why Bridges Have Weird Metal Teeth",
       "phenomenon": "Thermal expansion joints preventing buckling in steel and concrete under temperature swings",
-      "hook_3s": "Those clunky metal teeth on bridges aren't sloppy construction — they stop the road from exploding!",
+      "hook_3s": "Those clunky metal teeth on bridges aren't sloppy construction \u2014 they stop the road from exploding!",
       "real_footage_keywords": [
         "bridge expansion joint",
         "highway bridge cars",
@@ -187,7 +187,7 @@
       "discipline": "materials",
       "title": "Why Plastic Bottles Turn Cloudy White",
       "phenomenon": "Crazing and stress-induced polymer chain alignment scattering light when bent",
-      "hook_3s": "Bend a clear plastic spoon and a white streak appears — you just rearranged its molecules!",
+      "hook_3s": "Bend a clear plastic spoon and a white streak appears \u2014 you just rearranged its molecules!",
       "real_footage_keywords": [
         "plastic bottle crushing",
         "clear plastic macro",
@@ -211,7 +211,7 @@
       "discipline": "materials",
       "title": "Why Memory Foam Remembers Your Hand",
       "phenomenon": "Viscoelastic open-cell polyurethane softening with body heat and slow air rebound",
-      "hook_3s": "Push into memory foam and watch it freeze — it's actually waiting for your body heat!",
+      "hook_3s": "Push into memory foam and watch it freeze \u2014 it's actually waiting for your body heat!",
       "real_footage_keywords": [
         "pressing hand memory foam",
         "pillow bed texture",
@@ -247,7 +247,7 @@
       "discipline": "energy",
       "title": "How Solar Panels Turn Sunlight Into Power",
       "phenomenon": "Photovoltaic p-n junction freeing electrons via photon energy bandgaps",
-      "hook_3s": "Zero moving parts, zero fuel — how does plain sunlight push electrons out of silicon?",
+      "hook_3s": "Zero moving parts, zero fuel \u2014 how does plain sunlight push electrons out of silicon?",
       "real_footage_keywords": [
         "solar panels rooftop sun",
         "sunlight sky timelapse",
@@ -295,7 +295,7 @@
       "discipline": "biotech",
       "title": "How Smartwatches Read Your Pulse",
       "phenomenon": "Photoplethysmography (PPG) flashing green LEDs to measure blood volume absorption",
-      "hook_3s": "Flip your smartwatch over — that green light is actually measuring shadows of your blood!",
+      "hook_3s": "Flip your smartwatch over \u2014 that green light is actually measuring shadows of your blood!",
       "real_footage_keywords": [
         "smartwatch green light wrist",
         "running fitness tracker",
@@ -355,7 +355,7 @@
       "discipline": "biotech",
       "title": "How Air Fryers Crisp Without Oil",
       "phenomenon": "Rapid superheated convection + Maillard dehydration mimicking deep frying",
-      "hook_3s": "An air fryer isn't frying anything — it's blasting your food with a miniature hurricane!",
+      "hook_3s": "An air fryer isn't frying anything \u2014 it's blasting your food with a miniature hurricane!",
       "real_footage_keywords": [
         "air fryer crispy fries",
         "kitchen cooking hot air",
@@ -367,7 +367,7 @@
       "discipline": "gadgets",
       "title": "Why QR Codes Work When Torn",
       "phenomenon": "Reed-Solomon error correction encoding redundant mathematical parity blocks inside QR squares",
-      "hook_3s": "Rip a third of a QR code right off — and your camera still scans it instantly!",
+      "hook_3s": "Rip a third of a QR code right off \u2014 and your camera still scans it instantly!",
       "real_footage_keywords": [
         "scanning qr code smartphone",
         "torn paper qr sticker",
@@ -427,7 +427,7 @@
       "discipline": "engineering",
       "title": "Why Golf Balls Need Dimples",
       "phenomenon": "Dimples tripping a thin turbulent boundary layer that delays airflow separation and halves pressure drag",
-      "hook_3s": "A smooth golf ball drops out of the sky in half the distance — dents actually make it fly farther!",
+      "hook_3s": "A smooth golf ball drops out of the sky in half the distance \u2014 dents actually make it fly farther!",
       "real_footage_keywords": [
         "golf ball dimples macro",
         "golf tee swing slow motion",
@@ -439,7 +439,7 @@
       "discipline": "engineering",
       "title": "How Airbags Explode Safely On Time",
       "phenomenon": "MEMS deceleration trigger firing a solid propellant pellet that generates nitrogen gas in 30 milliseconds",
-      "hook_3s": "A car airbag doesn't pump air — a tiny chemical pellet explodes with pure nitrogen faster than you blink!",
+      "hook_3s": "A car airbag doesn't pump air \u2014 a tiny chemical pellet explodes with pure nitrogen faster than you blink!",
       "real_footage_keywords": [
         "car steering wheel dashboard",
         "crash test slow motion",
@@ -451,7 +451,7 @@
       "discipline": "engineering",
       "title": "How Train Wheels Turn Without Differentials",
       "phenomenon": "Conical train wheel treads rolling on outer vs inner rail circumferences to steer automatically",
-      "hook_3s": "Train wheels are welded onto solid steel axles — so how do they round curves without screeching?",
+      "hook_3s": "Train wheels are welded onto solid steel axles \u2014 so how do they round curves without screeching?",
       "real_footage_keywords": [
         "train wheels steel tracks",
         "high speed train curve",
@@ -535,7 +535,7 @@
       "discipline": "materials",
       "title": "Why Ice Cubes Float On Water",
       "phenomenon": "Hexagonal hydrogen-bonded ice crystal lattice expanding 9% larger than chaotic liquid water",
-      "hook_3s": "Almost every solid sinks in its own liquid — if water obeyed that rule, Earth's oceans would freeze solid!",
+      "hook_3s": "Almost every solid sinks in its own liquid \u2014 if water obeyed that rule, Earth's oceans would freeze solid!",
       "real_footage_keywords": [
         "ice cubes floating glass",
         "freezing water timelapse",
@@ -559,7 +559,7 @@
       "discipline": "energy",
       "title": "Why Lightning Zigzags In Midair",
       "phenomenon": "Stepped leader ionized plasma channels hopping between pocket electric fields before the return stroke",
-      "hook_3s": "A lightning bolt doesn't shoot straight down — it probes invisible pockets of air fifty meters at a time!",
+      "hook_3s": "A lightning bolt doesn't shoot straight down \u2014 it probes invisible pockets of air fifty meters at a time!",
       "real_footage_keywords": [
         "lightning storm slow motion",
         "thunderstorm dark clouds",
@@ -594,7 +594,7 @@
       "id": "ene_11",
       "discipline": "energy",
       "title": "Why Toaster Coils Glow Orange",
-      "phenomenon": "Nichrome high-resistance alloy converting current to Joule heat radiating 900°C blackbody photons",
+      "phenomenon": "Nichrome high-resistance alloy converting current to Joule heat radiating 900\u00b0C blackbody photons",
       "hook_3s": "The same electricity heats your toaster coils red-hot while leaving its rubber cord ice cold!",
       "real_footage_keywords": [
         "toaster glowing heating coil",
@@ -607,7 +607,7 @@
       "discipline": "biotech",
       "title": "How Gecko Feet Stick Without Glue",
       "phenomenon": "Millions of nanoscale keratin setae creating cumulative Van der Waals molecular attraction",
-      "hook_3s": "Zero glue, zero suction cups — a gecko hangs from ceiling glass using atomic static pull!",
+      "hook_3s": "Zero glue, zero suction cups \u2014 a gecko hangs from ceiling glass using atomic static pull!",
       "real_footage_keywords": [
         "gecko climbing glass window",
         "lizard foot closeup macro",
@@ -630,7 +630,7 @@
       "id": "bio_09",
       "discipline": "biotech",
       "title": "Why Spicy Peppers Feel Hot",
-      "phenomenon": "Capsaicin binding TRPV1 thermal ion channels and tricking pain nerves at 43°C threshold",
+      "phenomenon": "Capsaicin binding TRPV1 thermal ion channels and tricking pain nerves at 43\u00b0C threshold",
       "hook_3s": "A chili pepper is room temperature, yet one bite convinces your brain your tongue is literally on fire!",
       "real_footage_keywords": [
         "red chili pepper slice",
@@ -660,6 +660,234 @@
         "glow sticks dark room",
         "neon liquid laboratory flask",
         "glowing fluid macro"
+      ]
+    },
+    {
+      "id": "mat_ext_02",
+      "discipline": "materials",
+      "title": "Why Carbon Fiber Breaks All At Once",
+      "phenomenon": "Anisotropic carbon filaments bound in brittle epoxy resin store huge elastic stress without yielding, causing sudden catastrophic fracture",
+      "hook_3s": "Carbon fiber is stronger than steel, yet one hidden crack can snap it instantly.",
+      "real_footage_keywords": [
+        "carbon fiber weave closeup",
+        "bicycle carbon frame",
+        "composite material testing"
+      ]
+    },
+    {
+      "id": "mat_ext_04",
+      "discipline": "materials",
+      "title": "Why Prince Rupert Drops Survive Hammers",
+      "phenomenon": "Extreme compressive surface stress resists hammer strikes on the bulb while any nick on the tail unleashes a supersonic shockwave crack",
+      "hook_3s": "Smash this glass drop with a hammer\u2014nothing. Snip its tail\u2014instant explosion.",
+      "real_footage_keywords": [
+        "molten glass droplet water",
+        "hammer hitting glass",
+        "glassblowing flame lab"
+      ]
+    },
+    {
+      "id": "mat_ext_06",
+      "discipline": "materials",
+      "title": "Why Rubber Tires Stay Soft In Winter",
+      "phenomenon": "Vulcanized elastomer crosslinks combined with silica and special synthetic rubbers lower the glass transition temperature below freezing",
+      "hook_3s": "Regular plastic snaps in freezing snow\u2014so why do winter tires stay sticky?",
+      "real_footage_keywords": [
+        "car winter tire snow",
+        "tire tread closeup",
+        "rubber manufacturing factory"
+      ]
+    },
+    {
+      "id": "eng_ext_02",
+      "discipline": "engineering",
+      "title": "Why Escalator Steps Have Sharp Grooves",
+      "phenomenon": "Interlocking step cleats mesh with a stationary comb plate at the top landing to shear and eject shoelaces or debris before jams",
+      "hook_3s": "Those sharp metal ridges on escalator steps are actually a built-in safety trap.",
+      "real_footage_keywords": [
+        "escalator steps moving closeup",
+        "subway escalator stairs",
+        "metallic escalator teeth"
+      ]
+    },
+    {
+      "id": "eng_ext_05",
+      "discipline": "engineering",
+      "title": "Why Train Wheels Are Shaped Like Cones",
+      "phenomenon": "Conical wheel treads automatically shift rolling radius around curves, letting a solid steel axle steer without a differential",
+      "hook_3s": "Trains have no steering wheel\u2014their solid metal wheels secretly steer themselves.",
+      "real_footage_keywords": [
+        "train steel wheel track",
+        "railway curve aerial",
+        "freight train wheel closeup"
+      ]
+    },
+    {
+      "id": "eng_ext_06",
+      "discipline": "engineering",
+      "title": "Why Bottle Caps Click When Opened",
+      "phenomenon": "A vacuum seal pulls the thin stamped steel lid concave until breaking the seal lets air rush in and snap the dome upward",
+      "hook_3s": "That tiny pop on a new jar lid tells you if bacteria got inside.",
+      "real_footage_keywords": [
+        "opening glass jar lid",
+        "food factory bottling line",
+        "metal bottle cap closeup"
+      ]
+    },
+    {
+      "id": "bio_ext_02",
+      "discipline": "biotech",
+      "title": "Why Stethoscope Bells Hear Different Tones",
+      "phenomenon": "Light pressure lets the bell pick up low-frequency heart murmurs while firm pressure tautens skin into a high-pass diaphragm",
+      "hook_3s": "Pressing a doctor's stethoscope harder literally changes which sound frequencies reach their ears.",
+      "real_footage_keywords": [
+        "stethoscope chest doctor",
+        "metal stethoscope closeup",
+        "heartbeat clinic exam"
+      ]
+    },
+    {
+      "id": "bio_ext_03",
+      "discipline": "biotech",
+      "title": "Why MRI Scanners Never Use X Rays",
+      "phenomenon": "Superconducting magnets align hydrogen protons in body water; brief radio pulses tip and measure their spin relaxation without ionizing radiation",
+      "hook_3s": "An MRI maps your brain using magnets and radio waves\u2014zero X-rays.",
+      "real_footage_keywords": [
+        "mri scanner hospital room",
+        "mri brain scan screen",
+        "medical imaging clinic"
+      ]
+    },
+    {
+      "id": "bio_ext_04",
+      "discipline": "biotech",
+      "title": "Why Bandages Heal Faster When Kept Moist",
+      "phenomenon": "Hydrocolloid dressings prevent dry scabs from blocking migrating skin cells, letting epithelial tissue close wounds faster",
+      "hook_3s": "Airing out a scraped knee actually slows down your skin's repair crew.",
+      "real_footage_keywords": [
+        "applying adhesive bandage skin",
+        "first aid plaster closeup",
+        "hydrocolloid bandage"
+      ]
+    },
+    {
+      "id": "mat_ext_07",
+      "discipline": "materials",
+      "title": "Why Aerogel Barely Weighs Anything",
+      "phenomenon": "Supercritical drying replaces liquid gel pores with 99.8% trapped air inside a nanometer silica skeleton, halting heat conduction",
+      "hook_3s": "This translucent blue brick stops a blowtorch yet weighs barely more than air.",
+      "real_footage_keywords": [
+        "aerogel flame torch test",
+        "silica lab sample hand",
+        "blowtorch metal experiment"
+      ]
+    },
+    {
+      "id": "mat_ext_09",
+      "discipline": "materials",
+      "title": "Why Dry Erase Ink Wipes Clean",
+      "phenomenon": "Silicone oil polymer resin forms an oily film over pigment so it floats on nonporous whiteboard enamel without binding permanently",
+      "hook_3s": "One hidden silicone additive separates dry-erase markers from permanent Sharpies.",
+      "real_footage_keywords": [
+        "wiping whiteboard marker",
+        "drawing marker board closeup",
+        "whiteboard eraser hand"
+      ]
+    },
+    {
+      "id": "eng_ext_07",
+      "discipline": "engineering",
+      "title": "Why Seatbelts Lock On Sudden Stops",
+      "phenomenon": "A pendulum inertia weight tilts under rapid deceleration, engaging a toothed ratchet pawl that locks the spool immediately",
+      "hook_3s": "Pull a seatbelt slowly and it glides\u2014yank it during a brake and it freezes solid.",
+      "real_footage_keywords": [
+        "car seatbelt pulling hand",
+        "car interior braking",
+        "seatbelt buckle closeup"
+      ]
+    },
+    {
+      "id": "eng_ext_08",
+      "discipline": "engineering",
+      "title": "Why Siphons Keep Flowing Uphill",
+      "phenomenon": "Atmospheric pressure pushes liquid up the shorter tube to refill the lower pressure drop created by the heavier falling column",
+      "hook_3s": "A rubber hose can drain water uphill without a motor or a single moving part.",
+      "real_footage_keywords": [
+        "water siphon hose tube",
+        "pouring water clear tube",
+        "aquarium hose draining"
+      ]
+    },
+    {
+      "id": "eng_ext_09",
+      "discipline": "engineering",
+      "title": "Why Zipper Teeth Lock So Tightly",
+      "phenomenon": "A Y-shaped wedge slider forces angled metal hooks into matching hollows at a strict angle so sideways pulls cannot pry them apart",
+      "hook_3s": "Try ripping a closed zipper sideways\u2014it resists until a tiny wedge guides it open.",
+      "real_footage_keywords": [
+        "zipper teeth macro closeup",
+        "zipping jacket hand",
+        "metal zipper factory"
+      ]
+    },
+    {
+      "id": "ene_ext_05",
+      "discipline": "energy",
+      "title": "Why Piezo Lighters Spark Without Flint",
+      "phenomenon": "A spring-loaded hammer strikes a quartz crystal, compressing its asymmetric lattice to generate a 10,000-volt micro-arc across the gap",
+      "hook_3s": "Clicking a kitchen lighter squeezes a crystal hard enough to throw miniature lightning.",
+      "real_footage_keywords": [
+        "gas stove lighter spark",
+        "electric arc closeup",
+        "click lighter flame"
+      ]
+    },
+    {
+      "id": "ene_ext_06",
+      "discipline": "energy",
+      "title": "Why Hydro Dams Need Spillway Curves",
+      "phenomenon": "Ski-jump concrete spillways fling rushing water upward into air to dissipate massive kinetic energy before it scours the riverbed",
+      "hook_3s": "Dams bend falling water back into the sky so it won't carve away the canyon.",
+      "real_footage_keywords": [
+        "hydroelectric dam spillway",
+        "rushing water dam aerial",
+        "concrete dam cascade"
+      ]
+    },
+    {
+      "id": "bio_ext_05",
+      "discipline": "biotech",
+      "title": "Why Hand Sanitizer Evaporates So Cold",
+      "phenomenon": "Ethanol molecules disrupt viral lipid membranes and evaporate rapidly, stealing latent heat directly from your skin",
+      "hook_3s": "Alcohol sanitizer freezes your fingertips in warm rooms because evaporation steals heat.",
+      "real_footage_keywords": [
+        "hand sanitizer gel pump",
+        "rubbing hands gel closeup",
+        "alcohol droplet macro"
+      ]
+    },
+    {
+      "id": "bio_ext_06",
+      "discipline": "biotech",
+      "title": "Why Pupil Size Shifts With Bright Light",
+      "phenomenon": "Circular iris sphincter muscles contract involuntarily via the optic-oculomotor reflex arc to protect the retina from saturation",
+      "hook_3s": "Your eye has an automatic camera aperture that snaps shut in under a second.",
+      "real_footage_keywords": [
+        "human eye pupil macro",
+        "iris closeup flashlight",
+        "eye reflection lens"
+      ]
+    },
+    {
+      "id": "bio_ext_07",
+      "discipline": "biotech",
+      "title": "Why Goosebumps Appear When You Shiver",
+      "phenomenon": "Tiny arrector pili muscles contract beneath hair follicles in response to adrenaline, trapping an insulating layer of warm air",
+      "hook_3s": "Cold air triggers microscopic muscles attached to every single hair on your arm.",
+      "real_footage_keywords": [
+        "arm skin goosebumps macro",
+        "cold wind winter coat",
+        "human skin closeup"
       ]
     }
   ]

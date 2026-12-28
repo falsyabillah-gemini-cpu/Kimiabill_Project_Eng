@@ -133,14 +133,10 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
       ? interpolate(frame, [0, Math.max(1, durationInFrames)], [10, -10])
       : interpolate(frame, [0, Math.max(1, durationInFrames)], [-8, 8]);
 
-  // Crisp 5-frame cut/snap pattern-interrupt transition between scenes
-  const wipeProgress =
-    sceneIdx > 0
-      ? interpolate(frame, [0, 5], [0, 1], { extrapolateRight: "clamp" })
-      : 1;
+  // Crisp zoom-snap cut transition (opacity stays 1 to prevent washed-out grey cut frames)
   const cutSnapScale =
     sceneIdx > 0
-      ? interpolate(frame, [0, 6], [1.05, 1.0], { extrapolateRight: "clamp" })
+      ? interpolate(frame, [0, 5], [1.04, 1.0], { extrapolateRight: "clamp" })
       : 1.0;
 
   const startFromFrames = Math.max(0, Math.round((segment.footage_start_offset || 0) * fps));
@@ -149,7 +145,7 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
     <AbsoluteFill
       style={{
         overflow: "hidden",
-        opacity: wipeProgress,
+        opacity: 1,
         transform: `scale(${cutSnapScale})`,
       }}
     >
