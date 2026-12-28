@@ -42,18 +42,28 @@ SLOW_OPENER_RE = re.compile(
 )
 
 
+FLAT_QUESTION_OPENER_RE = re.compile(
+    r"^\s*(?:what\s+(?:is|are|makes)|why\s+(?:do|does|is|are)|how\s+(?:do|does|is|are))\b",
+    flags=re.IGNORECASE,
+)
+
+
 def get_shorts_duration_profile(
     brand: dict[str, Any] | None = None,
     now_wib: datetime | None = None,
 ) -> dict[str, Any]:
-    """Return active Shorts duration/word-count targets (supports time-bounded 7-day retention experiment)."""
+    """Return active Shorts duration/word-count targets (defaults to permanent 15-22s fast-loop profile)."""
     if brand is None:
         cfg_p = _BASE_DIR / "config" / "brand.yaml"
         brand = yaml.safe_load(cfg_p.read_text(encoding="utf-8")) if cfg_p.exists() else {}
     video_cfg = (brand or {}).get("video", {}) or {}
-    base_dur = list(video_cfg.get("target_duration_sec") or [26, 38])
-    base_words = list(video_cfg.get("target_words_shorts") or [80, 108])
-    base_max = float(video_cfg.get("max_duration_sec_shorts") or 44.0)
+    base_dur = list(video_cfg.get("target_duration_sec") or [15, 22])
+    base_words = list(video_cfg.get("target_words_shorts") or [38, 56])
+    base_min_w = int(video_cfg.get("min_words_shorts") or 34)
+    base_max_w = int(video_cfg.get("max_words_shorts") or 64)
+    base_min_d = float(video_cfg.get("min_duration_sec_shorts") or 14.0)
+    base_max_d = float(video_cfg.get("max_duration_sec_shorts") or 25.0)
+    base_tts_safe = float(video_cfg.get("tts_min_safe_duration_sec") or 15.0)
 
     exp = video_cfg.get("shorts_experiment") or {}
     active = False
@@ -86,11 +96,11 @@ def get_shorts_duration_profile(
         "end_date_wib": None,
         "target_duration_sec": [int(base_dur[0]), int(base_dur[1])],
         "target_words_shorts": [int(base_words[0]), int(base_words[1])],
-        "min_words_shorts": 70,
-        "max_words_shorts": 120,
-        "min_duration_sec": 20.0,
-        "max_duration_sec": base_max,
-        "tts_min_safe_duration_sec": 24.0,
+        "min_words_shorts": base_min_w,
+        "max_words_shorts": base_max_w,
+        "min_duration_sec": base_min_d,
+        "max_duration_sec": base_max_d,
+        "tts_min_safe_duration_sec": base_tts_safe,
     }
 
 FORBIDDEN_INDONESIAN_TOKENS: tuple[str, ...] = (
@@ -198,7 +208,12 @@ def lint_agent3_storyboard(
         if idx == 0 and SLOW_OPENER_RE.search(sc.narration or ""):
             errors.append(
                 f"{sc.scene_id}.narration: forbidden slow greeting/cliche opener ('Hey guys'/'Have you ever wondered'/'Did you know'). "
-                "Open 0-3s directly with a concrete paradox, stake, or mystery!"
+                "Open 0-2.5s directly with a concrete paradox, stake, or physical action!"
+            )
+        if idx == 0 and FLAT_QUESTION_OPENER_RE.search(sc.narration or ""):
+            errors.append(
+                f"{sc.scene_id}.narration: flat textbook question opener ('What is'/'Why do'/'How does'). "
+                "Lead with an immediate physical action, paradox, or stake instead!"
             )
         if re.search(r"\bfollow\s+(?:@?bill|us|me|for\s+more)\b", sc.narration or "", flags=re.IGNORECASE):
             errors.append(f"{sc.scene_id}.narration: uses 'Follow' instead of YouTube 'Subscribe' CTA")

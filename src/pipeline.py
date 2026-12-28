@@ -445,9 +445,9 @@ def run_agent_1_to_3(
             "- ZERO-SPOILER PUNCHY TITLE: Title MUST be **3 to 6 English words**, naming the real everyday object AND creating a sharp curiosity gap "
             "(e.g., 'Why Airplane Windows Have Holes', 'Why Golf Balls Need Dimples', 'How Gecko Feet Stick Dry') — "
             "NEVER spoil the answer inside the title, NEVER use vague abstract titles (e.g. 'The Ghost in Your Phone'), and NEVER write dry textbook headlines ('Breakthroughs', 'Architecture', 'Future of...', 'Secret Behind...')!\n"
-            "- PERMANENT 0-3s RETENTION HOOK RULE: `hook_3s` MUST be <= 12-15 English words using 1 of 4 patterns: "
-            "(a) Counter-intuitive paradox, (b) Immediate physical stake/warning, (c) Relatable daily frustration, or (d) Shocking quantified fact. "
-            "NEVER start `hook_3s` with greetings ('Hey guys', 'Hello'), textbook trivia ('Have you ever wondered', 'Did you know'), or spoil the answer!\n"
+            "- PERMANENT 0-2.5s RETENTION HOOK RULE: `hook_3s` MUST be <= 11 English words using 1 of 4 patterns: "
+            "(a) Counter-intuitive paradox, (b) Immediate physical stake/warning, (c) Relatable daily tech frustration, or (d) Shocking quantified fact. "
+            "NEVER start `hook_3s` with greetings ('Hey guys', 'Hello'), textbook trivia ('Have you ever wondered', 'Did you know'), flat questions ('What is...', 'Why do...', 'How does...'), or spoil the answer!\n"
             "PRIORITY 1: When `viral_candidates` has fresh everyday-relatable tech/science news, adapt them (`source_mode: 'viral_trend'`).\n"
             "PRIORITY 2 (Fallback): Select and sharpen unused ideas from `idea_bank_fallback_candidates` (`source_mode: 'idea_bank'`).\n"
             "Every candidate must be visualizable with REAL, concrete, family-safe everyday/tech/lab footage (never full animation), "
@@ -558,14 +558,14 @@ def run_agent_1_to_3(
 
     if is_short_exp or (hi_d <= 26):
         duration_rule = (
-            f"STRICTLY {lo_d}-{hi_d}s total spoken (~20s RETENTION EXPERIMENT: TARGET {lo_w}-{hi_w} English words total across 4 tight scenes, "
-            f"~12-17 words per scene — COUNT WORDS BEFORE OUTPUT: MINIMUM >= {min_w_gate} words, NEVER > {max_w_gate} words!)"
+            f"STRICTLY {lo_d}-{hi_d}s total spoken (FAST-LOOP SHORTS: TARGET {lo_w}-{hi_w} English words total across 4 tight scenes, "
+            f"~9-14 words per scene — COUNT WORDS BEFORE OUTPUT: MINIMUM >= {min_w_gate} words, NEVER > {max_w_gate} words!)"
         )
         flow_rules = (
-            "- **[0-3s] Anti-Swipe Concrete Hook (scene_1)**: MAX 8-13 words! Start directly with a physical paradox, personal stakes, "
-            "or visual bet ('Wait—why do torn QR codes still scan perfectly?'). ZERO greeting, ZERO spoiler, ZERO 'Have you ever wondered'/'Did you know'. Frame 1 MUST show a concrete filmable object.\n"
-            "- **[3-15s] Flash Mechanism + 1 Sharp Analogy (scenes 2-3)**: Super punchy pacing (~12-17 words/scene), explain 1 core mechanism completely with 1 concrete everyday analogy.\n"
-            "- **[15-22s] Complete Payoff + Seamless Loop (scene_4)**: Resolve 100% of the mystery (ZERO cliffhanger!) and craft the closing line to flow smoothly back into scene_1's opening hook for >100% rewatch loop! "
+            "- **[0-2.5s] Anti-Swipe Concrete Hook (scene_1)**: MAX 7-11 words! Start directly with an immediate physical action, paradox, or stake "
+            "('Rip a third off a QR code—it still scans.'). ZERO greeting, ZERO spoiler, ZERO 'Have you ever wondered'/'Did you know', ZERO flat question opener ('What is...'/'Why do...'/'How does...'). Frame 1 MUST show the real everyday tech object in action.\n"
+            "- **[2.5-15s] Flash Mechanism + 1 Sharp Analogy (scenes 2-3)**: Fast 1.5-2.2s visual pacing (~10-15 words/scene), explain 1 core tech/science mechanism completely with 1 concrete analogy for a global audience.\n"
+            "- **[15-22s] Complete Payoff + Seamless Loop (scene_4)**: Resolve 100% of the mystery (ZERO cliffhanger!) and craft the closing line to loop seamlessly back into scene_1's opening hook for >100% rewatch retention! "
             "DO NOT end with spoken 'Subscribe to Bill Explains.' filler (the top-safe visual Subscribe pill handles CTAs silently so the loop stays seamless)."
         )
     else:

@@ -51,13 +51,18 @@ video:
   proxy_fps: 15
   final_resolution: [1080, 1920]
   final_fps: 30
-  target_duration_sec: [26, 38]
-  target_words_shorts: [80, 108]
-  max_duration_sec_shorts: 44
+  target_duration_sec: [15, 22]
+  target_words_shorts: [38, 56]
+  min_words_shorts: 34
+  max_words_shorts: 64
+  min_duration_sec_shorts: 14.0
+  max_duration_sec_shorts: 25.0
+  tts_min_safe_duration_sec: 15.0
+  seamless_loop: true
   shorts_experiment:
-    enabled: true
+    enabled: false
     start_date_wib: "2026-12-17"
-    end_date_wib: "2027-01-10"   # Extended ~20s retention sweet spot (18-25s / 48-68w); auto-reverts to [26, 38] after Jan 10 WIB
+    end_date_wib: "2026-12-28"   # Archived: 15-22s fast-loop pacing is now the permanent default for Bill Explains
     target_duration_sec: [18, 25]
     target_words_shorts: [48, 68]
     min_words_shorts: 40
@@ -66,13 +71,14 @@ video:
     max_duration_sec: 28.0
     tts_min_safe_duration_sec: 17.5
   hook_policy:
-    max_hook_sec: 3.0
-    max_hook_words: 15
+    max_hook_sec: 2.5
+    max_hook_words: 11
     require_zero_spoiler: true
     forbid_slow_openers: true
-  soft_bridge_max_words: 8
-  soft_bridge_max_sec: 2.0
-  visual_cue_interval_sec: [3, 4]
+    forbid_flat_question_opener: true
+  soft_bridge_max_words: 6
+  soft_bridge_max_sec: 1.5
+  visual_cue_interval_sec: [1.5, 2.2]
   visual_policy:
     real_footage_only: true
     real_footage_min_ratio: 0.85
@@ -83,8 +89,8 @@ video:
     anti_clutter_layout: true
     max_primary_visuals_per_frame: 1
     fullscreen_9_16: true
-    overlay_style: "clean_single_visual"
-    overlay_policy: "Full-screen 9:16 real footage >=85% with dynamic Ken Burns motion, zero top corner badges, max 1 visual card per frame inside safe zone"
+    overlay_style: "style1_frameless_layered"
+    overlay_policy: "Full-screen 9:16 real footage >=85% with dynamic Ken Burns motion, Style 1 frameless layered motion graphics over subtly blurred B-roll on mechanism scenes, zero top corner badges, max 1 visual per frame inside safe zone"
   mascot:
     enabled: false
     style: "option_b_duo"
@@ -101,10 +107,10 @@ voice:
   prefer_elevenlabs: true
   engine: "edge_tts"
   voice_name: "en-US-AndrewNeural"
-  style_notes: "Warm, articulate, energetic young-adult male narrator — crisp pronunciation, upbeat Shorts pacing"
-  rate: "+11%"
-  pitch: "+2Hz"
-  target_wpm: [162, 188]
+  style_notes: "Warm, articulate, energetic young-adult male narrator — crisp pronunciation, fast-loop US Shorts pacing"
+  rate: "+12%"
+  pitch: "+4Hz"
+  target_wpm: [165, 195]
 
 audio_mix:
   voice_lufs: -15.0

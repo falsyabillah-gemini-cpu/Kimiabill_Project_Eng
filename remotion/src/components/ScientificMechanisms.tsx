@@ -598,49 +598,55 @@ export const ScientificMechanismCard: React.FC<Props> = ({
     }
   };
 
+  const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+  const payoffSpring = spring({
+    frame: Math.max(0, frame - 8),
+    fps,
+    config: { damping: 12, stiffness: 150, mass: 0.7 },
+  });
+  const uid = `m_${(mechanism.kind || "flow").replace(/[^a-zA-Z0-9]/g, "")}`;
+
   return (
     <div
       style={{
         position: "absolute",
-        left: 52,
-        right: 148,
-        top: isFull ? 285 : 210,
-        transform: `translateY(${interpolate(enter, [0, 1], [28, 0])}px) scale(${interpolate(enter, [0, 1], [0.93, 1])})`,
-        opacity: enter,
-        background: isFull ? "rgba(8, 15, 30, 0.86)" : "rgba(10, 18, 34, 0.84)",
-        backdropFilter: "blur(10px)",
-        border: `2.5px solid ${theme.secondary}`,
-        borderRadius: 28,
-        boxShadow: `0 18px 46px rgba(0,0,0,0.48), 0 0 28px ${theme.glow}`,
-        padding: isFull ? "24px 26px 22px" : "14px 18px 12px",
+        left: 48,
+        right: 112,
+        top: isFull ? 280 : 285,
+        transform: `translateY(${interpolate(enter, [0, 1], [24, 0])}px)`,
+        opacity: clamp01(enter * 1.15),
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: isFull ? 10 : 6,
+        gap: 10,
+        pointerEvents: "none",
       }}
     >
-      {/* Header Row: Title + Condition Badge */}
+      {/* Style 1 Frameless Floating Header Pills */}
       <div
         style={{
           width: "100%",
           display: "flex",
-          justifyContent: "space-between",
+          justifyContent: "center",
           alignItems: "center",
-          gap: 12,
+          flexWrap: "wrap",
+          gap: 10,
         }}
       >
         <div
           style={{
-            background: theme.primary,
+            background: "rgba(7, 16, 32, 0.78)",
+            backdropFilter: "blur(8px)",
+            border: `2px solid ${theme.secondary}`,
+            boxShadow: `0 0 22px ${theme.glow}`,
             color: "#FFFFFF",
-            fontSize: 21,
+            fontSize: 22,
             fontWeight: 900,
             lineHeight: 1.15,
-            padding: "6px 16px",
+            padding: "8px 20px",
             borderRadius: 999,
-            letterSpacing: 0.3,
-            flexShrink: 1,
-            minWidth: 0,
+            letterSpacing: 0.5,
+            maxWidth: "100%",
           }}
         >
           {mechanism.title}
@@ -649,13 +655,13 @@ export const ScientificMechanismCard: React.FC<Props> = ({
           <div
             style={{
               background: "rgba(255, 214, 51, 0.16)",
-              border: "1.5px solid #FFD633",
+              backdropFilter: "blur(6px)",
+              border: "2px solid #FFD633",
               color: "#FFD633",
-              fontSize: 19,
-              fontWeight: 800,
-              padding: "5px 14px",
+              fontSize: 20,
+              fontWeight: 900,
+              padding: "7px 16px",
               borderRadius: 999,
-              flexShrink: 0,
               whiteSpace: "nowrap",
             }}
           >
@@ -664,51 +670,87 @@ export const ScientificMechanismCard: React.FC<Props> = ({
         ) : null}
       </div>
 
-      {/* Main SVG Scientific Simulation */}
+      {/* Wide Frameless SVG Full Motion Graphics Stage */}
       <svg
         viewBox={`0 0 ${svgW} ${svgH}`}
-        style={{ width: "100%", height: isFull ? 440 : 215, overflow: "visible" }}
+        style={{ width: "100%", height: isFull ? 560 : 490, overflow: "visible" }}
       >
+        <defs>
+          <filter id={`${uid}_glowStrong`} x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="11" result="b1" />
+            <feMerge>
+              <feMergeNode in="b1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id={`${uid}_glowSoft`} x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur stdDeviation="5.5" result="b1" />
+            <feMerge>
+              <feMergeNode in="b1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <radialGradient id={`${uid}_sphereCool`} cx="34%" cy="30%" r="72%">
+            <stop offset="0%" stopColor="#E0F2FE" />
+            <stop offset="42%" stopColor={theme.primary} />
+            <stop offset="100%" stopColor="#0F172A" />
+          </radialGradient>
+          <radialGradient id={`${uid}_sphereWarm`} cx="34%" cy="30%" r="72%">
+            <stop offset="0%" stopColor="#FED7AA" />
+            <stop offset="48%" stopColor="#EA580C" />
+            <stop offset="100%" stopColor="#7C2D12" />
+          </radialGradient>
+          <radialGradient id={`${uid}_sphereGreen`} cx="34%" cy="30%" r="72%">
+            <stop offset="0%" stopColor="#BBF7D0" />
+            <stop offset="48%" stopColor="#16A34A" />
+            <stop offset="100%" stopColor="#064E3B" />
+          </radialGradient>
+          <radialGradient id={`${uid}_sphereAccent`} cx="34%" cy="30%" r="72%">
+            <stop offset="0%" stopColor="#DDD6FE" />
+            <stop offset="48%" stopColor="#7C3AED" />
+            <stop offset="100%" stopColor="#1E1B4B" />
+          </radialGradient>
+          <radialGradient id={`${uid}_elecCore`} cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="45%" stopColor="#FFD633" />
+            <stop offset="100%" stopColor="#F59E0B" />
+          </radialGradient>
+          <linearGradient id={`${uid}_beamGrad`} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor={theme.secondary} />
+            <stop offset="50%" stopColor="#FFD633" />
+            <stop offset="100%" stopColor="#FF842A" />
+          </linearGradient>
+        </defs>
         {renderScientificDiagram()}
       </svg>
 
-      {/* Bottom Concrete Label Pill */}
+      {/* Floating Payoff Pill — stays comfortably above bottom: 460 karaoke captions */}
       <div
         style={{
-          width: "100%",
-          display: "flex",
-          justifyContent: "space-between",
+          display: "inline-flex",
           alignItems: "center",
-          borderTop: "1px solid rgba(255,255,255,0.14)",
-          paddingTop: 8,
-          gap: 12,
+          justifyContent: "center",
+          flexWrap: "wrap",
+          gap: "6px 14px",
+          background: "rgba(9, 15, 29, 0.80)",
+          backdropFilter: "blur(8px)",
+          border: "2px solid #FFD633",
+          boxShadow: "0 12px 28px rgba(0,0,0,0.45), 0 0 18px rgba(255,214,51,0.22)",
+          borderRadius: 999,
+          padding: "10px 24px",
+          maxWidth: "100%",
+          transform: `scale(${0.86 + 0.14 * clamp01(payoffSpring)})`,
+          opacity: clamp01(enter * 0.4 + payoffSpring * 0.7),
         }}
       >
-        <div
-          style={{
-            color: "#E2E8F0",
-            fontSize: 19,
-            fontWeight: 700,
-            flex: 1,
-            minWidth: 0,
-            lineHeight: 1.2,
-          }}
-        >
-          {mechanism.caption || mechanism.mechanism_note || `${actorA}${actorB ? ` × ${actorB}` : ""}`}
-        </div>
-        <div
-          style={{
-            color: "#7DFFBD",
-            fontSize: 19,
-            fontWeight: 900,
-            lineHeight: 1.2,
-            textAlign: "right",
-            maxWidth: "46%",
-            flexShrink: 0,
-          }}
-        >
+        {(mechanism.caption || mechanism.mechanism_note) ? (
+          <span style={{ color: "#E2E8F0", fontSize: 20, fontWeight: 700, textAlign: "center" }}>
+            {mechanism.caption || mechanism.mechanism_note}
+          </span>
+        ) : null}
+        <span style={{ color: "#FFD633", fontSize: 22, fontWeight: 900, textAlign: "center" }}>
           → {outcome}
-        </div>
+        </span>
       </div>
     </div>
   );
