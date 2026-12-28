@@ -85,7 +85,7 @@ class TestRemotionHybridEngine(unittest.TestCase):
     def test_lint_scans_condition_badge_and_mechanism_note(self) -> None:
         s1 = _make_scene(
             "scene_1",
-            "Why do two people inside a small room of just twenty three strangers almost always share the exact same birthday together?",
+            "Put twenty three strangers in one room—odds are two share the exact same birthday.",
             kind="math_geometry",
             title="BIRTHDAY PARADOX",
             actor_a="23 People",

@@ -15,21 +15,24 @@ WIB = ZoneInfo("Asia/Jakarta")
 
 
 class TestRetentionExperimentAndHookRules(unittest.TestCase):
-    def test_7day_experiment_window_and_auto_revert(self) -> None:
-        prof_in = get_shorts_duration_profile(now_wib=datetime(2026, 12, 17, 18, 0, tzinfo=WIB))
-        self.assertTrue(prof_in["is_experiment_active"])
-        self.assertEqual(prof_in["target_duration_sec"], [18, 25])
-        self.assertEqual(prof_in["target_words_shorts"], [48, 68])
-        self.assertEqual(prof_in["min_duration_sec"], 16.0)
-        self.assertEqual(prof_in["max_duration_sec"], 28.0)
+    def test_permanent_fast_loop_profile_and_flat_question_guard(self) -> None:
+        prof = get_shorts_duration_profile(now_wib=datetime(2026, 12, 28, 12, 0, tzinfo=WIB))
+        self.assertFalse(prof["is_experiment_active"])
+        self.assertEqual(prof["target_duration_sec"], [15, 22])
+        self.assertEqual(prof["target_words_shorts"], [38, 56])
+        self.assertEqual(prof["min_words_shorts"], 34)
+        self.assertEqual(prof["max_words_shorts"], 64)
+        self.assertEqual(prof["min_duration_sec"], 14.0)
+        self.assertEqual(prof["max_duration_sec"], 25.0)
 
-        prof_end = get_shorts_duration_profile(now_wib=datetime(2027, 1, 10, 23, 50, tzinfo=WIB))
-        self.assertTrue(prof_end["is_experiment_active"])
-
-        prof_after = get_shorts_duration_profile(now_wib=datetime(2027, 1, 11, 0, 5, tzinfo=WIB))
-        self.assertFalse(prof_after["is_experiment_active"])
-        self.assertEqual(prof_after["target_duration_sec"], [26, 38])
-        self.assertEqual(prof_after["min_duration_sec"], 20.0)
+        # Confirm Style 1 Frameless Layered motion graphics markers exist
+        scene_tsx = Path("remotion/src/components/SceneCanvas.tsx").read_text(encoding="utf-8")
+        mech_tsx = Path("remotion/src/components/ScientificMechanisms.tsx").read_text(encoding="utf-8")
+        self.assertIn("hasMechanismOverlay", scene_tsx)
+        self.assertIn("bgBlurPx", scene_tsx)
+        self.assertIn("_glowStrong", mech_tsx)
+        self.assertIn('flexWrap: "wrap"', mech_tsx)
+        self.assertNotIn(".slice(", mech_tsx)
 
     def test_20s_short_passes_and_slow_opener_rejected_permanently(self) -> None:
         ep = Agent3Output(
@@ -79,8 +82,13 @@ class TestRetentionExperimentAndHookRules(unittest.TestCase):
 
         bad = ep.model_copy(deep=True)
         bad.scenes[0].narration = "Have you ever wondered why torn QR codes still work on phones?"
-        bad_errs = lint_agent3_storyboard(bad, min_words=40, max_words=78)
+        bad_errs = lint_agent3_storyboard(bad, min_words=34, max_words=64)
         self.assertTrue(any("slow greeting" in e.lower() for e in bad_errs), msg=bad_errs)
+
+        flat_q = ep.model_copy(deep=True)
+        flat_q.scenes[0].narration = "Why do torn QR codes still scan on your phone?"
+        flat_errs = lint_agent3_storyboard(flat_q, min_words=34, max_words=64)
+        self.assertTrue(any("flat textbook question" in e.lower() for e in flat_errs), msg=flat_errs)
 
     def test_telegram_20s_override_regex(self) -> None:
         ro, dirs, _ = _extract_deterministic_overrides_and_notes("Keep next video around 20s crisp pacing")

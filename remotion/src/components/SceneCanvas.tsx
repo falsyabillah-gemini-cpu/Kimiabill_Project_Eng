@@ -140,6 +140,14 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
       : 1.0;
 
   const startFromFrames = Math.max(0, Math.round((segment.footage_start_offset || 0) * fps));
+  const t = frame / fps;
+  const hasMechanismOverlay = !isFirst && !isLast && !isRemotionFull && Boolean(segment.mechanism);
+  const bgBlurPx = hasMechanismOverlay
+    ? interpolate(frame, [0, 10], [0, 4.2], { extrapolateRight: "clamp" })
+    : 0;
+  const bgBrightness = hasMechanismOverlay
+    ? interpolate(frame, [0, 10], [1.0, 0.46], { extrapolateRight: "clamp" })
+    : 1.0;
 
   return (
     <AbsoluteFill
@@ -163,19 +171,42 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
               height: "100%",
               objectFit: "cover",
               transform: `scale(${motionScale}) translate(${panX}px, ${panY}px)`,
+              filter: hasMechanismOverlay
+                ? `blur(${bgBlurPx.toFixed(2)}px) brightness(${bgBrightness.toFixed(2)}) saturate(1.16)`
+                : undefined,
             }}
           />
-          {/* Top & Bottom subtle readability vignettes */}
+          {/* Top & Bottom subtle readability vignettes (+ radial focus vignette on Style 1 mechanism scenes) */}
           <div
             style={{
               position: "absolute",
               inset: 0,
-              background:
-                "linear-gradient(180deg, rgba(6,11,22,0.58) 0%, rgba(6,11,22,0.06) 22%, rgba(6,11,22,0.08) 62%, rgba(6,11,22,0.72) 100%)",
+              background: hasMechanismOverlay
+                ? "radial-gradient(circle at 50% 44%, rgba(56,217,255,0.12) 0%, rgba(6,11,22,0.48) 58%, rgba(4,8,16,0.86) 100%)"
+                : "linear-gradient(180deg, rgba(6,11,22,0.58) 0%, rgba(6,11,22,0.06) 22%, rgba(6,11,22,0.08) 62%, rgba(6,11,22,0.72) 100%)",
             }}
           />
         </AbsoluteFill>
       )}
+
+      {/* Subtle ambient drifting micro-particles behind Style 1 frameless motion graphics */}
+      {hasMechanismOverlay ? (
+        <svg
+          viewBox="0 0 1080 1920"
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+        >
+          {Array.from({ length: 22 }).map((_, i) => {
+            const seed = (i * 137.508) % 360;
+            const bx = ((i * 193) % 940) + 70;
+            const by = ((i * 271) % 1560) + 120;
+            const px = bx + Math.sin(t * (0.6 + (i % 4) * 0.25) + seed) * 26;
+            const py = (((by - t * (20 + (i % 5) * 12)) % 1920) + 1920) % 1920;
+            const pr = 2.5 + (i % 4) * 2.0;
+            const pa = 0.42 * (0.35 + 0.65 * Math.abs(Math.sin(t * 1.4 + seed)));
+            return <circle key={i} cx={px} cy={py} r={pr} fill={i % 3 === 0 ? "#FFD633" : "#38D9FF"} opacity={pa} />;
+          })}
+        </svg>
+      ) : null}
 
       {/* Layer 2: Clean TopHud (null by default for creator-first look) */}
       <TopHud
