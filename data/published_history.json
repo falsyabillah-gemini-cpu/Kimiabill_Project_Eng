@@ -906,5 +906,23 @@
       "Agent Lain": "gemini-3.5-flash-lite (2x)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261230_032100_r1t2",
+    "published_at_wib": "2026-12-30T03:58:47+07:00",
+    "title": "How Water Flows Uphill",
+    "discipline": "engineering",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/tC92dNIYR0A",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1SfNhLCVjXMwWeQJDnTIi5Hm2EWjpr_dM",
+    "qa_score": 8.0,
+    "duration_sec": 14.4,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
