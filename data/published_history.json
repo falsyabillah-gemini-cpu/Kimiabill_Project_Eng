@@ -866,5 +866,45 @@
       "Agent Lain": "gemini-3.8-flash (fallback dari gemini-2.5-flash)"
     },
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261228_030606_r2t1",
+    "published_at_wib": "2026-12-29T07:18:21+07:00",
+    "title": "Why Stylus Tips Never Scratch",
+    "discipline": "gadgets",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/uH1PFEJzC_w",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1MR4EdQEQgHZiXqRGcrnJepXQHZFXTC1x",
+    "qa_score": 9.2,
+    "duration_sec": 20.8,
+    "hook_line": "",
+    "revisions_used": 1,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash-lite (fallback dari gemini-2.5-flash)"
+    },
+    "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261229_062444_r1t2",
+    "published_at_wib": "2026-12-29T07:19:20+07:00",
+    "title": "Why Seatbelts Lock On Stops",
+    "discipline": "engineering",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/YxnwWRC6WPU",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1uh15t1EYfJhzqlhijHaZPQY7aQvdYT3_",
+    "qa_score": 9.5,
+    "duration_sec": 14.7,
+    "hook_line": "",
+    "revisions_used": 0,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {
+      "Agent Lain": "gemini-3.5-flash-lite (2x)"
+    },
+    "mechanisms_used": []
   }
 ]
