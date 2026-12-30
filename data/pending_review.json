@@ -1,6 +1,34 @@
 {
   "schema_version": 1,
   "episodes": {
+    "ep_20261231_033202_r1t3": {
+      "episode_id": "ep_20261231_033202_r1t3",
+      "slot": "slot_2100",
+      "topic_title": "Why Bridge Cables Hold Tons",
+      "topic_slug": "bridge-steel-cables",
+      "pillar": "engineering",
+      "section_tag": "EVERYDAY_TECH",
+      "source_url": "American Society of Civil Engineers - Suspension Bridge Cable Construction and Tensile Strength Standards (2021)",
+      "youtube_video_id": "PEKqOn2BSSk",
+      "youtube_url": "https://youtube.com/shorts/PEKqOn2BSSk",
+      "drive_url": "https://drive.google.com/drive/folders/1PLgwt81d1pP1akJkGjGKgrwfi4dxnqAb",
+      "video_artifact_ref": "52833382100:studio-episode-52833382100",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261231_033202_r1t3/FINAL_bridge-steel-cables_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261231_033202_r1t3/THUMBNAIL_bridge-steel-cables_9x16.jpg",
+      "footage_tier_summary": "tier_1_video=4",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 1,
+      "qa_summary": "Score 8.5/10 (Vis 9.0, Sub 8.5, Aud 8.0)",
+      "pinned_comment": "Ever look up at a bridge and feel a little nervous, or do you totally trust the engineering?",
+      "duration_sec": 14.8,
+      "target_publish_iso": "2026-12-31T21:00:00+07:00",
+      "telegram_message_id": 761,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2026-12-31T03:34:46+07:00",
+      "updated_at": "2026-12-31T03:34:50+07:00"
+    },
     "ep_20261231_025154_r1t2": {
       "episode_id": "ep_20261231_025154_r1t2",
       "slot": "slot_2100",
@@ -24,10 +52,26 @@
       "target_publish_iso": "2026-12-31T21:00:00+07:00",
       "telegram_message_id": 741,
       "reminder_sent": true,
-      "status": "awaiting_review",
-      "ai_audit_result": null,
+      "status": "superseded",
+      "ai_audit_result": {
+        "decision": "REVISE",
+        "overall_score": 6.8,
+        "fatal_flaws": [
+          "Diagram in Shot 3 ambiguously connects dry scab formation to a 2x repair rate."
+        ],
+        "checks": {
+          "hook_visual_match": "PASS",
+          "tts_pronunciation_and_flow": "PASS",
+          "english_only_and_handle": "PASS",
+          "science_fact_accuracy": "FAIL",
+          "animation_diversity_and_clean_text": "PASS",
+          "zero_static_outro": "PASS"
+        },
+        "revision_instruction": "Clarify the comparison graphic in Shot 3 so the 2x repair rate metric is clearly tied to the moist gel patch rather than the dry scab.",
+        "audit_mode": "gemini_file_api"
+      },
       "created_at": "2026-12-31T02:58:40+07:00",
-      "updated_at": "2026-12-31T03:22:02+07:00"
+      "updated_at": "2026-12-31T03:29:03+07:00"
     },
     "ep_20261230_032100_r1t2": {
       "episode_id": "ep_20261230_032100_r1t2",
@@ -1535,34 +1579,6 @@
       },
       "created_at": "2026-12-04T20:56:11+07:00",
       "updated_at": "2026-12-04T21:54:40+07:00"
-    },
-    "ep_20261203_221738_r1t2": {
-      "episode_id": "ep_20261203_221738_r1t2",
-      "slot": "slot_2100",
-      "topic_title": "Why Earbuds Delete Noise",
-      "topic_slug": "why-earbuds-delete-noise",
-      "pillar": "engineering",
-      "section_tag": "EVERYDAY_TECH",
-      "source_url": "Bose Corporation, 'How Active Noise Cancellation Works,' bose.com, 2024",
-      "youtube_video_id": "",
-      "youtube_url": "",
-      "drive_url": "https://drive.google.com/drive/folders/1N3CwxKL9R1HJ6IbQioD5j5ELXF0KYbfS",
-      "video_artifact_ref": "47135753263:studio-episode-47135753263",
-      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261203_221738_r1t2/FINAL_why-earbuds-delete-noise_1080p.mp4",
-      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261203_221738_r1t2/THUMBNAIL_why-earbuds-delete-noise_9x16.jpg",
-      "footage_tier_summary": "tier_1_video=3, tier_2_photo_ken_burns=2",
-      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
-      "revision_count": 0,
-      "qa_summary": "Score 9.2/10 (Vis 9.5, Sub 9.0, Aud 9.0)",
-      "pinned_comment": "Team ANC or Passive? Comment ANC or PASSIVE! 👇 What everyday tech should we decode next?",
-      "duration_sec": 30.6,
-      "target_publish_iso": "2026-12-03T21:00:00+07:00",
-      "telegram_message_id": 221,
-      "reminder_sent": false,
-      "status": "approved",
-      "ai_audit_result": null,
-      "created_at": "2026-12-03T22:28:53+07:00",
-      "updated_at": "2026-12-03T22:36:45+07:00"
     }
   }
 }
