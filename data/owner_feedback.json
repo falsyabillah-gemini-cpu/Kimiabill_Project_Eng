@@ -48,36 +48,42 @@
       "mode": "rerender",
       "target_episode_id": "",
       "text": "Clarify the comparison graphic in Shot 3 so the 2x repair rate metric is clearly tied to the moist gel patch rather than the dry scab."
+    },
+    {
+      "created_at_wib": "2027-01-01 03:43 WIB",
+      "mode": "rerender",
+      "target_episode_id": "",
+      "text": "Update the top subscription banner to include the correct channel handle '@Bill_explains12'."
     }
   ],
   "agent_directives": {
     "agent_1": [
+      "[OWNER FEEDBACK • 2027-01-01 03:43 WIB]: Update the top subscription banner to include the correct channel handle '@Bill_explains12'.",
       "[OWNER FEEDBACK • 2026-12-31 03:28 WIB]: Clarify the comparison graphic in Shot 3 so the 2x repair rate metric is clearly tied to the moist gel patch rather than the dry scab.",
       "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
-      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
-      "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video."
+      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements."
     ],
     "agent_2": [
+      "[OWNER FEEDBACK • 2027-01-01 03:43 WIB]: Update the top subscription banner to include the correct channel handle '@Bill_explains12'.",
       "[OWNER FEEDBACK • 2026-12-31 03:28 WIB]: Clarify the comparison graphic in Shot 3 so the 2x repair rate metric is clearly tied to the moist gel patch rather than the dry scab.",
       "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
-      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
-      "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video."
+      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements."
     ],
     "agent_3": [
+      "[OWNER FEEDBACK • 2027-01-01 03:43 WIB]: Update the top subscription banner to include the correct channel handle '@Bill_explains12'.",
       "[OWNER FEEDBACK • 2026-12-31 03:28 WIB]: Clarify the comparison graphic in Shot 3 so the 2x repair rate metric is clearly tied to the moist gel patch rather than the dry scab.",
       "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
-      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
-      "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video."
+      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements."
     ],
     "agent_5": [
+      "[OWNER FEEDBACK • 2027-01-01 03:43 WIB]: Update the top subscription banner to include the correct channel handle '@Bill_explains12'.",
       "[OWNER FEEDBACK • 2026-12-31 03:28 WIB]: Clarify the comparison graphic in Shot 3 so the 2x repair rate metric is clearly tied to the moist gel patch rather than the dry scab.",
       "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
-      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
-      "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video."
+      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements."
     ],
     "agent_6": [
       "[OWNER DIRECTIVE]: Fix text clipping in the Step 3 diagram where 'Receptor Activated' is truncated as 'Receptor Activat'.",
@@ -88,18 +94,18 @@
       "[OWNER DIRECTIVE]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully."
     ],
     "agent_7": [
+      "[OWNER FEEDBACK • 2027-01-01 03:43 WIB]: Update the top subscription banner to include the correct channel handle '@Bill_explains12'.",
       "[OWNER FEEDBACK • 2026-12-31 03:28 WIB]: Clarify the comparison graphic in Shot 3 so the 2x repair rate metric is clearly tied to the moist gel patch rather than the dry scab.",
       "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
-      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
-      "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video."
+      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements."
     ],
     "agent_8": [
+      "[OWNER FEEDBACK • 2027-01-01 03:43 WIB]: Update the top subscription banner to include the correct channel handle '@Bill_explains12'.",
       "[OWNER FEEDBACK • 2026-12-31 03:28 WIB]: Clarify the comparison graphic in Shot 3 so the 2x repair rate metric is clearly tied to the moist gel patch rather than the dry scab.",
       "[OWNER FEEDBACK • 2026-12-28 03:03 WIB]: Fix the truncated text label 'Pigment Migratio' in the diagram card to display 'Pigment Migration' fully.",
       "[OWNER FEEDBACK • 2026-12-27 01:25 WIB]: In Step 3 (Phase Cancellation diagram), increase pill badge width or decrease font size so 'Peak Wave' and 'Trough Wave' display fully instead of truncating into 'Peak...' and 'Troug...'.",
-      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements.",
-      "[OWNER FEEDBACK • 2026-12-25 02:44 WIB]: Correct the diagram text at 0:09 from 'Glass Substrat' and 'oster glass' to 'Glass Substrate' and 'outer glass', and regenerate narration so a single consistent voiceover is used throughout the video."
+      "[OWNER FEEDBACK • 2026-12-26 02:39 WIB]: Fix text clipping in the LED Photon Excitation diagram overlay on frames 2 and 3 so that labels like 'Quantum Dot Core' and 'Energy Absorption' fit completely within the diagram elements."
     ]
   },
   "runtime_overrides": {

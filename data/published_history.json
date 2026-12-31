@@ -924,5 +924,23 @@
     "publish_mode": "public",
     "agent_models": {},
     "mechanisms_used": []
+  },
+  {
+    "episode_id": "ep_20261231_033202_r1t3",
+    "published_at_wib": "2027-01-01T03:42:38+07:00",
+    "title": "Why Bridge Cables Hold Tons",
+    "discipline": "engineering",
+    "section": "EVERYDAY_TECH",
+    "youtube_url": "https://youtube.com/shorts/PEKqOn2BSSk",
+    "gdrive_folder_url": "https://drive.google.com/drive/folders/1PLgwt81d1pP1akJkGjGKgrwfi4dxnqAb",
+    "qa_score": 8.0,
+    "duration_sec": 14.8,
+    "hook_line": "",
+    "revisions_used": 1,
+    "topic_attempts_used": 1,
+    "production_seconds": null,
+    "publish_mode": "public",
+    "agent_models": {},
+    "mechanisms_used": []
   }
 ]
