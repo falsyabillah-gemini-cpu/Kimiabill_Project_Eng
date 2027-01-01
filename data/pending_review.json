@@ -1,6 +1,62 @@
 {
   "schema_version": 1,
   "episodes": {
+    "ep_20270102_041306_r1t3": {
+      "episode_id": "ep_20270102_041306_r1t3",
+      "slot": "slot_2100",
+      "topic_title": "Why MRI Scanners Need Magnets",
+      "topic_slug": "mri-superconducting-magnets",
+      "pillar": "biotech",
+      "section_tag": "TECH_RADAR",
+      "source_url": "National Institute of Biomedical Imaging and Bioengineering (NIBIB) - Magnetic Resonance Imaging (MRI), 2023",
+      "youtube_video_id": "VrpRNE9OSlc",
+      "youtube_url": "https://youtube.com/shorts/VrpRNE9OSlc",
+      "drive_url": "https://drive.google.com/drive/folders/1E-j56uupF_IfsCRmfA-ObTgOf_aOxcIM",
+      "video_artifact_ref": "53198885376:studio-episode-53198885376",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20270102_041306_r1t3/FINAL_mri-superconducting-magnets_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20270102_041306_r1t3/THUMBNAIL_mri-superconducting-magnets_9x16.jpg",
+      "footage_tier_summary": "tier_1_video=3, tier_2_photo_ken_burns=1",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 1,
+      "qa_summary": "Score 9.2/10 (Vis 9.5, Sub 9.0, Aud 9.0)",
+      "pinned_comment": "Ever had to stay completely still inside one of these giant scanners?",
+      "duration_sec": 17.3,
+      "target_publish_iso": "2027-01-02T21:00:00+07:00",
+      "telegram_message_id": 808,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2027-01-02T04:15:39+07:00",
+      "updated_at": "2027-01-02T04:15:43+07:00"
+    },
+    "ep_20270102_040506": {
+      "episode_id": "ep_20270102_040506",
+      "slot": "slot_2100",
+      "topic_title": "Why Dams Have Ski Jumps",
+      "topic_slug": "why-dams-have-ski-jumps",
+      "pillar": "energy",
+      "section_tag": "TECH_RADAR",
+      "source_url": "US Army Corps of Engineers - Spillway Design Guidelines",
+      "youtube_video_id": "3zGPmSqB67s",
+      "youtube_url": "https://youtube.com/shorts/3zGPmSqB67s",
+      "drive_url": "https://drive.google.com/drive/folders/1B3uWmFedHA869K_i8imtylUsHFc2GV9O",
+      "video_artifact_ref": "53198885376:studio-episode-53198885376",
+      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20270102_040506/FINAL_why-dams-have-ski-jumps_1080p.mp4",
+      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20270102_040506/THUMBNAIL_why-dams-have-ski-jumps_9x16.jpg",
+      "footage_tier_summary": "tier_1_video=3, tier_2_photo_ken_burns=1",
+      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
+      "revision_count": 2,
+      "qa_summary": "Score 9.2/10 (Vis 9.5, Sub 9.0, Aud 9.0)",
+      "pinned_comment": "Would you ever dare stand right next to one of these massive spillways?",
+      "duration_sec": 18.3,
+      "target_publish_iso": "2027-01-01T21:00:00+07:00",
+      "telegram_message_id": 800,
+      "reminder_sent": false,
+      "status": "awaiting_review",
+      "ai_audit_result": null,
+      "created_at": "2027-01-02T04:07:29+07:00",
+      "updated_at": "2027-01-02T04:08:33+07:00"
+    },
     "ep_20270102_031348": {
       "episode_id": "ep_20270102_031348",
       "slot": "slot_2100",
@@ -24,10 +80,24 @@
       "target_publish_iso": "2027-01-02T21:00:00+07:00",
       "telegram_message_id": 789,
       "reminder_sent": true,
-      "status": "awaiting_review",
-      "ai_audit_result": null,
+      "status": "superseded",
+      "ai_audit_result": {
+        "decision": "REVISE",
+        "overall_score": 6.8,
+        "fatal_flaws": [],
+        "checks": {
+          "hook_visual_match": "PASS",
+          "tts_pronunciation_and_flow": "PASS",
+          "english_only_and_handle": "FAIL",
+          "science_fact_accuracy": "PASS",
+          "animation_diversity_and_clean_text": "PASS",
+          "zero_static_outro": "PASS"
+        },
+        "revision_instruction": "Update the subscribe banner to display the exact handle @Bill_explains12.",
+        "audit_mode": "gemini_file_api"
+      },
       "created_at": "2027-01-02T03:21:09+07:00",
-      "updated_at": "2027-01-02T03:57:53+07:00"
+      "updated_at": "2027-01-02T04:10:04+07:00"
     },
     "ep_20270101_034718_r1t3": {
       "episode_id": "ep_20270101_034718_r1t3",
@@ -52,10 +122,26 @@
       "target_publish_iso": "2027-01-01T21:00:00+07:00",
       "telegram_message_id": 786,
       "reminder_sent": true,
-      "status": "awaiting_review",
-      "ai_audit_result": null,
+      "status": "superseded",
+      "ai_audit_result": {
+        "decision": "REVISE",
+        "overall_score": 6.4,
+        "fatal_flaws": [
+          "Shot 1 relies on abstract motion graphic cards instead of showing the referenced translucent aerogel brick or flame test."
+        ],
+        "checks": {
+          "hook_visual_match": "FAIL",
+          "tts_pronunciation_and_flow": "PASS",
+          "english_only_and_handle": "PASS",
+          "science_fact_accuracy": "PASS",
+          "animation_diversity_and_clean_text": "PASS",
+          "zero_static_outro": "PASS"
+        },
+        "revision_instruction": "Replace the opening abstract graphic card with actual footage of a translucent aerogel brick withstanding heat to align with the spoken hook.",
+        "audit_mode": "gemini_file_api"
+      },
       "created_at": "2027-01-01T03:50:14+07:00",
-      "updated_at": "2027-01-02T03:57:53+07:00"
+      "updated_at": "2027-01-02T04:05:03+07:00"
     },
     "ep_20270101_030647_r1t2": {
       "episode_id": "ep_20270101_030647_r1t2",
@@ -1495,76 +1581,6 @@
       },
       "created_at": "2026-12-06T20:38:26+07:00",
       "updated_at": "2026-12-06T21:30:33+07:00"
-    },
-    "ep_20261205_211907": {
-      "episode_id": "ep_20261205_211907",
-      "slot": "slot_0400",
-      "topic_title": "Why Painless Patches Track Glucose",
-      "topic_slug": "painless-microneedle-glucose-tracking",
-      "pillar": "biotech",
-      "section_tag": "TECH_RADAR",
-      "source_url": "Prausnitz, M. R. (2017). Microfabricated needles for transdermal delivery. Advanced Drug Delivery Reviews, 127, 85-106.",
-      "youtube_video_id": "HMUJ_rxxQnk",
-      "youtube_url": "https://youtube.com/shorts/HMUJ_rxxQnk",
-      "drive_url": "https://drive.google.com/drive/folders/1hAePZqaMPeUbZy1SFijlXGGN60X8-rxC",
-      "video_artifact_ref": "47529779741:studio-episode-47529779741",
-      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261205_211907/FINAL_painless-microneedle-glucose-tracking_1080p.mp4",
-      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261205_211907/THUMBNAIL_painless-microneedle-glucose-tracking_9x16.jpg",
-      "footage_tier_summary": "tier_3_ai_scene_ken_burns=1, tier_1_video=3, tier_2_photo_ken_burns=1",
-      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
-      "revision_count": 0,
-      "qa_summary": "Score 9.0/10 (Vis 8.5, Sub 9.5, Aud 9.0)",
-      "pinned_comment": "Team Patch or Team Prick? Comment PATCH or PRICK! 👇 What everyday tech should we decode next?",
-      "duration_sec": 35.7,
-      "target_publish_iso": "2026-12-06T04:00:00+07:00",
-      "telegram_message_id": 253,
-      "reminder_sent": true,
-      "status": "approved_by_ai",
-      "ai_audit_result": {
-        "decision": "APPROVE",
-        "overall_score": 8.0,
-        "fatal_flaws": [],
-        "checks": {
-          "hook_visual_match": "PASS",
-          "tts_pronunciation_and_flow": "PASS",
-          "english_only_and_handle": "PASS",
-          "science_fact_accuracy": "PASS",
-          "animation_diversity_and_clean_text": "PASS",
-          "zero_static_outro": "PASS"
-        },
-        "revision_instruction": "",
-        "audit_mode": "gemini_file_api"
-      },
-      "created_at": "2026-12-05T21:27:28+07:00",
-      "updated_at": "2026-12-05T23:28:12+07:00"
-    },
-    "ep_20261205_203741": {
-      "episode_id": "ep_20261205_203741",
-      "slot": "slot_2100",
-      "topic_title": "Inside The Liquid Charging Cable",
-      "topic_slug": "liquid_charging_cable",
-      "pillar": "engineering",
-      "section_tag": "TECH_RADAR",
-      "source_url": "Tesla V3 Supercharger Thermal Management Whitepaper, 2023",
-      "youtube_video_id": "UDCLxnpEhHA",
-      "youtube_url": "https://youtube.com/shorts/UDCLxnpEhHA",
-      "drive_url": "https://drive.google.com/drive/folders/1rb9h2tzQroWcmu2nOkW7_1avmrWmi72j",
-      "video_artifact_ref": "47525969530:studio-episode-47525969530",
-      "final_video_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261205_203741/FINAL_liquid_charging_cable_1080p.mp4",
-      "thumbnail_path": "/home/runner/work/Kimiabill_Project_Eng/Kimiabill_Project_Eng/episodes/ep_20261205_203741/THUMBNAIL_liquid_charging_cable_9x16.jpg",
-      "footage_tier_summary": "tier_2_photo_ken_burns=1, tier_3_ai_scene_ken_burns=1, tier_1_video=3",
-      "tts_engine": "Edge-TTS (en-US-AndrewNeural)",
-      "revision_count": 0,
-      "qa_summary": "Score 9.5/10 (Vis 10.0, Sub 9.5, Aud 9.0)",
-      "pinned_comment": "Team Liquid or Team Copper? Comment LIQUID or COPPER! 👇 What everyday tech should we decode next?",
-      "duration_sec": 27.7,
-      "target_publish_iso": "2026-12-05T21:00:00+07:00",
-      "telegram_message_id": 246,
-      "reminder_sent": false,
-      "status": "approved",
-      "ai_audit_result": null,
-      "created_at": "2026-12-05T20:45:00+07:00",
-      "updated_at": "2026-12-05T20:46:43+07:00"
     }
   }
 }
